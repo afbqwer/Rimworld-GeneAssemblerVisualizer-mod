@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Asq_GenesTab_SummaryButton>汇总</Asq_GenesTab_SummaryButton>
+  <Asq_GenesTab_SummaryButtonDesc>打开基因集合预览：汇总查看基因效果，对比时选择植入的异种胚芽或目标人物。</Asq_GenesTab_SummaryButtonDesc>
+  <Asq_GenesTab_CompareXenogermChoose>选择对比异种胚芽…</Asq_GenesTab_CompareXenogermChoose>
+  <Asq_GenesTab_CompareXenogermCurrent>对比异种胚芽：{0}</Asq_GenesTab_CompareXenogermCurrent>
+  <Asq_GenesTab_CompareXenogermTip>从地图上可用的异种胚芽中选择一个，以当前人物为植入目标进行植入前→后对比。</Asq_GenesTab_CompareXenogermTip>
+  <Asq_GenesTab_CompareXenogermHint>未选择对比异种胚芽。请点击上方按钮选择一个可用异种胚芽。</Asq_GenesTab_CompareXenogermHint>
+  <Asq_GenesTab_ComparePawnChoose>选择对比目标人物…</Asq_GenesTab_ComparePawnChoose>
+  <Asq_GenesTab_ComparePawnCurrent>对比目标人物：{0}</Asq_GenesTab_ComparePawnCurrent>
+  <Asq_GenesTab_ComparePawnTip>选择一个目标人物，以当前异种胚芽为植入来源进行植入前→后对比。</Asq_GenesTab_ComparePawnTip>
+  <Asq_GenesTab_ComparePawnHint>未选择对比目标人物。请点击上方按钮选择一个殖民者。</Asq_GenesTab_ComparePawnHint>
+  <Asq_GenesTab_CompareHintPawn>植入目标：{0} · 胚芽基因：{1} 个</Asq_GenesTab_CompareHintPawn>
+  <Asq_GenesTab_CompareHintHolder>胚芽来源：{0} · 对比人物：{1}</Asq_GenesTab_CompareHintHolder>
+  <Asq_GenesTab_CompareMissingXenogermTitle>未选择对比异种胚芽</Asq_GenesTab_CompareMissingXenogermTitle>
+  <Asq_GenesTab_CompareMissingXenogermDesc>请在页签顶部选择地图上可用的异种胚芽，以当前人物为植入目标查看植入前→后对比。</Asq_GenesTab_CompareMissingXenogermDesc>
+  <Asq_GenesTab_CompareMissingPawnTitle>未选择对比目标人物</Asq_GenesTab_CompareMissingPawnTitle>
+  <Asq_GenesTab_CompareMissingPawnDesc>请在页签顶部选择目标人物，以当前胚芽为植入来源查看植入前→后对比。</Asq_GenesTab_CompareMissingPawnDesc>
+  <Asq_GenesTab_NoXenogermOnMap>地图上没有可用的异种胚芽</Asq_GenesTab_NoXenogermOnMap>
+  <Asq_GenesTab_CompareXenogermWindowTitle>为 {0} 选择对比异种胚芽</Asq_GenesTab_CompareXenogermWindowTitle>
+  <Asq_GenesTab_ComparePawnWindowTitle>为「{0}」选择对比人物</Asq_GenesTab_ComparePawnWindowTitle>
+  <Asq_GenesTab_ComparePawnWindowCount>人物 {0}</Asq_GenesTab_ComparePawnWindowCount>
+  <Asq_GenesTab_ComparePawnEmpty>没有可对比的人物。</Asq_GenesTab_ComparePawnEmpty>
+  <Asq_GenesTab_ComparePawnEmptyDesc>当前地图上没有可作为对比目标的殖民者、囚犯、奴隶或食尸鬼。</Asq_GenesTab_ComparePawnEmptyDesc>
+  <Asq_GenesTab_BackToVanilla>原版界面</Asq_GenesTab_BackToVanilla>
+  <Asq_GenesTab_CompareSelectConfirm>确认选择</Asq_GenesTab_CompareSelectConfirm>
+  <Asq_GenesTab_BackToVanillaDesc>退出汇总预览，回到原版基因页签。</Asq_GenesTab_BackToVanillaDesc>
+  <Asq_Summary_FooterNeutralHint>汇总模式仅展示基因集合自身的修正；不计算针对某个人物的最终代谢率与植入提示。</Asq_Summary_FooterNeutralHint>
+</LanguageData>

@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- 汇总模式分区标题 -->
+  <Asq_Summary_Section_Stats>属性修正</Asq_Summary_Section_Stats>
+  <Asq_Summary_Section_Capacities>能力修正</Asq_Summary_Section_Capacities>
+  <Asq_Summary_Section_Conditional>条件属性修正</Asq_Summary_Section_Conditional>
+  <Asq_Summary_Section_Aptitudes>技能适性</Asq_Summary_Section_Aptitudes>
+  <Asq_Summary_Section_Passions>兴趣声明</Asq_Summary_Section_Passions>
+  <Asq_Summary_Section_Traits>特性</Asq_Summary_Section_Traits>
+  <Asq_Summary_Section_Abilities>能力</Asq_Summary_Section_Abilities>
+  <Asq_Summary_Section_Damage>伤害系数</Asq_Summary_Section_Damage>
+  <Asq_Summary_Section_Thoughts>情绪与想法</Asq_Summary_Section_Thoughts>
+  <Asq_Summary_Section_Other>其他效果</Asq_Summary_Section_Other>
+  <Asq_Summary_Section_Effective>生效基因</Asq_Summary_Section_Effective>
+  <Asq_Summary_Section_Suppressed>被抑制基因</Asq_Summary_Section_Suppressed>
+  <Asq_Summary_Section_RandomGroups>随机冲突组</Asq_Summary_Section_RandomGroups>
+  <Asq_Summary_Section_Duplicates>重复基因</Asq_Summary_Section_Duplicates>
+
+  <!-- 分区空态文案 -->
+  <Asq_Summary_Empty_Stats>无属性修正。</Asq_Summary_Empty_Stats>
+  <Asq_Summary_Empty_Capacities>无能力修正。</Asq_Summary_Empty_Capacities>
+  <Asq_Summary_Empty_Conditional>无条件属性修正。</Asq_Summary_Empty_Conditional>
+  <Asq_Summary_Empty_Aptitudes>无技能适性。</Asq_Summary_Empty_Aptitudes>
+  <Asq_Summary_Empty_Passions>无兴趣改动。</Asq_Summary_Empty_Passions>
+  <Asq_Summary_Empty_Traits>无特性改动。</Asq_Summary_Empty_Traits>
+  <Asq_Summary_Empty_Abilities>无赋予能力。</Asq_Summary_Empty_Abilities>
+  <Asq_Summary_Empty_Damage>无伤害系数。</Asq_Summary_Empty_Damage>
+  <Asq_Summary_Empty_Thoughts>无情绪或想法效果。</Asq_Summary_Empty_Thoughts>
+  <Asq_Summary_Empty_Other>无其他效果。</Asq_Summary_Empty_Other>
+  <Asq_Summary_Empty_Effective>无生效基因。</Asq_Summary_Empty_Effective>
+  <Asq_Summary_Empty_Suppressed>无被抑制基因。</Asq_Summary_Empty_Suppressed>
+  <Asq_Summary_Empty_RandomGroups>无随机冲突组。</Asq_Summary_Empty_RandomGroups>
+  <Asq_Summary_Empty_Duplicates>无重复基因。</Asq_Summary_Empty_Duplicates>
+  <Asq_Summary_EmptyAll>未选择任何基因。</Asq_Summary_EmptyAll>
+  <Asq_Summary_Failed>汇总预览构建失败，请查看日志。</Asq_Summary_Failed>
+
+  <!-- 通用提示与声明文案 -->
+  <Asq_Summary_TooltipSources>来源基因：</Asq_Summary_TooltipSources>
+  <Asq_Summary_ConditionFallback>条件生效时</Asq_Summary_ConditionFallback>
+  <Asq_Summary_ConditionalNotEvaluated>（未评估）</Asq_Summary_ConditionalNotEvaluated>
+  <Asq_Summary_CapSetMaxDynamic>依角色状态而定</Asq_Summary_CapSetMaxDynamic>
+  <Asq_Summary_PassionAddOneLevel>兴趣提升一档</Asq_Summary_PassionAddOneLevel>
+  <Asq_Summary_PassionDropAll>清空兴趣</Asq_Summary_PassionDropAll>
+  <Asq_Summary_PassionNone>无兴趣改动</Asq_Summary_PassionNone>
+  <Asq_Summary_TraitForced>赋予</Asq_Summary_TraitForced>
+  <Asq_Summary_TraitSuppressed>抑制</Asq_Summary_TraitSuppressed>
+  <Asq_Summary_RandomRepresentative>计入（随机冲突组代表）</Asq_Summary_RandomRepresentative>
+  <Asq_Summary_RandomCandidate>未计入（随机冲突组候选）</Asq_Summary_RandomCandidate>
+  <Asq_Summary_RandomGroupList>随机冲突组：{0}</Asq_Summary_RandomGroupList>
+  <Asq_Summary_RandomMemberIncluded>{0}（计入）</Asq_Summary_RandomMemberIncluded>
+  <Asq_Summary_StatusEffective>状态：生效</Asq_Summary_StatusEffective>
+  <Asq_Summary_StatusSuppressed>状态：被抑制</Asq_Summary_StatusSuppressed>
+  <Asq_Summary_SuppressedBy>被 {0} 覆盖</Asq_Summary_SuppressedBy>
+  <Asq_Summary_SuppressedInactive>未满足生效条件</Asq_Summary_SuppressedInactive>
+  <Asq_Summary_BsConditionNotMet>前置 / 条件未满足（Big and Small）</Asq_Summary_BsConditionNotMet>
+  <Asq_Summary_AgSelfReplacing>加入后随机自替换，结果不确定，未计入生效统计</Asq_Summary_AgSelfReplacing>
+  <Asq_Summary_AgConditionUnconfirmed>生效条件未确认（机械师 / 潜尸者状态），未按生效计入</Asq_Summary_AgConditionUnconfirmed>
+  <Asq_Summary_DuplicateCount>×{0}</Asq_Summary_DuplicateCount>
+  <Asq_Summary_FlagOn>是</Asq_Summary_FlagOn>
+  <Asq_Summary_UnknownSkill>未知技能</Asq_Summary_UnknownSkill>
+  <Asq_Summary_FactorValue>{0}</Asq_Summary_FactorValue>
+  <Asq_Summary_ResourceLossValue>{0}/日 · {1}</Asq_Summary_ResourceLossValue>
+  <Asq_Summary_WorkTagsValue>{0}</Asq_Summary_WorkTagsValue>
+
+  <!-- F-14 特殊系数值的原版语义 -->
+  <Asq_Summary_Value_FoodPoisoningImmune>免疫食物中毒</Asq_Summary_Value_FoodPoisoningImmune>
+  <Asq_Summary_Value_WillNeverSocialFight>永不社交斗殴</Asq_Summary_Value_WillNeverSocialFight>
+  <Asq_Summary_Value_AlwaysAggroMentalBreak>崩溃总是攻击性</Asq_Summary_Value_AlwaysAggroMentalBreak>
+  <Asq_Summary_Value_NeverAggroMentalBreak>崩溃从不具攻击性</Asq_Summary_Value_NeverAggroMentalBreak>
+  <Asq_Summary_Value_WillNeverPrisonBreak>永不越狱</Asq_Summary_Value_WillNeverPrisonBreak>
+  <Asq_Summary_Value_AddictionImmune>成瘾免疫</Asq_Summary_Value_AddictionImmune>
+  <Asq_Summary_Value_AddictionImmuneChemical>对{0}成瘾免疫</Asq_Summary_Value_AddictionImmuneChemical>
+
+  <!-- F-04 情绪 / 想法 -->
+  <Asq_Summary_Thought_NullifiedLabel>消除 · {0}</Asq_Summary_Thought_NullifiedLabel>
+  <Asq_Summary_Thought_GrantedTooltip>提供该想法：获得 {0} 心情。</Asq_Summary_Thought_GrantedTooltip>
+  <Asq_Summary_Thought_NullifiedTooltip>消除该想法：不再受其 {0} 的心情影响。</Asq_Summary_Thought_NullifiedTooltip>
+  <Asq_Summary_Thought_NullifiedNegativeTooltip>消除该想法：移除其 {0} 的负面心情影响。</Asq_Summary_Thought_NullifiedNegativeTooltip>
+
+  <!-- 其他效果类别名称 -->
+  <Asq_Summary_Other_PainOffset>疼痛偏移</Asq_Summary_Other_PainOffset>
+  <Asq_Summary_Other_PainFactor>疼痛系数</Asq_Summary_Other_PainFactor>
+  <Asq_Summary_Other_FoodPoisoningChanceFactor>食物中毒概率系数</Asq_Summary_Other_FoodPoisoningChanceFactor>
+  <Asq_Summary_Other_LovinMTBFactor>亲昵频率系数</Asq_Summary_Other_LovinMTBFactor>
+  <Asq_Summary_Other_SocialFightChanceFactor>社交斗殴概率系数</Asq_Summary_Other_SocialFightChanceFactor>
+  <Asq_Summary_Other_AggroMentalBreakSelectionChanceFactor>攻击性崩溃概率系数</Asq_Summary_Other_AggroMentalBreakSelectionChanceFactor>
+  <Asq_Summary_Other_MentalBreakMtbDays>精神崩溃间隔（天）</Asq_Summary_Other_MentalBreakMtbDays>
+  <Asq_Summary_Other_MentalBreakDef>精神崩溃类型</Asq_Summary_Other_MentalBreakDef>
+  <Asq_Summary_Other_PrisonBreakMTBFactor>越狱概率系数</Asq_Summary_Other_PrisonBreakMTBFactor>
+  <Asq_Summary_Other_MissingGeneRomanceChanceFactor>基因缺失浪漫概率系数</Asq_Summary_Other_MissingGeneRomanceChanceFactor>
+  <Asq_Summary_Other_IgnoreDarkness>无视黑暗</Asq_Summary_Other_IgnoreDarkness>
+  <Asq_Summary_Other_DislikesSunlight>厌恶阳光</Asq_Summary_Other_DislikesSunlight>
+  <Asq_Summary_Other_ImmuneToToxGasExposure>免疫毒雾暴露</Asq_Summary_Other_ImmuneToToxGasExposure>
+  <Asq_Summary_Other_ImmuneToVacuumBurns>免疫真空灼伤</Asq_Summary_Other_ImmuneToVacuumBurns>
+  <Asq_Summary_Other_PreventPermanentWounds>阻止永久伤口</Asq_Summary_Other_PreventPermanentWounds>
+  <Asq_Summary_Other_DontMindRawFood>不介意生食</Asq_Summary_Other_DontMindRawFood>
+  <Asq_Summary_Other_Sterilize>绝育</Asq_Summary_Other_Sterilize>
+  <Asq_Summary_Other_EnablesNeed>启用需求</Asq_Summary_Other_EnablesNeed>
+  <Asq_Summary_Other_DisablesNeed>禁用需求</Asq_Summary_Other_DisablesNeed>
+  <Asq_Summary_Other_DisabledWorkTags>禁用工作</Asq_Summary_Other_DisabledWorkTags>
+  <Asq_Summary_Other_ResourceLossPerDay>每日资源消耗</Asq_Summary_Other_ResourceLossPerDay>
+  <Asq_Summary_Other_Chemical>化学物质</Asq_Summary_Other_Chemical>
+  <Asq_Summary_Other_AddictionChanceFactor>成瘾概率系数</Asq_Summary_Other_AddictionChanceFactor>
+  <Asq_Summary_Other_OverdoseChanceFactor>过量概率系数</Asq_Summary_Other_OverdoseChanceFactor>
+  <Asq_Summary_Other_ToleranceBuildupFactor>耐受积累系数</Asq_Summary_Other_ToleranceBuildupFactor>
+  <Asq_Summary_Other_CustomEffectDescription>自定义效果</Asq_Summary_Other_CustomEffectDescription>
+  <Asq_Summary_Other_UnsupportedExtension>扩展效果</Asq_Summary_Other_UnsupportedExtension>
+  <Asq_Summary_Other_UnsupportedExtension_Note>该基因携带第三方扩展效果，详见基因提示。</Asq_Summary_Other_UnsupportedExtension_Note>
+  <Asq_Summary_Other_SelfReplacing_Note>加入后会替换为随机基因或异种型；预览不模拟此替换行为。</Asq_Summary_Other_SelfReplacing_Note>
+  <Asq_Summary_Other_CharacterCreationOnly_Note>仅角色创建 / 开局时生效，游戏中途加入不生效。</Asq_Summary_Other_CharacterCreationOnly_Note>
+  <Asq_Summary_CustomEffectMany>{0} 等 {1} 个基因</Asq_Summary_CustomEffectMany>
+  <Asq_Summary_Other_HairColorOverride>发色覆盖</Asq_Summary_Other_HairColorOverride>
+  <Asq_Summary_Other_SkinColorBase>肤色基准</Asq_Summary_Other_SkinColorBase>
+  <Asq_Summary_Other_SkinColorOverride>肤色覆盖</Asq_Summary_Other_SkinColorOverride>
+  <Asq_Summary_Other_BodyType>体型</Asq_Summary_Other_BodyType>
+  <Asq_Summary_Other_ForcedHeadTypes>强制头部类型</Asq_Summary_Other_ForcedHeadTypes>
+  <Asq_Summary_Other_Fur>毛皮</Asq_Summary_Other_Fur>
+  <Asq_Summary_Other_SkinIsHairColor>肤色即发色</Asq_Summary_Other_SkinIsHairColor>
+  <Asq_Summary_Other_RenderNodeProperties>渲染节点属性</Asq_Summary_Other_RenderNodeProperties>
+  <Asq_Summary_Other_HairTagFilter>发型标签过滤</Asq_Summary_Other_HairTagFilter>
+  <Asq_Summary_Other_BeardTagFilter>胡须标签过滤</Asq_Summary_Other_BeardTagFilter>
+  <Asq_Summary_Other_ForcedHair>强制发型</Asq_Summary_Other_ForcedHair>
+  <Asq_Summary_Other_WomenCanHaveBeards>女性可留胡须</Asq_Summary_Other_WomenCanHaveBeards>
+  <Asq_Summary_Other_MakeImmuneTo>免疫于</Asq_Summary_Other_MakeImmuneTo>
+  <Asq_Summary_Other_HediffGiversCannotGive>免疫给予者</Asq_Summary_Other_HediffGiversCannotGive>
+  <Asq_Summary_Other_AttachedHediff>附带状态</Asq_Summary_Other_AttachedHediff>
+  <Asq_Summary_Other_BiologicalAgeCurve>年龄曲线</Asq_Summary_Other_BiologicalAgeCurve>
+  <Asq_Summary_Other_NeverGrayHair>永不白发</Asq_Summary_Other_NeverGrayHair>
+  <Asq_Summary_Other_TattoosHidden>纹身隐藏</Asq_Summary_Other_TattoosHidden>
+  <Asq_Summary_Other_MinAgeActive>最小生效年龄</Asq_Summary_Other_MinAgeActive>
+  <Asq_Summary_StatusRejected>状态：未生效（种族限制）</Asq_Summary_StatusRejected>
+  <Asq_Summary_RejectedByRace>该种族无法接受此基因（HAR 基因限制）</Asq_Summary_RejectedByRace>
+
+  <!-- 第三优先级：其他效果分组与统一文案 -->
+  <Asq_Summary_OtherGroup_ImmunityBody>免疫与身体</Asq_Summary_OtherGroup_ImmunityBody>
+  <Asq_Summary_OtherGroup_ImmunityBody_WithCount>免疫与身体（{0}）</Asq_Summary_OtherGroup_ImmunityBody_WithCount>
+  <Asq_Summary_OtherGroup_WorkNeeds>工作与需求</Asq_Summary_OtherGroup_WorkNeeds>
+  <Asq_Summary_OtherGroup_WorkNeeds_WithCount>工作与需求（{0}）</Asq_Summary_OtherGroup_WorkNeeds_WithCount>
+  <Asq_Summary_OtherGroup_ChemicalAddiction>化学与成瘾</Asq_Summary_OtherGroup_ChemicalAddiction>
+  <Asq_Summary_OtherGroup_ChemicalAddiction_WithCount>化学与成瘾（{0}）</Asq_Summary_OtherGroup_ChemicalAddiction_WithCount>
+  <Asq_Summary_OtherGroup_BehaviorTendency>行为与倾向</Asq_Summary_OtherGroup_BehaviorTendency>
+  <Asq_Summary_OtherGroup_BehaviorTendency_WithCount>行为与倾向（{0}）</Asq_Summary_OtherGroup_BehaviorTendency_WithCount>
+  <Asq_Summary_OtherGroup_ResourceAge>资源与年龄</Asq_Summary_OtherGroup_ResourceAge>
+  <Asq_Summary_OtherGroup_ResourceAge_WithCount>资源与年龄（{0}）</Asq_Summary_OtherGroup_ResourceAge_WithCount>
+  <Asq_Summary_OtherGroup_CustomEffect>自定义效果</Asq_Summary_OtherGroup_CustomEffect>
+  <Asq_Summary_OtherGroup_CustomEffect_WithCount>自定义效果（{0}）</Asq_Summary_OtherGroup_CustomEffect_WithCount>
+  <Asq_Summary_OtherGroup_AppearanceDeclaration>外形声明</Asq_Summary_OtherGroup_AppearanceDeclaration>
+  <Asq_Summary_OtherGroup_AppearanceDeclaration_WithCount>外形声明（{0}）</Asq_Summary_OtherGroup_AppearanceDeclaration_WithCount>
+  <Asq_Summary_ListTruncated>{0} 等 {1} 项</Asq_Summary_ListTruncated>
+  <Asq_Summary_WorkTagSuffix>（{0}）</Asq_Summary_WorkTagSuffix>
+  <Asq_Summary_NeedsConflict>同时被启用和禁用：{0}</Asq_Summary_NeedsConflict>
+  <Asq_Summary_ResourceLossShort>{0} {1}/日</Asq_Summary_ResourceLossShort>
+  <Asq_Summary_Other_ResourceLossTooltip>每日资源消耗（按资源合并）</Asq_Summary_Other_ResourceLossTooltip>
+  <Asq_Summary_Other_HediffGiversTooltip>阻止以下 Hediff 给予者生成：{0}</Asq_Summary_Other_HediffGiversTooltip>
+  <Asq_Summary_AgeGate>生物年龄 ≥ {0} 岁后生效</Asq_Summary_AgeGate>
+  <Asq_Summary_SuppressedAge>未满足生效条件：需生物年龄 ≥ {0} 岁（当前 {1} 岁）</Asq_Summary_SuppressedAge>
+  <Asq_Summary_PrerequisiteMissing>缺少前置：{0}</Asq_Summary_PrerequisiteMissing>
+  <Asq_Summary_PrerequisiteResourceWarning>缺少前置 {0}，可能没有对应资源可消耗</Asq_Summary_PrerequisiteResourceWarning>
+  <Asq_Summary_ViolentSideEffect>植入时将丢下主武器</Asq_Summary_ViolentSideEffect>
+  <Asq_Summary_BodyType_Standard>标准</Asq_Summary_BodyType_Standard>
+  <Asq_Summary_BodyType_Fat>肥胖</Asq_Summary_BodyType_Fat>
+  <Asq_Summary_BodyType_Hulk>壮硕</Asq_Summary_BodyType_Hulk>
+  <Asq_Summary_BodyType_Thin>瘦削</Asq_Summary_BodyType_Thin>
+  <Asq_Summary_ConditionalTooltip_NotEvaluated>未评估条件，未计入合计。</Asq_Summary_ConditionalTooltip_NotEvaluated>
+  <Asq_Summary_ConditionalTooltip_Applies>条件已满足，已计入合计。</Asq_Summary_ConditionalTooltip_Applies>
+  <Asq_Summary_ConditionalTooltip_NotApplies>条件未满足，未计入合计。</Asq_Summary_ConditionalTooltip_NotApplies>
+  <Asq_Summary_Thought_AggregateNote>同时被 {0} 提供、被 {1} 消除；按生效基因集合口径计为消除。</Asq_Summary_Thought_AggregateNote>
+  <Asq_Preview_Empty_OtherEffects>无其他效果变化。</Asq_Preview_Empty_OtherEffects>
+</LanguageData>

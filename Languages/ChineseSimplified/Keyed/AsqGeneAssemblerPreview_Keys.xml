@@ -1,0 +1,649 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Asq_GeneExtractor_AllSinglesPresent>该人物身上的每个系谱基因和异种基因，都已在本地图的某个基因库中存有至少一个对应的单基因基因组。</Asq_GeneExtractor_AllSinglesPresent>
+  <Asq_GeneExtractor_MissingSinglesHeader>本地图基因库中尚无对应单基因基因组的系谱基因和异种基因：</Asq_GeneExtractor_MissingSinglesHeader>
+  <Asq_GenePreview_SkillOriginalValue>原技能等级：{0}</Asq_GenePreview_SkillOriginalValue>
+  <Asq_GenePreview_SkillAfterXenogerm>异种胚芽植入后的预估技能等级：{0}</Asq_GenePreview_SkillAfterXenogerm>
+  <Asq_GenePreview_TraitAddedByGenes>该特性会由此异种胚芽中的基因添加。</Asq_GenePreview_TraitAddedByGenes>
+  <Asq_GenePreview_TraitUnsuppressedByGenes>该特性原本属于目标人物但被抑制，会因异种胚芽中的基因解除抑制而恢复生效。</Asq_GenePreview_TraitUnsuppressedByGenes>
+  <Asq_GenePreview_TraitRemovedByGenes>该特性会由此异种胚芽中的基因移除或抑制。</Asq_GenePreview_TraitRemovedByGenes>
+
+  <Asq_BuildCheck_AssemblerPowered>基因装配器供电</Asq_BuildCheck_AssemblerPowered>
+  <Asq_BuildCheck_GeneBanksPowered>所选基因库供电</Asq_BuildCheck_GeneBanksPowered>
+  <Asq_BuildCheck_PoweredCapacity>已通电容量：{0}</Asq_BuildCheck_PoweredCapacity>
+  <Asq_BuildCheck_Prerequisites>基因前置条件</Asq_BuildCheck_Prerequisites>
+  <Asq_BuildCheck_PrerequisitesOk>所选基因组已包含全部前置基因。</Asq_BuildCheck_PrerequisitesOk>
+  <Asq_BuildCheck_ResearchProject>研究项目</Asq_BuildCheck_ResearchProject>
+  <Asq_BuildInfo_Clean>无冲突、重复副本或冗余基因组。</Asq_BuildInfo_Clean>
+  <Asq_BuildInfo_Empty>选择基因组后，可在此查看警告和耗时。</Asq_BuildInfo_Empty>
+  <Asq_BuildWarning_Duplicates>所选基因组间的重复基因副本：{0}</Asq_BuildWarning_Duplicates>
+  <Asq_BuildWarning_OverwrittenGermline>目标人物将被覆盖的系谱基因：{0}</Asq_BuildWarning_OverwrittenGermline>
+  <Asq_BuildWarning_Redundant>已选中的冗余基因组：{0}</Asq_BuildWarning_Redundant>
+  <Asq_BuildWarning_Suppressed>被抑制的基因：{0}（{1}）</Asq_BuildWarning_Suppressed>
+
+  <Asq_ChipTooltip_ClickRemove>左键：将此基因组从所选内容中移除。右键：从基因库弹出。</Asq_ChipTooltip_ClickRemove>
+  <Asq_ClearSelection>清空</Asq_ClearSelection>
+  <Asq_ConfirmButton>确认？</Asq_ConfirmButton>
+  <Asq_CollapseAll>收起</Asq_CollapseAll>
+  <Asq_DedupeBanks>基因库去重</Asq_DedupeBanks>
+  <Asq_DedupeBanksShort>去重</Asq_DedupeBanksShort>
+  <Asq_DedupeBanksDesc>从相连的基因库中取出重复的基因组和整包冗余的多基因基因组并放到地上。</Asq_DedupeBanksDesc>
+  <Asq_DedupeNothing>相连的基因库中未发现重复或冗余的基因组。</Asq_DedupeNothing>
+  <Asq_DedupeResult>已取出重复基因组：{0}；冗余多基因组：{1}。</Asq_DedupeResult>
+  <Asq_ViewGenepackInfo>查看基因组信息</Asq_ViewGenepackInfo>
+  <Asq_ViewGeneInfo>查看基因信息：{0}</Asq_ViewGeneInfo>
+  <Asq_ViewGenesInPack>查看基因组内的基因信息…</Asq_ViewGenesInPack>
+  <Asq_Favorite_Add>收藏基因：{0}</Asq_Favorite_Add>
+  <Asq_Favorite_Remove>取消收藏：{0}</Asq_Favorite_Remove>
+  <Asq_Favorite_PackGene>收藏基因组内的基因…</Asq_Favorite_PackGene>
+  <Asq_SearchSuppressorsOfGene>以抑制模式搜索该基因</Asq_SearchSuppressorsOfGene>
+  <Asq_SearchSuppressorsInPack>以抑制模式搜索基因组内的基因…</Asq_SearchSuppressorsInPack>
+  <Asq_Search_SuppressTargets>当前抑制目标：{0}</Asq_Search_SuppressTargets>
+  <Asq_Search_SuppressNoTarget>未找到名称匹配“{0}”的目标基因</Asq_Search_SuppressNoTarget>
+  <Asq_Library_NoSuppressTarget>没有名称匹配“{0}”的目标基因。</Asq_Library_NoSuppressTarget>
+  <Asq_Library_NoSuppressMatch>没有能抑制以下目标基因的基因组：{0}</Asq_Library_NoSuppressMatch>
+  <Asq_GeneTooltip_SuppressTargets>可抵消 / 抑制的目标基因：{0}</Asq_GeneTooltip_SuppressTargets>
+  <Asq_MoreGenesSuffix>等 {0} 个</Asq_MoreGenesSuffix>
+  <Asq_EjectNoMap>基因库不在地图上，无法取出基因包。</Asq_EjectNoMap>
+  <Asq_EjectFailed>未能从基因库取出该基因包。</Asq_EjectFailed>
+  <Asq_ExpandAll>展开</Asq_ExpandAll>
+
+  <Asq_Filter_All>全部</Asq_Filter_All>
+  <Asq_Filter_HideRedundant>隐藏冗余</Asq_Filter_HideRedundant>
+  <Asq_Filter_HideRedundantDesc>将基因集合完全相同的基因组折叠为一项并显示 ×N 数量，不改变其他基因包的显示。</Asq_Filter_HideRedundantDesc>
+  <Asq_Filter_HideRedundantShort>隐藏重复</Asq_Filter_HideRedundantShort>
+  <Asq_Filter_Multi>多基因</Asq_Filter_Multi>
+  <Asq_Filter_Single>单基因</Asq_Filter_Single>
+
+  <Asq_Toolbar_MiniIconBackground>小图标背景</Asq_Toolbar_MiniIconBackground>
+  <Asq_Toolbar_MiniIconBackgroundShort>背景</Asq_Toolbar_MiniIconBackgroundShort>
+  <Asq_Toolbar_MiniIconBackgroundDesc>在迷你基因组块的小图标上绘制原版风格的基因背景（异种基因 / 系谱基因 / 超凡基因）。</Asq_Toolbar_MiniIconBackgroundDesc>
+  <Asq_Toolbar_MiniIconName>小图标名称</Asq_Toolbar_MiniIconName>
+  <Asq_Toolbar_MiniIconNameShort>名称</Asq_Toolbar_MiniIconNameShort>
+  <Asq_Toolbar_MiniIconNameDesc>在迷你基因组块的小图标底部显示基因名称，单行显示，过长时截断；悬停可查看完整信息。</Asq_Toolbar_MiniIconNameDesc>
+  <Asq_Toolbar_MiniIconStats>小图标属性</Asq_Toolbar_MiniIconStats>
+  <Asq_Toolbar_MiniIconStatsShort>属性</Asq_Toolbar_MiniIconStatsShort>
+  <Asq_Toolbar_MiniIconStatsDesc>在迷你基因图标上显示该基因自身的属性，以紧凑数字格式显示：超凡胶囊（绿色）/ 复杂性（蓝色）/ 代谢率（红色）；非超凡基因只显示后两项。</Asq_Toolbar_MiniIconStatsDesc>
+  <Asq_Toolbar_MiniIconFullSize>全尺寸图标</Asq_Toolbar_MiniIconFullSize>
+  <Asq_Toolbar_MiniIconFullSizeShort>全尺寸</Asq_Toolbar_MiniIconFullSizeShort>
+  <Asq_Toolbar_MiniIconFullSizeDesc>在迷你基因组块中使用与原版一致的 64×64 基因图标；关闭时使用 48×48 小图标。</Asq_Toolbar_MiniIconFullSizeDesc>
+  <Asq_Toolbar_FavoritesOnly>仅收藏</Asq_Toolbar_FavoritesOnly>
+  <Asq_Toolbar_FavoritesOnlyShort>仅收藏</Asq_Toolbar_FavoritesOnlyShort>
+  <Asq_Toolbar_FavoritesOnlyDesc>开启后只显示包含至少一个收藏基因的基因组；含收藏基因的基因组会以绿色高亮。</Asq_Toolbar_FavoritesOnlyDesc>
+  <Asq_Toolbar_SearchFilterOnly>仅过滤</Asq_Toolbar_SearchFilterOnly>
+  <Asq_Toolbar_SearchFilterOnlyShort>仅过滤</Asq_Toolbar_SearchFilterOnlyShort>
+  <Asq_Toolbar_SearchFilterOnlyDesc>开启后，搜索不会隐藏不匹配的基因组，而是保留全部条目并只用黄色高亮标出搜索结果；关闭时只显示匹配项。</Asq_Toolbar_SearchFilterOnlyDesc>
+  <Asq_Toolbar_CompactLibrary>紧凑显示</Asq_Toolbar_CompactLibrary>
+  <Asq_Toolbar_CompactLibraryShort>紧凑</Asq_Toolbar_CompactLibraryShort>
+  <Asq_Toolbar_CompactLibraryDesc>开启后，左侧基因库改用迷你基因图标样式绘制：每个基因组显示为一排小图标（遵循小图标背景 / 名称 / 属性 / 全尺寸设置），同一屏可容纳更多基因组；关闭时使用标准基因卡样式。</Asq_Toolbar_CompactLibraryDesc>
+  <Asq_Toolbar_UngroupedLibrary>无分组</Asq_Toolbar_UngroupedLibrary>
+  <Asq_Toolbar_UngroupedLibraryShort>无分组</Asq_Toolbar_UngroupedLibraryShort>
+  <Asq_Toolbar_UngroupedLibraryDesc>开启后，左侧基因库不再按基因分类和多基因组分区，而是把所有单基因与多基因基因组按当前排序方式平铺在同一列表中，一行放不下时自动换行；展开 / 收起按钮会隐藏。</Asq_Toolbar_UngroupedLibraryDesc>
+
+  <Asq_Footer_DuplicateCount>重复 {0} 个</Asq_Footer_DuplicateCount>
+  <Asq_Footer_RedundantCount>冗余 {0} 个</Asq_Footer_RedundantCount>
+  <Asq_Footer_SelectPacks>请选择基因组以开始</Asq_Footer_SelectPacks>
+  <Asq_Footer_SuppressedCount>抑制 {0} 个</Asq_Footer_SuppressedCount>
+
+  <Asq_GeneTooltip_Duplicate>{0} 出现在 {1} 个已选基因组中。</Asq_GeneTooltip_Duplicate>
+  <Asq_GeneTooltip_Selected>该基因将在生成的异种胚芽中生效。</Asq_GeneTooltip_Selected>
+  <Asq_GeneTooltip_Suppressed>因与{0}冲突而被抑制。</Asq_GeneTooltip_Suppressed>
+  <Asq_GeneTooltip_SuppressedGeneric>该基因被另一个已选基因抑制。</Asq_GeneTooltip_SuppressedGeneric>
+
+  <Asq_HidePreview>隐藏预览</Asq_HidePreview>
+  <Asq_Assembler_SplitterTip>按住拖动可调整左右面板宽度，双击恢复默认比例。</Asq_Assembler_SplitterTip>
+  <Asq_Library_Empty>相连的基因库中没有基因组。请建造或为基因库供电，或检查基因装配器连接的设施。</Asq_Library_Empty>
+  <Asq_Library_FilteredEmpty>没有符合当前筛选条件的基因组。</Asq_Library_FilteredEmpty>
+  <Asq_Library_FavoritesEmpty>没有包含收藏基因的基因组。可在基因或基因组右键菜单中收藏基因。</Asq_Library_FavoritesEmpty>
+  <Asq_Library_MultiSection>多基因组（{0}）</Asq_Library_MultiSection>
+  <Asq_Library_NoMatch>没有符合搜索条件的基因组。</Asq_Library_NoMatch>
+  <Asq_Library_Uncategorized>未分类</Asq_Library_Uncategorized>
+  <Asq_Search_ModesTip>搜索语法：&#10;• 普通关键词：按基因组名称、基因名称、基因分类搜索&#10;• !关键词：查找名称匹配关键词的目标基因本身，以及能抵消 / 抑制它的基因&#10;• @关键词：查找 Mod 名称匹配关键词的 Mod 所含的基因&#10;• #A/#C/#M+数字：精确筛选超凡胶囊 / 复杂度 / 代谢效率等于该值的基因（如 #m2）；后面可再接关键词，如 #m2 皮</Asq_Search_ModesTip>
+
+  <Asq_PackTooltip_ClickAdd>点击将此基因组加入所选内容。</Asq_PackTooltip_ClickAdd>
+  <Asq_PackTooltip_ClickRemove>点击将此基因组从所选内容中移除。</Asq_PackTooltip_ClickRemove>
+  <Asq_PackTooltip_ContainsSuppressed>包含至少一个因与当前所选基因冲突而被抑制的基因。</Asq_PackTooltip_ContainsSuppressed>
+  <Asq_PackTooltip_IdenticalCopies>基因库中共有 {0} 个完全相同的基因组。</Asq_PackTooltip_IdenticalCopies>
+  <Asq_PackTooltip_NewForPawn>至少会添加一个目标人物当前未生效的基因。</Asq_PackTooltip_NewForPawn>
+  <Asq_PackTooltip_OverridesGermline>会覆盖目标人物的一个系谱基因。</Asq_PackTooltip_OverridesGermline>
+  <Asq_PackTooltip_Pack>基因组：{0}</Asq_PackTooltip_Pack>
+  <Asq_PackTooltip_Redundant>与当前所选内容冗余：其所有基因都已在装配的异种胚芽中生效。</Asq_PackTooltip_Redundant>
+  <Asq_PackTooltip_RedundantSelected>冗余：移除此基因组不会使所选内容少掉任何基因。</Asq_PackTooltip_RedundantSelected>
+  <Asq_PackTooltip_Selected>已选中。</Asq_PackTooltip_Selected>
+
+  <Asq_Preview_ArchCapsules>超凡胶囊：{0}</Asq_Preview_ArchCapsules>
+  <Asq_Preview_BuildChecklist>装配检查清单</Asq_Preview_BuildChecklist>
+  <Asq_Preview_BuildNotes>成本、耗时与警告</Asq_Preview_BuildNotes>
+  <Asq_Preview_Complexity>异种胚芽复杂度：{0} / {1}</Asq_Preview_Complexity>
+  <Asq_Preview_FinalMetabolism>最终代谢率：{0}</Asq_Preview_FinalMetabolism>
+  <Asq_Preview_FinalMetabolismLabel>最终代谢率</Asq_Preview_FinalMetabolismLabel>
+  <Asq_Preview_MetabolismTooltip_Germline>系谱基因（未被覆盖）：{0}</Asq_Preview_MetabolismTooltip_Germline>
+  <Asq_Preview_MetabolismTooltip_Incoming>本次基因（生效）：{0}</Asq_Preview_MetabolismTooltip_Incoming>
+  <Asq_Preview_GeneComplexity>复杂度：{0}</Asq_Preview_GeneComplexity>
+  <Asq_Preview_GeneMetabolic>代谢效率：{0}</Asq_Preview_GeneMetabolic>
+  <Asq_Preview_GeneOverridden>该基因将被“{0}”覆盖。</Asq_Preview_GeneOverridden>
+  <Asq_Preview_GeneClickHint>左键：将此基因组从所选内容中移除。右键：从基因库弹出。</Asq_Preview_GeneClickHint>
+  <Asq_Preview_GermlineGenes>系谱基因（{0}）</Asq_Preview_GermlineGenes>
+  <Asq_Preview_PawnInfoLine>{0} · {1} · {2}</Asq_Preview_PawnInfoLine>
+  <Asq_Preview_NoGermlineGenes>没有生效的系谱基因。</Asq_Preview_NoGermlineGenes>
+  <Asq_Preview_NoOverwritten>不会覆盖任何系谱基因。</Asq_Preview_NoOverwritten>
+  <Asq_Preview_NoPawn>未选择目标人物</Asq_Preview_NoPawn>
+  <Asq_Preview_NoPawnDesc>使用此面板顶部的角色选择器，预览对殖民者的影响。</Asq_Preview_NoPawnDesc>
+  <Asq_Preview_NoPawnHeader>未选择人物。</Asq_Preview_NoPawnHeader>
+  <Asq_Preview_NoSkills>没有技能。</Asq_Preview_NoSkills>
+  <Asq_Preview_NoTraitChanges>当前所选内容不会改变特性。</Asq_Preview_NoTraitChanges>
+  <Asq_Preview_OverwrittenTooltipTitle>被覆盖的系谱基因</Asq_Preview_OverwrittenTooltipTitle>
+  <Asq_Preview_PawnTooltip>{0}&#10;&#10;{1}&#10;年龄：{2}&#10;性别：{3}</Asq_Preview_PawnTooltip>
+  <Asq_Preview_PawnArchiteImplant>超凡植入体等级：{0}</Asq_Preview_PawnArchiteImplant>
+  <Asq_BuildCheck_ArchitesNotConsumed>已启用 VCT 超凡胶囊永久植入：基因装配器不再需要或消耗超凡胶囊。</Asq_BuildCheck_ArchitesNotConsumed>
+  <Asq_Preview_GeneSource_Germline>系谱基因</Asq_Preview_GeneSource_Germline>
+  <Asq_Preview_GeneSource_Xenogerm>当前异种胚芽基因</Asq_Preview_GeneSource_Xenogerm>
+  <Asq_Preview_GeneWillBeReplaced>该基因属于目标人物当前的异种胚芽，将被所选基因组替换。</Asq_Preview_GeneWillBeReplaced>
+  <Asq_Preview_XenogermGenes>异种胚芽基因</Asq_Preview_XenogermGenes>
+  <Asq_Preview_NoXenogermGenes>没有异种胚芽基因。</Asq_Preview_NoXenogermGenes>
+  <Asq_Preview_SelectPawn>选择目标人物……</Asq_Preview_SelectPawn>
+  <Asq_Preview_Group_Skills>技能</Asq_Preview_Group_Skills>
+  <Asq_Preview_Group_SkillsWithPassionChanges>技能 · 兴趣变化 {0}</Asq_Preview_Group_SkillsWithPassionChanges>
+  <Asq_Preview_PassionLine>兴趣：{0} → {1}{2}</Asq_Preview_PassionLine>
+  <Asq_Preview_PassionLineUnchanged>兴趣：{0}（无变化）</Asq_Preview_PassionLineUnchanged>
+  <Asq_Preview_PassionStepAdded>加入“{0}”：{1} → {2}</Asq_Preview_PassionStepAdded>
+  <Asq_Preview_PassionStepRemoved>移除旧异种基因“{0}”：{1} → {2}</Asq_Preview_PassionStepRemoved>
+  <Asq_Preview_PassionStepInactive>该基因最终未生效（被抑制或未满足生效条件），但原版仍会结算兴趣变动。</Asq_Preview_PassionStepInactive>
+  <Asq_Preview_PassionNoChangeParen>（无变化）</Asq_Preview_PassionNoChangeParen>
+  <Asq_Preview_SkillAptitudeLine>基因加成：{0} → {1}{2}</Asq_Preview_SkillAptitudeLine>
+  <Asq_Preview_SkillAptitudeGained>新增加成“{0}”：{1}</Asq_Preview_SkillAptitudeGained>
+  <Asq_Preview_SkillAptitudeLost>失去加成“{0}”：{1}</Asq_Preview_SkillAptitudeLost>
+  <Asq_Preview_Group_DragTip>点击展开或折叠；按住标题栏拖动可调整分组顺序。</Asq_Preview_Group_DragTip>
+  <Asq_Preview_Tab_Build>装配</Asq_Preview_Tab_Build>
+  <Asq_Preview_Tab_ImpactGenes>影响与基因</Asq_Preview_Tab_ImpactGenes>
+  <Asq_Preview_GenesSection>目标人物基因</Asq_Preview_GenesSection>
+  <Asq_Preview_NoSelectablePawn>没有可预览的人物</Asq_Preview_NoSelectablePawn>
+  <Asq_Preview_BadgeCurrent>当前</Asq_Preview_BadgeCurrent>
+  <Asq_Preview_BadgeComa>昏迷中</Asq_Preview_BadgeComa>
+  <Asq_Preview_BadgeLowMetabolism>代谢不足</Asq_Preview_BadgeLowMetabolism>
+  <Asq_Preview_BadgeIdeology>教义禁止</Asq_Preview_BadgeIdeology>
+  <Asq_Preview_RoleColonist>殖民者</Asq_Preview_RoleColonist>
+  <Asq_Preview_RolePrisoner>囚犯</Asq_Preview_RolePrisoner>
+  <Asq_Preview_RoleSlave>奴隶</Asq_Preview_RoleSlave>
+  <Asq_Preview_RoleGhoul>食尸鬼</Asq_Preview_RoleGhoul>
+  <Asq_Preview_RoleOther>其他</Asq_Preview_RoleOther>
+  <Asq_Preview_PawnTipIdentity>{0} · {1} 岁 · {2}</Asq_Preview_PawnTipIdentity>
+  <Asq_Preview_PawnTipMetabolism>当前代谢：{0}</Asq_Preview_PawnTipMetabolism>
+  <Asq_Preview_PawnTipMetabolismChange>代谢：{0} → {1}</Asq_Preview_PawnTipMetabolismChange>
+  <Asq_Preview_WarnComaTip>处于异种化昏迷，暂时无法植入或提取。</Asq_Preview_WarnComaTip>
+  <Asq_Preview_WarnLowMetabolismTip>植入后代谢效率 {0}（下限 {1}），原版不允许植入。</Asq_Preview_WarnLowMetabolismTip>
+  <Asq_Preview_WarnIdeologyTip>意识形态禁止该人物接受此类植入。</Asq_Preview_WarnIdeologyTip>
+
+  <Asq_RemoveRedundant>精简（{0}）</Asq_RemoveRedundant>
+  <Asq_RemoveRedundantShort>精简</Asq_RemoveRedundantShort>
+  <Asq_RemoveRedundantDesc>移除这样的已选基因组：其全部基因也由其他已选基因组提供。</Asq_RemoveRedundantDesc>
+  <Asq_Selection_Header>已选：{0} 个基因组 → {1} 个最终基因</Asq_Selection_Header>
+  <Asq_Selection_SuppressedGenes>被抑制的基因（{0}）</Asq_Selection_SuppressedGenes>
+  <Asq_ShowPreview>显示预览</Asq_ShowPreview>
+
+  <Asq_Sort_Category>类别</Asq_Sort_Category>
+  <Asq_Sort_Complexity>复杂度</Asq_Sort_Complexity>
+  <Asq_Sort_GeneCount>基因数量</Asq_Sort_GeneCount>
+  <Asq_Sort_Label>排序：{0}</Asq_Sort_Label>
+  <Asq_Sort_Metabolism>代谢效率</Asq_Sort_Metabolism>
+  <Asq_Sort_Name>名称</Asq_Sort_Name>
+
+  <Asq_Template_ArchiteStock>超凡胶囊：{0}</Asq_Template_ArchiteStock>
+  <Asq_Template_ArchiteStockInsufficient>超凡胶囊：{0}（需 {1}）</Asq_Template_ArchiteStockInsufficient>
+  <Asq_Template_ArchiteTooltip_Title>超凡胶囊</Asq_Template_ArchiteTooltip_Title>
+  <Asq_Template_ArchiteTooltip_Stock>殖民地库存：{0}</Asq_Template_ArchiteTooltip_Stock>
+  <Asq_Template_ArchiteTooltip_Required>当前模板需要：{0}</Asq_Template_ArchiteTooltip_Required>
+  <Asq_Template_ArchiteTooltip_Enough>库存充足，可以装配当前模板。</Asq_Template_ArchiteTooltip_Enough>
+  <Asq_Template_ArchiteTooltip_Short>库存不足，还缺 {0} 个。</Asq_Template_ArchiteTooltip_Short>
+  <Asq_Template_ArchiteTooltip_NotNeeded>当前模板不需要超凡胶囊。</Asq_Template_ArchiteTooltip_NotNeeded>
+  <Asq_Template_ArchiteTooltip_NoTemplate>未选择模板。</Asq_Template_ArchiteTooltip_NoTemplate>
+  <Asq_Template_ArchiteTooltip_VctNotConsumed>已启用 VCT 超凡胶囊永久植入：基因装配器不再消耗超凡胶囊。</Asq_Template_ArchiteTooltip_VctNotConsumed>
+  <Asq_Template_AllAvailable>全部 {0} 个基因组均可在你的基因库中找到。</Asq_Template_AllAvailable>
+  <Asq_Template_Empty>还没有保存的模板。选择基因组后点击“保存模板”即可创建。</Asq_Template_Empty>
+  <Asq_Template_EntryMissing>缺少 {0}</Asq_Template_EntryMissing>
+  <Asq_Template_EntrySummary>{1}/{0} 基因组可用</Asq_Template_EntrySummary>
+  <Asq_Template_RowMoreGenes>另有 {0} 个基因：{1}</Asq_Template_RowMoreGenes>
+  <Asq_Template_MissingBeforeLoad>缺少 {0} 个基因组 — 载入时只会选择可用的基因组。</Asq_Template_MissingBeforeLoad>
+  <Asq_Template_NoPacksToLoad>相连的基因库中没有此模板所需的基因组。</Asq_Template_NoPacksToLoad>
+  <Asq_Template_OpenFailed>模板选择器打开失败，详见日志。</Asq_Template_OpenFailed>
+  <Asq_Template_PackAvailable>可用</Asq_Template_PackAvailable>
+  <Asq_Template_PackIndex>基因组 {0}：{1}</Asq_Template_PackIndex>
+  <Asq_Template_PackMissing>缺失</Asq_Template_PackMissing>
+  <Asq_Template_PackMissingTip>你的基因库中没有与此基因组匹配的基因包。</Asq_Template_PackMissingTip>
+  <Asq_Template_PartialAvailable>可用基因组：{0} / {1}</Asq_Template_PartialAvailable>
+  <Asq_Template_Export>导出到全局</Asq_Template_Export>
+  <Asq_Template_ExportTooltip>将此模板保存到 Mod 设置中的全局模板库，可跨存档使用。</Asq_Template_ExportTooltip>
+  <Asq_Template_Exported>已导出模板：{NAME}</Asq_Template_Exported>
+  <Asq_Template_ExportUpdated>已更新全局模板：{NAME}</Asq_Template_ExportUpdated>
+  <Asq_Template_ExportIdentical>全局模板库中已有内容相同的模板：{NAME}</Asq_Template_ExportIdentical>
+  <Asq_Template_ConfirmOverwriteGlobal>全局模板库中已存在同名模板“{NAME}”。覆盖后无法撤销，是否继续？</Asq_Template_ConfirmOverwriteGlobal>
+  <Asq_Template_ConfirmReplaceLocal>本存档模板中已存在同名模板“{NAME}”。覆盖后无法撤销，是否继续？</Asq_Template_ConfirmReplaceLocal>
+  <Asq_Template_ImportMissingGenes>以下基因在当前环境不存在，保存到本存档模板后将被丢弃（全局模板不受影响）：{0}</Asq_Template_ImportMissingGenes>
+  <Asq_Template_ImportNoGenes>当前环境中没有可保存到本存档模板的基因。</Asq_Template_ImportNoGenes>
+  <Asq_Template_ImportAlreadyExists>本存档模板中已存在内容相同的模板“{NAME}”。</Asq_Template_ImportAlreadyExists>
+  <Asq_Template_LoadGlobalTooltip>载入全局模板只应用当前选择，不会写入本存档模板库；如需保留请使用右侧“保存到本存档模板”。</Asq_Template_LoadGlobalTooltip>
+  <Asq_Template_DeleteFailed>删除模板失败，详见日志。</Asq_Template_DeleteFailed>
+  <Asq_Template_GlobalTag>全局</Asq_Template_GlobalTag>
+  <Asq_Template_Imported>已保存到本存档模板：{NAME}</Asq_Template_Imported>
+  <Asq_Template_ImportedReplaced>已保存到本存档模板：{NAME}（已替换同名模板）</Asq_Template_ImportedReplaced>
+  <Asq_Template_ExportFailed>导出失败：无法写入 Mod 设置。</Asq_Template_ExportFailed>
+  <Asq_Template_SaveSettingsFailed>无法写入 Mod 设置文件，改动可能未保存。</Asq_Template_SaveSettingsFailed>
+  <Asq_Template_RenameDuplicate>已存在同名模板“{NAME}”，请换一个名称。</Asq_Template_RenameDuplicate>
+  <Asq_Template_QuickSelect>模板快速选择</Asq_Template_QuickSelect>
+  <Asq_Template_QuickSelectDesc>开启后，鼠标悬停即选择对应条目并更新预览；点击条目会直接载入该来源。</Asq_Template_QuickSelectDesc>
+  <Asq_Template_PawnPreview>角色预览</Asq_Template_PawnPreview>
+  <Asq_Template_PawnPreviewDesc>开启后，右侧改为显示当前预览角色在所选条目效果下的植入预览界面（使用点击“载入”时实际会选中的基因包模拟）。</Asq_Template_PawnPreviewDesc>
+  <Asq_Template_PreviewUnavailable>无可预览基因</Asq_Template_PreviewUnavailable>
+  <Asq_Template_PreviewUnavailableDesc>当前基因库无法为这个模板凑出任何可载入的基因包，先补充基因库后再预览。</Asq_Template_PreviewUnavailableDesc>
+  <Asq_Template_LooseMode>宽松匹配</Asq_Template_LooseMode>
+  <Asq_Template_LooseModeDesc>忽略基因组分组与重复基因，只按模板总基因集合匹配；可使用多个小基因包拆分/合并替代一个基因组，不会使用含模板外基因的基因包。</Asq_Template_LooseModeDesc>
+  <Asq_Template_LooseSummary>覆盖 {0}/{1} 基因</Asq_Template_LooseSummary>
+  <Asq_Template_LooseAllAvailable>已覆盖全部 {0} 个基因。</Asq_Template_LooseAllAvailable>
+  <Asq_Template_LoosePartialAvailable>已覆盖 {0} / {1} 个基因，缺少 {2} 个。</Asq_Template_LoosePartialAvailable>
+  <Asq_Template_LooseMissingBeforeLoad>缺少 {0} 个基因 — 载入时只会选择能覆盖的部分。</Asq_Template_LooseMissingBeforeLoad>
+  <Asq_Template_LooseMissingMessage>模板“{NAME}”缺少以下基因：{GENES}</Asq_Template_LooseMissingMessage>
+  <Asq_Template_ExportMissingTip>以下基因定义在当前环境中不存在：{0}</Asq_Template_ExportMissingTip>
+  <Asq_Template_PackPartial>部分可用</Asq_Template_PackPartial>
+  <Asq_Template_PackPartialTip>该基因组的部分基因已被当前基因库覆盖。</Asq_Template_PackPartialTip>
+  <Asq_Template_GeneProvidedBy>由“{0}”提供</Asq_Template_GeneProvidedBy>
+  <Asq_Template_MissingGeneDef>基因定义缺失</Asq_Template_MissingGeneDef>
+  <Asq_Template_MissingGeneDefDesc>当前环境无法解析基因定义“{0}”（可能缺少对应 Mod）。</Asq_Template_MissingGeneDefDesc>
+  <Asq_Template_PackMissingDefs>无法解析的基因定义：{0}</Asq_Template_PackMissingDefs>
+  <Asq_Template_MissingDefsNotice>缺失 {0} 个基因定义（当前环境无法解析）。</Asq_Template_MissingDefsNotice>
+
+  <Asq_Tooltip_DuplicateGenes>所选基因组间的重复基因</Asq_Tooltip_DuplicateGenes>
+  <Asq_Tooltip_RedundantPacks>冗余的已选基因组</Asq_Tooltip_RedundantPacks>
+  <Asq_UseVanillaUI>原版界面</Asq_UseVanillaUI>
+  <Asq_UseNewUI>新版界面</Asq_UseNewUI>
+  <Asq_SwitchUIButton>⇄</Asq_SwitchUIButton>
+  <Asq_SwitchToVanillaDesc>返回原版基因装配器界面。原版界面上有按钮可切回此界面。</Asq_SwitchToVanillaDesc>
+  <Asq_SwitchToNewDesc>切换到新版基因装配器界面。</Asq_SwitchToNewDesc>
+  <Asq_MiniSelection_Empty>未选择基因组</Asq_MiniSelection_Empty>
+  <Asq_MiniSelection_EmptyTip>从左侧基因库中选择基因组，即可在“异种胚芽基因”一栏中预览。</Asq_MiniSelection_EmptyTip>
+  <Asq_NoGeneAssemblerOnMap>本地图上没有基因装配器。</Asq_NoGeneAssemblerOnMap>
+  <Asq_OpenGeneAssembler>打开基因装配器</Asq_OpenGeneAssembler>
+
+  <Asq_Preview_Tab_ImplantInfo>植入信息</Asq_Preview_Tab_ImplantInfo>
+  <Asq_Preview_GeneSource_Implant>将植入的异种基因</Asq_Preview_GeneSource_Implant>
+  <Asq_Preview_GeneSource_Template>来自当前模板的基因</Asq_Preview_GeneSource_Template>
+  <Asq_Preview_GeneWillBeReplacedByImplant>该基因属于目标人物当前的异种胚芽，将被本次植入替换。</Asq_Preview_GeneWillBeReplacedByImplant>
+  <Asq_Preview_ImplantGenes>将植入的异种基因（{0}）</Asq_Preview_ImplantGenes>
+  <Asq_Preview_TemplateGenes>模板基因（{0}）</Asq_Preview_TemplateGenes>
+  <Asq_Preview_CurrentXenogermGenes>当前异种基因（将被替换）</Asq_Preview_CurrentXenogermGenes>
+  <Asq_Preview_ComplexityOnly>异种胚芽复杂度：{0}</Asq_Preview_ComplexityOnly>
+  <Asq_Implant_GenesSummary>将植入：{0} 个基因 → {1} 个最终生效</Asq_Implant_GenesSummary>
+  <Asq_Implant_GenesSummaryTip>将植入的基因（{0}）&#10;{1}</Asq_Implant_GenesSummaryTip>
+  <Asq_Implant_SuppressedList>被抑制的基因（{0}）：{1}</Asq_Implant_SuppressedList>
+  <Asq_ImplantInfo_XenogermSection>异种胚芽</Asq_ImplantInfo_XenogermSection>
+  <Asq_ImplantInfo_XenogermLine>{0} · {1} 个基因</Asq_ImplantInfo_XenogermLine>
+  <Asq_ImplantInfo_XenogermFallbackName>未命名异种胚芽</Asq_ImplantInfo_XenogermFallbackName>
+  <Asq_ImplantInfo_TargetSection>目标人物</Asq_ImplantInfo_TargetSection>
+  <Asq_ImplantInfo_TargetLine>{0}（{1}）</Asq_ImplantInfo_TargetLine>
+  <Asq_ImplantInfo_TargetTransition>{0} → {1}</Asq_ImplantInfo_TargetTransition>
+  <Asq_ImplantInfo_ReplacedSection>将被替换的现有异种基因（{0}）</Asq_ImplantInfo_ReplacedSection>
+  <Asq_ImplantInfo_NoReplaced>目标人物当前没有异种基因。</Asq_ImplantInfo_NoReplaced>
+  <Asq_ImplantInfo_SurgerySection>手术需求</Asq_ImplantInfo_SurgerySection>
+  <Asq_ImplantInfo_Medicine>所需药物：{0}</Asq_ImplantInfo_Medicine>
+  <Asq_ImplantInfo_ArchiteImplant>超凡植入体等级：当前 {0} / 需要 {1}</Asq_ImplantInfo_ArchiteImplant>
+  <Asq_ImplantInfo_ComaDuration>预计昏迷时长：{0}</Asq_ImplantInfo_ComaDuration>
+  <Asq_ImplantInfo_ComaDurationRange>{0} ~ {1}</Asq_ImplantInfo_ComaDurationRange>
+  <Asq_ImplantInfo_ComaNote>实际时长会随执行医生的医疗技能与医疗设施质量变化。</Asq_ImplantInfo_ComaNote>
+  <Asq_ImplantInfo_ComaFallback>预计昏迷时长随医生医疗技能和医疗设施变化。</Asq_ImplantInfo_ComaFallback>
+  <Asq_ImplantInfo_WarningsSection>警告</Asq_ImplantInfo_WarningsSection>
+  <Asq_ImplantInfo_WarnOverwrittenGermline>会被覆盖的系谱基因：{0}</Asq_ImplantInfo_WarnOverwrittenGermline>
+  <Asq_ImplantInfo_WarnSuppressed>因冲突被抑制的基因：{0}（{1}）</Asq_ImplantInfo_WarnSuppressed>
+  <Asq_ImplantInfo_WarnDuplicates>重复基因副本：{0}</Asq_ImplantInfo_WarnDuplicates>
+  <Asq_ImplantInfo_WarnReplaceXenogenes>目标人物原有的 {0} 个异种基因将被全部替换。</Asq_ImplantInfo_WarnReplaceXenogenes>
+  <Asq_ImplantInfo_NoWarnings>没有警告。</Asq_ImplantInfo_NoWarnings>
+
+  <Asq_Implant_PreviewTitle>植入异种胚芽 — {0}</Asq_Implant_PreviewTitle>
+  <Asq_Implant_TargetLine>目标：{0}（当前异种人：{1}）</Asq_Implant_TargetLine>
+  <Asq_Implant_TargetLineTransition>目标：{0}（当前异种人：{1} → 植入后：{2}）</Asq_Implant_TargetLineTransition>
+  <Asq_Implant_Confirm>确认植入</Asq_Implant_Confirm>
+  <Asq_Implant_Cancel>取消</Asq_Implant_Cancel>
+  <Asq_Implant_Close>关闭</Asq_Implant_Close>
+  <Asq_Implant_Unnamed>未命名异种胚芽</Asq_Implant_Unnamed>
+  <Asq_Implant_Footer_ReplaceXenogenes>将替换现有异种基因 {0} 个</Asq_Implant_Footer_ReplaceXenogenes>
+  <Asq_Implant_Footer_OverwriteGermline>覆盖系谱基因 {0} 个</Asq_Implant_Footer_OverwriteGermline>
+  <Asq_Implant_Footer_Suppressed>抑制 {0} 个</Asq_Implant_Footer_Suppressed>
+  <Asq_Implant_Footer_Duplicates>重复 {0} 个</Asq_Implant_Footer_Duplicates>
+  <Asq_Implant_Footer_NoWarnings>无警告</Asq_Implant_Footer_NoWarnings>
+  <Asq_Implant_Footer_ArchiteShort>超凡植入体不足（需 {0}，当前 {1}）</Asq_Implant_Footer_ArchiteShort>
+  <Asq_Implant_Footer_ArchiteShortTip>该异种胚芽要求目标人物的超凡植入体等级不少于其超凡基因数量；请先让目标人物使用或手术植入足够数量的超凡胶囊。</Asq_Implant_Footer_ArchiteShortTip>
+  <Asq_ArchiteImplantLevelTooLow>超凡植入体等级不足（需要 {0}，当前 {1}）</Asq_ArchiteImplantLevelTooLow>
+  <Asq_Implant_PreviewButton>预览植入效果</Asq_Implant_PreviewButton>
+  <Asq_Implant_PreviewButtonLabel>预览</Asq_Implant_PreviewButtonLabel>
+
+  <Asq_SelectXenogerm_Title>选择要植入的异种胚芽</Asq_SelectXenogerm_Title>
+  <Asq_SelectXenogerm_TitleForPawn>为 {0} 选择异种胚芽</Asq_SelectXenogerm_TitleForPawn>
+  <Asq_SelectXenogerm_Count>地图上共 {0} 个</Asq_SelectXenogerm_Count>
+  <Asq_SelectXenogerm_Empty>地图上没有可用的异种胚芽。</Asq_SelectXenogerm_Empty>
+  <Asq_SelectXenogerm_EmptyDesc>需要地图上存在未被迷雾遮蔽的异种胚芽物品。</Asq_SelectXenogerm_EmptyDesc>
+  <Asq_SelectXenogerm_SearchPlaceholder>搜索胚芽或基因…</Asq_SelectXenogerm_SearchPlaceholder>
+  <Asq_SelectXenogerm_GeneCount>{0} 个基因</Asq_SelectXenogerm_GeneCount>
+  <Asq_SelectXenogerm_Implantable>可植入</Asq_SelectXenogerm_Implantable>
+  <Asq_SelectXenogerm_MetTooLow>代谢不足</Asq_SelectXenogerm_MetTooLow>
+  <Asq_SelectXenogerm_IdeoForbidden>教义禁止</Asq_SelectXenogerm_IdeoForbidden>
+  <Asq_SelectXenogerm_EmptyGenes>该异种胚芽不包含任何基因。</Asq_SelectXenogerm_EmptyGenes>
+  <Asq_SelectXenogerm_DisabledMetTooltip>植入后代谢效率 {0}（下限 {1}），无法植入。</Asq_SelectXenogerm_DisabledMetTooltip>
+  <Asq_SelectXenogerm_DisabledIdeoTooltip>意识形态禁止该人物接受此类植入。</Asq_SelectXenogerm_DisabledIdeoTooltip>
+  <Asq_SelectXenogerm_BsNoXenogerms>基因禁止</Asq_SelectXenogerm_BsNoXenogerms>
+  <Asq_SelectXenogerm_DisabledBsNoXenogerms>该人物携带禁止异种胚胎的基因，无法接受植入。</Asq_SelectXenogerm_DisabledBsNoXenogerms>
+  <Asq_SelectXenogerm_ArchiteShort>超凡植入体不足（需 {0}，当前 {1}）</Asq_SelectXenogerm_ArchiteShort>
+  <Asq_SelectXenogerm_DisabledArchiteTooltip>目标人物的超凡植入体等级不足（需要 {0}，当前 {1}），无法植入。</Asq_SelectXenogerm_DisabledArchiteTooltip>
+  <Asq_ImplantUI_SwitchToVanillaDesc>返回原版植入流程界面（异种胚芽选择、目标人物菜单与确认框）。原版确认框与异种胚芽选择窗口上有按钮可切回预览界面；原版目标人物菜单没有切回按钮，需在模组设置中关闭“植入流程使用原版界面”后切回。</Asq_ImplantUI_SwitchToVanillaDesc>
+  <Asq_ImplantUI_SwitchToNewDesc>切换到带预览的异种胚芽选择、目标人物选择与确认界面。</Asq_ImplantUI_SwitchToNewDesc>
+  <Asq_Preview_StatChangesTitle>属性变化</Asq_Preview_StatChangesTitle>
+  <Asq_Preview_StatChangesCount>属性变化（{0}）</Asq_Preview_StatChangesCount>
+  <Asq_Preview_StatShowTotals>显示总值</Asq_Preview_StatShowTotals>
+  <Asq_Preview_StatTotalsTooltip>勾选后，属性行改为显示当前属性总值与替换基因后的属性总值（基于当前属性与基因修正变化估算）。能力值变化会单独列出，不换算为属性总值；也不预演基因带来的特性或健康变化。</Asq_Preview_StatTotalsTooltip>
+  <Asq_Preview_NoStatChanges>基因未直接改变属性。</Asq_Preview_NoStatChanges>
+  <Asq_Preview_NoStatTotalsChanges>模拟后没有属性变化。</Asq_Preview_NoStatTotalsChanges>
+  <Asq_Preview_StatNone>无</Asq_Preview_StatNone>
+  <Asq_Preview_StatTooltip_Current>当前生效基因的修正：</Asq_Preview_StatTooltip_Current>
+  <Asq_Preview_StatTooltip_After>模拟后生效基因的修正（含未被覆盖的系谱基因）：</Asq_Preview_StatTooltip_After>
+  <Asq_Preview_StatTooltip_CurrentTotal>当前属性：{0}</Asq_Preview_StatTooltip_CurrentTotal>
+  <Asq_Preview_StatTooltip_AfterTotal>模拟后属性：{0}</Asq_Preview_StatTooltip_AfterTotal>
+  <Asq_Preview_StatTooltip_Indirect>该属性由基因的间接效果改变（如能力值、疼痛等），没有直接的基因属性修正。</Asq_Preview_StatTooltip_Indirect>
+  <Asq_Preview_StatTooltip_Note>仅统计基因直接提供的属性修正（偏移、系数与条件修正）；最终属性还会受到特性、健康、装备等其他来源影响。</Asq_Preview_StatTooltip_Note>
+  <Asq_Preview_StatTooltip_NoteTotals>模拟总值由当前属性与基因修正变化估算，沿用当前特性、健康、装备等其他状态，不预演基因强制或抑制特性、植入后健康变化等副作用。</Asq_Preview_StatTooltip_NoteTotals>
+  <Asq_Preview_CapChangesCount>能力变化（{0}）</Asq_Preview_CapChangesCount>
+  <Asq_Preview_CapSetMax>上限</Asq_Preview_CapSetMax>
+  <Asq_Preview_CapTooltip_Note>模拟后基因列表为未被覆盖的系谱基因与本次选择的异种基因；冲突时异种基因优先，对应系谱基因不生效。能力值变化可能进一步影响依赖该能力的属性；属性总值行不包含这部分间接影响。</Asq_Preview_CapTooltip_Note>
+  <Asq_Preview_GeneRandomConflict>该基因处于随机生效冲突中：植入时原版会在相互冲突的基因里随机挑选生效者，当前预览按其中一种可能结果展示。</Asq_Preview_GeneRandomConflict>
+  <Asq_GeneTooltip_RandomChosenConflict>该基因与其他基因冲突；植入时原版会在冲突基因中随机选择生效者（预览按其中一种可能结果展示）。</Asq_GeneTooltip_RandomChosenConflict>
+  <Asq_Selection_RandomConflictTooltip>随机生效冲突（植入时在这些基因中随机选择生效者）：</Asq_Selection_RandomConflictTooltip>
+  <Asq_Preview_RandomConflictTooltip>存在随机生效冲突：植入时原版会在下列基因中随机决定生效者，预览只展示其中一种可能结果</Asq_Preview_RandomConflictTooltip>
+  <Asq_Footer_RandomConflictCount>随机冲突 {0} 个</Asq_Footer_RandomConflictCount>
+  <Asq_BuildWarning_RandomConflict>随机生效冲突：{0} 个基因（{1}）</Asq_BuildWarning_RandomConflict>
+  <Asq_ImplantInfo_WarnRandomConflict>随机生效冲突：{0}（植入时随机选择生效者）</Asq_ImplantInfo_WarnRandomConflict>
+  <Asq_GeneTooltip_RandomConflictOthers>同组随机冲突基因：{0}</Asq_GeneTooltip_RandomConflictOthers>
+  <Asq_SelectedPacksButton>已选基因包（{0}）</Asq_SelectedPacksButton>
+  <Asq_SelectedPacksButtonDesc>展开 / 收起下方的已选基因包面板；包括被当前筛选或搜索隐藏的已选基因组。</Asq_SelectedPacksButtonDesc>
+  <Asq_RemoveSelectedPackOption>移除：{0}</Asq_RemoveSelectedPackOption>
+  <Asq_StatGroup_Section_Capacities>能力修正（{0}）</Asq_StatGroup_Section_Capacities>
+  <Asq_StatGroup_Section_Stats>属性（{0}）</Asq_StatGroup_Section_Stats>
+  <Asq_StatGroup_Section_Conditional>条件属性修正（{0}）</Asq_StatGroup_Section_Conditional>
+  <Asq_StatGroup_Section_Damage>伤害系数（{0}）</Asq_StatGroup_Section_Damage>
+  <Asq_Preview_ConditionalTooltip_Condition>条件：{0}</Asq_Preview_ConditionalTooltip_Condition>
+  <Asq_Preview_ConditionalTooltip_Effect>修正：{0}</Asq_Preview_ConditionalTooltip_Effect>
+  <Asq_Preview_ConditionalTooltip_AddedSource>新增来源：{0}</Asq_Preview_ConditionalTooltip_AddedSource>
+  <Asq_Preview_ConditionalTooltip_RemovedSource>移除来源：{0}</Asq_Preview_ConditionalTooltip_RemovedSource>
+  <Asq_Preview_ConditionalTooltip_AddedApplied>当前条件满足，已计入上方属性修正。</Asq_Preview_ConditionalTooltip_AddedApplied>
+  <Asq_Preview_ConditionalTooltip_AddedNotApplied>当前条件未满足，未计入上方属性修正；条件满足后才会生效。</Asq_Preview_ConditionalTooltip_AddedNotApplied>
+  <Asq_Preview_ConditionalTooltip_RemovedApplied>移除前条件满足，该修正随基因移除而失效，已反映在上方属性修正。</Asq_Preview_ConditionalTooltip_RemovedApplied>
+  <Asq_Preview_ConditionalTooltip_RemovedNotApplied>移除前条件未满足，不影响属性数值。</Asq_Preview_ConditionalTooltip_RemovedNotApplied>
+  <Asq_Preview_ConditionalTooltip_NotEvaluated>未评估条件是否满足，未计入上方属性修正。</Asq_Preview_ConditionalTooltip_NotEvaluated>
+  <Asq_Preview_DamageFactorTooltip_Note>仅统计基因直接提供的伤害系数；最终承伤还会受到其他来源影响。</Asq_Preview_DamageFactorTooltip_Note>
+  <Asq_Preview_AbilityGained>获得：{0}</Asq_Preview_AbilityGained>
+  <Asq_Preview_AbilityLost>失去：{0}</Asq_Preview_AbilityLost>
+  <Asq_Preview_Empty_Abilities>无能力变化。</Asq_Preview_Empty_Abilities>
+  <Asq_Preview_AbilityTooltip_Gained>模拟后将获得该能力。</Asq_Preview_AbilityTooltip_Gained>
+  <Asq_Preview_AbilityTooltip_Lost>模拟后将失去该能力。</Asq_Preview_AbilityTooltip_Lost>
+  <Asq_Preview_Empty_Thoughts>无情绪或想法变化。</Asq_Preview_Empty_Thoughts>
+  <Asq_Preview_ThoughtGained>获得：{0}</Asq_Preview_ThoughtGained>
+  <Asq_Preview_ThoughtLost>失去：{0}</Asq_Preview_ThoughtLost>
+  <Asq_Preview_ThoughtNullified>消除：{0}</Asq_Preview_ThoughtNullified>
+  <Asq_Preview_ThoughtNoLongerNullified>不再消除：{0}</Asq_Preview_ThoughtNoLongerNullified>
+  <Asq_Preview_ThoughtTooltip_Gained>模拟后获得该想法：心情 {0}。</Asq_Preview_ThoughtTooltip_Gained>
+  <Asq_Preview_ThoughtTooltip_Lost>模拟后失去该想法：不再获得其 {0} 的心情影响。</Asq_Preview_ThoughtTooltip_Lost>
+  <Asq_Preview_ThoughtTooltip_Nullified>模拟后消除该想法：不再受其 {0} 的心情影响。</Asq_Preview_ThoughtTooltip_Nullified>
+  <Asq_Preview_ThoughtTooltip_NoLongerNullified>模拟后不再消除该想法：重新受其 {0} 的心情影响。</Asq_Preview_ThoughtTooltip_NoLongerNullified>
+  <Asq_Preview_ThoughtTooltip_NegativeRemoved>该想法为负面心情，消除后不再承受此心情惩罚。</Asq_Preview_ThoughtTooltip_NegativeRemoved>
+  <Asq_Appearance_GroupTitle>外形对比</Asq_Appearance_GroupTitle>
+  <Asq_Appearance_GroupTitleWithChanges>外形对比 · {0} 项变化</Asq_Appearance_GroupTitleWithChanges>
+  <Asq_Appearance_GroupTitleDebug>外形对比 · 调试</Asq_Appearance_GroupTitleDebug>
+  <Asq_Appearance_GroupTitleDebugWithChanges>外形对比 · {0} 项变化 · 调试</Asq_Appearance_GroupTitleDebugWithChanges>
+  <Asq_Appearance_Direction_North>北</Asq_Appearance_Direction_North>
+  <Asq_Appearance_Direction_East>东</Asq_Appearance_Direction_East>
+  <Asq_Appearance_Direction_South>南</Asq_Appearance_Direction_South>
+  <Asq_Appearance_Direction_West>西</Asq_Appearance_Direction_West>
+  <Asq_Appearance_DirectionTooltip>当前预览朝向：{0}</Asq_Appearance_DirectionTooltip>
+  <Asq_Appearance_RotateCWTooltip>顺时针旋转 90°（当前朝向：{0}）</Asq_Appearance_RotateCWTooltip>
+  <Asq_Appearance_RotateCCWTooltip>逆时针旋转 90°（当前朝向：{0}）</Asq_Appearance_RotateCCWTooltip>
+  <Asq_Appearance_Refresh>刷新</Asq_Appearance_Refresh>
+  <Asq_Appearance_RefreshTooltip>重新读取当前人物状态，重建影子角色与左右肖像（用于外部改动后外观未及时更新时）。</Asq_Appearance_RefreshTooltip>
+  <Asq_Appearance_Label_Current>当前</Asq_Appearance_Label_Current>
+  <Asq_Appearance_Label_After>模拟后</Asq_Appearance_Label_After>
+  <Asq_Appearance_Label_BaselineDebug>原始基线</Asq_Appearance_Label_BaselineDebug>
+  <Asq_Appearance_Label_RealDebug>真实人物（调试）</Asq_Appearance_Label_RealDebug>
+  <Asq_Appearance_NoChange>模拟后外形无变化。</Asq_Appearance_NoChange>
+  <Asq_Appearance_None>无</Asq_Appearance_None>
+  <Asq_Appearance_CreateFailed>无法生成模拟外形（影子角色创建失败）。</Asq_Appearance_CreateFailed>
+  <Asq_Appearance_RenderFailed>外形渲染失败，暂无法显示预览肖像。</Asq_Appearance_RenderFailed>
+  <Asq_Appearance_PortraitTooltip>朝向：{0}\n仅显示未着装的身体、头发、胡须与基因特征。</Asq_Appearance_PortraitTooltip>
+  <Asq_Appearance_Tooltip_ColorNote>颜色取基因的标称代表色，忽略随机亮度浮动。</Asq_Appearance_Tooltip_ColorNote>
+  <Asq_Appearance_Tooltip_StandardOnly>常规预览只模拟标准外观字段与基因渲染节点，不执行 PostAdd 等模组副作用。</Asq_Appearance_Tooltip_StandardOnly>
+  <Asq_Appearance_SourceGenes>来源基因：{0}</Asq_Appearance_SourceGenes>
+  <Asq_Appearance_SourceGeneric>由外形基因变化导致。</Asq_Appearance_SourceGeneric>
+  <Asq_Appearance_Visible>可见</Asq_Appearance_Visible>
+  <Asq_Appearance_Hidden>隐藏</Asq_Appearance_Hidden>
+  <Asq_Appearance_Change_BodyType>体型：{0} → {1}</Asq_Appearance_Change_BodyType>
+  <Asq_Appearance_Change_HeadType>头型：{0} → {1}</Asq_Appearance_Change_HeadType>
+  <Asq_Appearance_Change_HairDef>发型：{0} → {1}</Asq_Appearance_Change_HairDef>
+  <Asq_Appearance_Change_HairColor>发色：{0} → {1}</Asq_Appearance_Change_HairColor>
+  <Asq_Appearance_Change_SkinColor>肤色：{0} → {1}</Asq_Appearance_Change_SkinColor>
+  <Asq_Appearance_Change_Beard>胡须：{0} → {1}</Asq_Appearance_Change_Beard>
+  <Asq_Appearance_Change_Fur>毛皮：{0} → {1}</Asq_Appearance_Change_Fur>
+  <Asq_Appearance_Change_TattoosVisible>纹身：{0} → {1}</Asq_Appearance_Change_TattoosVisible>
+  <Asq_Appearance_Change_RenderAdded>新增特征：{0}</Asq_Appearance_Change_RenderAdded>
+  <Asq_Appearance_Change_RenderRemoved>移除特征：{0}</Asq_Appearance_Change_RenderRemoved>
+  <Asq_Appearance_RandomHint>随机生效：当前展示为 {0}</Asq_Appearance_RandomHint>
+  <Asq_Appearance_RandomHintCandidates>随机生效：当前展示为 {0}\n候选：{1}</Asq_Appearance_RandomHintCandidates>
+  <Asq_Appearance_RandomHintClickTip>左键点击可切换到下一个候选基因。</Asq_Appearance_RandomHintClickTip>
+  <Asq_Appearance_RandomHintLocked>调试模式下右侧为真实角色，随机结果由游戏实际决定，无法切换。</Asq_Appearance_RandomHintLocked>
+  <Asq_Appearance_QuickPreview>快捷预览</Asq_Appearance_QuickPreview>
+  <Asq_Appearance_QuickPreviewTip>开启后，鼠标指向的基因会被视为额外加入进行外形预览；移开鼠标即恢复，不会改动实际选择和角色基因。</Asq_Appearance_QuickPreviewTip>
+  <Asq_Appearance_QuickPreviewDebugLocked>外形调试模式下不可用：悬停切换基因会在真实角色上触发大量添加基因事件。</Asq_Appearance_QuickPreviewDebugLocked>
+  <Asq_Appearance_Debug_Toggle>调试</Asq_Appearance_Debug_Toggle>
+  <Asq_Appearance_Debug_ToggleTooltip>调试模式：通过原版真实 API 直接修改目标角色的基因，全部副作用会真实发生；退出时只尽力恢复，不保证无残留，可能被视为作弊，建议仅用于测试存档或复制角色。</Asq_Appearance_Debug_ToggleTooltip>
+  <Asq_Appearance_Debug_DisabledByOtherTooltip>另一个窗口正在进行调试会话，请先退出该会话。</Asq_Appearance_Debug_DisabledByOtherTooltip>
+  <Asq_Appearance_Debug_UnavailablePawn>仅生物科技启用且拥有基因追踪器的角色可进入调试直写。</Asq_Appearance_Debug_UnavailablePawn>
+  <Asq_Appearance_Debug_ConfirmTitle>启用外形调试模式</Asq_Appearance_Debug_ConfirmTitle>
+  <Asq_Appearance_Debug_ConfirmText>调试模式将直接修改真实角色的基因，并触发原版与模组的真实副作用（能力、特性、Hediff、心情、随机外观等）。关闭时仅尽力恢复，不保证无残留；该操作可能被视为作弊，建议仅在测试存档上使用。\n\n确定启用吗？</Asq_Appearance_Debug_ConfirmText>
+  <Asq_Appearance_Debug_ActiveHint>调试中：右侧为被真实修改的角色，切换选择会继续通过真实 API 应用；关闭调试或关闭窗口会尽力还原。</Asq_Appearance_Debug_ActiveHint>
+  <Asq_Appearance_Debug_ActiveHintShort>调试中：右侧为真实角色</Asq_Appearance_Debug_ActiveHintShort>
+  <Asq_Appearance_ListSeparator>、</Asq_Appearance_ListSeparator>
+  <Asq_Appearance_Debug_ResidualText>已尝试恢复“{0}”的基因，但检测到残留：{1}。建议读取存档或手动修复。</Asq_Appearance_Debug_ResidualText>
+  <Asq_Sandbox_Toggle>沙盒模式</Asq_Sandbox_Toggle>
+  <Asq_Sandbox_ToggleDesc>进入/退出沙盒模式：展示全部基因供自由选择与预览，不消耗基因库，也不能装配。普通模式与沙盒模式各自保留独立的已选集合，切换时直接还原该模式之前的已选内容。</Asq_Sandbox_ToggleDesc>
+  <Asq_Sandbox_LibraryTitle>沙盒 · 全部基因 ({0})</Asq_Sandbox_LibraryTitle>
+  <Asq_Sandbox_LibraryTitleCount>沙盒 · 全部基因 ({0} / {1})</Asq_Sandbox_LibraryTitleCount>
+  <Asq_Sandbox_EmptyLibrary>沙盒基因库中没有可用的基因。</Asq_Sandbox_EmptyLibrary>
+  <Asq_Sandbox_SelectedPacksButton>沙盒已选（{0}）</Asq_Sandbox_SelectedPacksButton>
+  <Asq_Sandbox_SelectedPacksButtonDesc>展开 / 收起下方的沙盒已选面板；沙盒选择不代表真实已选基因包。</Asq_Sandbox_SelectedPacksButtonDesc>
+  <Asq_Sandbox_FooterHint>沙盒模式：自由选择基因与预览，点击“自动选择”转为真实基因组</Asq_Sandbox_FooterHint>
+  <Asq_Sandbox_CannotAssemble>沙盒模式下不能直接装配。点击右下角“自动选择”会按当前基因库挑选真实基因组并切回普通模式。</Asq_Sandbox_CannotAssemble>
+  <Asq_Sandbox_AutoSelect>自动选择</Asq_Sandbox_AutoSelect>
+  <Asq_Sandbox_AutoSelectDesc>按当前基因库为沙盒已选基因贪心挑选真实基因组，并切回普通模式。</Asq_Sandbox_AutoSelectDesc>
+  <Asq_Sandbox_AutoSelectEmpty>先在沙盒中选择基因，再使用“自动选择”。</Asq_Sandbox_AutoSelectEmpty>
+  <Asq_Sandbox_AutoSelectSelected>已自动选择 {0} 个基因组并切回普通模式。</Asq_Sandbox_AutoSelectSelected>
+  <Asq_Sandbox_AutoSelectMissingGenes>已自动选择 {0} 个基因组；以下基因在基因库中没有可用基因组，未选中：{1}</Asq_Sandbox_AutoSelectMissingGenes>
+  <Asq_Sandbox_TemplateLoadMissing>模板“{NAME}”缺少以下基因：{GENES}</Asq_Sandbox_TemplateLoadMissing>
+  <Asq_Sandbox_ChipTooltip>左键：将此基因从沙盒选择中移除。</Asq_Sandbox_ChipTooltip>
+  <Asq_Sandbox_Import>从角色导入…</Asq_Sandbox_Import>
+  <Asq_Sandbox_ImportDesc>从当前地图上任意角色的异种基因、系谱基因或二者总和导入基因到沙盒选择。异种型与自定义异种型请从模板/异种型选择窗口载入。</Asq_Sandbox_ImportDesc>
+  <Asq_SandboxImport_Title>从角色导入基因到沙盒</Asq_SandboxImport_Title>
+  <Asq_SandboxImport_ModeXenogenes>异种基因</Asq_SandboxImport_ModeXenogenes>
+  <Asq_SandboxImport_ModeEndogenes>系谱基因</Asq_SandboxImport_ModeEndogenes>
+  <Asq_SandboxImport_ModeAll>基因总和</Asq_SandboxImport_ModeAll>
+  <Asq_SandboxImport_EmptySource>该来源没有基因。</Asq_SandboxImport_EmptySource>
+  <Asq_SandboxImport_SelectSource>请选择一个导入来源。</Asq_SandboxImport_SelectSource>
+  <Asq_SandboxImport_NoAvailable>该来源没有沙盒基因库中可用的基因。</Asq_SandboxImport_NoAvailable>
+  <Asq_SandboxImport_Replace>替换沙盒选择</Asq_SandboxImport_Replace>
+  <Asq_SandboxImport_Append>追加到沙盒选择</Asq_SandboxImport_Append>
+  <Asq_SandboxImport_Replaced>已导入 {0} 个基因并替换沙盒选择。</Asq_SandboxImport_Replaced>
+  <Asq_SandboxImport_Appended>已将 {0} 个基因追加到沙盒选择。</Asq_SandboxImport_Appended>
+  <Asq_SandboxImport_Missing>以下基因不在沙盒基因库中，已跳过：{0}</Asq_SandboxImport_Missing>
+  <Asq_SandboxImport_NoSandbox>沙盒模式已退出，无法导入。</Asq_SandboxImport_NoSandbox>
+  <Asq_Picker_OpenFailed>选择窗口打开失败，已关闭，详见日志。</Asq_Picker_OpenFailed>
+  <Asq_SourcePicker_Title>选择模板或异种型</Asq_SourcePicker_Title>
+  <Asq_SourcePicker_Open>载入模板 / 异种型…</Asq_SourcePicker_Open>
+  <Asq_Source_Empty>还没有模板或异种型。在装配器里保存模板，或把自定义异种型存为模板后会显示在这里。</Asq_Source_Empty>
+  <Asq_Source_SearchPlaceholder>搜索名称或基因…</Asq_Source_SearchPlaceholder>
+  <Asq_Source_FilterAll>全部</Asq_Source_FilterAll>
+  <Asq_Source_FilterTemplate>模板</Asq_Source_FilterTemplate>
+  <Asq_Source_FilterXenotype>异种型</Asq_Source_FilterXenotype>
+  <Asq_Source_SectionLocalTemplates>本存档模板（{0}）</Asq_Source_SectionLocalTemplates>
+  <Asq_Source_SectionGlobalTemplates>全局模板（{0}）</Asq_Source_SectionGlobalTemplates>
+  <Asq_Source_SectionSaveCustomXenotypes>本存档自定义异种型（{0}）</Asq_Source_SectionSaveCustomXenotypes>
+  <Asq_Source_SectionCustomXenotypes>磁盘自定义异种型（{0}）</Asq_Source_SectionCustomXenotypes>
+  <Asq_Source_SectionDefXenotypes>原版异种型（{0}）</Asq_Source_SectionDefXenotypes>
+  <Asq_Source_EntryGeneCount>{0} 个基因 · {1}</Asq_Source_EntryGeneCount>
+  <Asq_Source_EntryCustomTag>自定义</Asq_Source_EntryCustomTag>
+  <Asq_Source_EntryVanillaTag>原版</Asq_Source_EntryVanillaTag>
+  <Asq_Source_KindLocalTemplate>本存档模板</Asq_Source_KindLocalTemplate>
+  <Asq_Source_KindGlobalTemplate>全局模板</Asq_Source_KindGlobalTemplate>
+  <Asq_Source_KindSaveCustomXenotype>本存档自定义异种型</Asq_Source_KindSaveCustomXenotype>
+  <Asq_Source_KindCustomXenotype>磁盘自定义异种型</Asq_Source_KindCustomXenotype>
+  <Asq_Source_KindXenotypeDef>原版异种型</Asq_Source_KindXenotypeDef>
+  <Asq_Source_StatusAllAvailable>基因可用 {0}</Asq_Source_StatusAllAvailable>
+  <Asq_Source_StatusAllDefsMissing>全部基因定义缺失（{0} 个）</Asq_Source_StatusAllDefsMissing>
+  <Asq_Source_StatusPartial>覆盖 {0}/{1}，缺 {2} 个</Asq_Source_StatusPartial>
+  <Asq_Source_MissingGenesTip>当前基因库缺少以下基因：{0}</Asq_Source_MissingGenesTip>
+  <Asq_Source_AllDefsMissingTitle>全部基因定义缺失</Asq_Source_AllDefsMissingTitle>
+  <Asq_Source_AllDefsMissingDesc>该异种型引用的基因定义在当前环境中均无法解析，可能缺少对应的 Mod。</Asq_Source_AllDefsMissingDesc>
+  <Asq_Source_AllDefsMissingLoadBlocked>“{NAME}”的全部基因定义在当前环境中无法解析，无法载入。</Asq_Source_AllDefsMissingLoadBlocked>
+  <Asq_Source_ConvertToXenotype>转为异种型…</Asq_Source_ConvertToXenotype>
+  <Asq_Source_ConvertToXenotypeTooltip>把这些基因保存为一个自定义异种型文件（.xtp），可在开局角色编辑器或异种型编辑器中加载。</Asq_Source_ConvertToXenotypeTooltip>
+  <Asq_Source_SaveAsTemplate>存为模板</Asq_Source_SaveAsTemplate>
+  <Asq_Source_SaveAsTemplateTooltip>把这个自定义异种型存为当前存档的模板（每个基因保存为一个单基因基因组）。</Asq_Source_SaveAsTemplateTooltip>
+  <Asq_Source_SaveToLocal>保存到本存档模板</Asq_Source_SaveToLocal>
+  <Asq_Source_SaveToLocalTooltip>将全局模板复制并保存到当前存档的模板库。当前环境不存在的基因会提示后丢弃，且不会修改全局模板。</Asq_Source_SaveToLocalTooltip>
+  <Asq_Source_LoadReplace>替换并载入</Asq_Source_LoadReplace>
+  <Asq_Source_LoadReplaceDesc>用该来源的基因替换当前沙盒选择，并套用其名称与图标。需要沙盒基因库中存在对应基因。</Asq_Source_LoadReplaceDesc>
+  <Asq_Source_LoadAppend>追加</Asq_Source_LoadAppend>
+  <Asq_Source_LoadAppendDesc>只把该来源的基因追加到当前沙盒选择，不改变当前名称、名称锁定与图标。</Asq_Source_LoadAppendDesc>
+  <Asq_Source_LoadMissing>{NAME} 缺少以下基因：{GENES}</Asq_Source_LoadMissing>
+  <Asq_Source_LoadFailed>载入失败，详见日志。</Asq_Source_LoadFailed>
+  <Asq_Source_NoMatch>没有匹配的条目。</Asq_Source_NoMatch>
+  <Asq_Source_NoMatchClearSearch>清除搜索</Asq_Source_NoMatchClearSearch>
+  <Asq_Source_SelectHint>请从左侧选择一个条目。</Asq_Source_SelectHint>
+  <Asq_Source_LooseModeFlatNote>异种型按基因集合覆盖判断，不受此项影响。</Asq_Source_LooseModeFlatNote>
+  <Asq_Source_OriginFileOnly>来自磁盘 .xtp 文件；可重命名或删除该文件</Asq_Source_OriginFileOnly>
+  <Asq_Source_OriginSaveOnly>来自当前存档的自定义异种型列表（只读，不可重命名或删除）</Asq_Source_OriginSaveOnly>
+  <Asq_Source_SaveToFile>保存到文件</Asq_Source_SaveToFile>
+  <Asq_Source_SaveToFileTooltip>把这个异种型的基因保存为一个自定义异种型文件（.xtp），可在开局角色编辑器或异种型编辑器中加载；不会修改当前存档的自定义异种型列表。</Asq_Source_SaveToFileTooltip>
+  <Asq_Source_SaveToFileTitle>保存为自定义异种型文件</Asq_Source_SaveToFileTitle>
+  <Asq_Source_ConvertTitle>转为自定义异种型</Asq_Source_ConvertTitle>
+  <Asq_Source_ConvertSubtitle>来源：{0}</Asq_Source_ConvertSubtitle>
+  <Asq_Source_NameLabel>名称</Asq_Source_NameLabel>
+  <Asq_Source_ConvertInheritable>可遗传</Asq_Source_ConvertInheritable>
+  <Asq_Source_ConvertInheritableDesc>系谱基因会传给后代；异种基因只随异种胚芽植入。</Asq_Source_ConvertInheritableDesc>
+  <Asq_Source_ConvertIgnoreRestrictions>忽略限制</Asq_Source_ConvertIgnoreRestrictions>
+  <Asq_Source_ConvertIgnoreRestrictionsDesc>允许保存存在互斥基因冲突的异种型；缺少前置基因仍会被阻止。</Asq_Source_ConvertIgnoreRestrictionsDesc>
+  <Asq_Source_ConvertMissingDefs>以下基因在当前环境中不存在，不会写入：{0}</Asq_Source_ConvertMissingDefs>
+  <Asq_Source_ConvertMissingDefsCount>当前环境有 {0} 个基因定义无法解析，转换后不会写入。</Asq_Source_ConvertMissingDefsCount>
+  <Asq_Source_ConfirmMissingDefs>是否继续转换？</Asq_Source_ConfirmMissingDefs>
+  <Asq_Source_ConvertBuildFailed>转换数据构建失败，详见日志；当前无法继续转换。</Asq_Source_ConvertBuildFailed>
+  <Asq_Source_ConvertWarningsHeader>保存前请确认以下警告：</Asq_Source_ConvertWarningsHeader>
+  <Asq_Source_ConvertReady>可以保存。</Asq_Source_ConvertReady>
+  <Asq_Source_ConfirmButton>保存</Asq_Source_ConfirmButton>
+  <Asq_Source_ConfirmOverwriteXenotype>已存在名为“{NAME}”的自定义异种型文件，继续将覆盖它。是否继续？</Asq_Source_ConfirmOverwriteXenotype>
+  <Asq_Source_ConvertedToXenotype>已保存自定义异种型：{NAME}</Asq_Source_ConvertedToXenotype>
+  <Asq_Source_SaveXenotypeFailed>保存自定义异种型失败，详见日志。</Asq_Source_SaveXenotypeFailed>
+  <Asq_Source_RenameXenotypeDuplicate>已存在名为“{NAME}”的自定义异种型，请换一个名称。</Asq_Source_RenameXenotypeDuplicate>
+  <Asq_Source_RenameXenotypeFailed>重命名自定义异种型失败，详见日志。</Asq_Source_RenameXenotypeFailed>
+  <Asq_Source_DeleteXenotypeFailed>删除自定义异种型失败，详见日志。</Asq_Source_DeleteXenotypeFailed>
+  <Asq_Source_ConfirmDeleteXenotypeFile>确定要删除自定义异种型“{NAME}”吗？对应的 .xtp 文件会从磁盘删除。</Asq_Source_ConfirmDeleteXenotypeFile>
+  <Asq_Source_XenotypeSaveOnlyReadOnly>该自定义异种型只存在于当前存档的异种型列表中，是只读的，无法在此重命名或删除。</Asq_Source_XenotypeSaveOnlyReadOnly>
+  <Asq_Source_SaveAsTemplateTitle>存为当前存档模板</Asq_Source_SaveAsTemplateTitle>
+  <Asq_Source_SaveAsTemplateSubtitle>来源：{0}</Asq_Source_SaveAsTemplateSubtitle>
+  <Asq_Source_SaveAsTemplateNote>模板不保存可遗传标记；每个基因会作为一个单基因基因组保存。</Asq_Source_SaveAsTemplateNote>
+  <Asq_Source_SaveAsTemplateConfirm>保存模板</Asq_Source_SaveAsTemplateConfirm>
+  <Asq_Source_TemplateConflictHint>当前存档已有同名模板“{NAME}”，确认后将覆盖它。</Asq_Source_TemplateConflictHint>
+  <Asq_Source_ConfirmOverwriteTemplate>当前存档已有名为“{NAME}”的模板，继续将覆盖旧模板。是否继续？</Asq_Source_ConfirmOverwriteTemplate>
+  <Asq_Source_UseSuggestedName>改用建议名称</Asq_Source_UseSuggestedName>
+  <Asq_Source_TemplateSuffix>{0} 模板</Asq_Source_TemplateSuffix>
+  <Asq_Source_NoGenesToSave>该异种型没有任何基因，无法存为模板。</Asq_Source_NoGenesToSave>
+  <Asq_Source_SavedAsTemplate>已保存模板：{NAME}</Asq_Source_SavedAsTemplate>
+  <Asq_Source_SaveTemplateFailed>保存模板失败，详见日志。</Asq_Source_SaveTemplateFailed>
+  <Asq_Source_SaveTemplateNotInList>模板写入后未出现在模板库中，保存可能失败。</Asq_Source_SaveTemplateNotInList>
+  <Asq_Source_NameInvalidChars>名称只能包含字母、数字、空格及 ' - . 等少数符号。</Asq_Source_NameInvalidChars>
+  <Asq_SandboxImport_NoPawns>当前地图上没有可导入基因的角色。</Asq_SandboxImport_NoPawns>
+  <Asq_GeneTooltip_RejectedByRace>该种族无法接受此基因，植入后不会生效。</Asq_GeneTooltip_RejectedByRace>
+  <Asq_Implant_Footer_RejectedByRace>种族限制 {0} 个</Asq_Implant_Footer_RejectedByRace>
+  <Asq_Implant_Footer_RejectedByRaceTip>以下基因受目标人物所属种族的限制（HAR），植入后不会生效：</Asq_Implant_Footer_RejectedByRaceTip>
+  <Asq_Selection_RejectedByRace>被种族限制的基因（{0}）</Asq_Selection_RejectedByRace>
+  <Asq_ImplantInfo_WarnRejectedByRace>该种族无法接受的基因：{0}（{1}）</Asq_ImplantInfo_WarnRejectedByRace>
+  <Asq_BuildWarning_RejectedByRace>种族限制（不会生效）：{0}（{1}）</Asq_BuildWarning_RejectedByRace>
+
+  <Asq_PickerSave_Title>保存模板</Asq_PickerSave_Title>
+  <Asq_PickerSave_OpenDesc>打开模板选择器：预览当前选择将要保存的内容，可另存为新模板，或选择已有模板对比差异并更新。</Asq_PickerSave_OpenDesc>
+  <Asq_PickerSave_NewTarget>保存为新模板</Asq_PickerSave_NewTarget>
+  <Asq_PickerSave_NewTargetSub>当前选择 · {0} 个基因组</Asq_PickerSave_NewTargetSub>
+  <Asq_PickerSave_NewTargetDesc>用当前在装配器中选择的基因组创建一个新模板；名称可在右侧修改。</Asq_PickerSave_NewTargetDesc>
+  <Asq_PickerSave_ScopeLocal>本存档模板</Asq_PickerSave_ScopeLocal>
+  <Asq_PickerSave_ScopeGlobal>全局模板</Asq_PickerSave_ScopeGlobal>
+  <Asq_PickerSave_UpdateSection>更新已有模板（{0}）</Asq_PickerSave_UpdateSection>
+  <Asq_PickerSave_UpdateGlobalSection>更新全局模板（{0}）</Asq_PickerSave_UpdateGlobalSection>
+  <Asq_PickerSave_NoExisting>还没有可更新的本存档模板。</Asq_PickerSave_NoExisting>
+  <Asq_PickerSave_NoExistingGlobal>还没有可更新的全局模板。</Asq_PickerSave_NoExistingGlobal>
+  <Asq_PickerSave_NameLabel>模板名称</Asq_PickerSave_NameLabel>
+  <Asq_PickerSave_NewSummary>新模板 · 基因组 {0} · 基因 {1}</Asq_PickerSave_NewSummary>
+  <Asq_PickerSave_UpdateSummary>将更新此模板 · 基因组 {0} · 基因 {1}</Asq_PickerSave_UpdateSummary>
+  <Asq_PickerSave_UpdateSummaryTip>更新会保留所选模板的名称与图标，仅用当前选择的基因组内容替换它。</Asq_PickerSave_UpdateSummaryTip>
+  <Asq_PickerSave_SaveNewButton>保存为新模板</Asq_PickerSave_SaveNewButton>
+  <Asq_PickerSave_UpdateButton>更新模板</Asq_PickerSave_UpdateButton>
+  <Asq_PickerSave_SaveNewDesc>用当前选择创建一个新模板（保存位置由上方作用域决定）。</Asq_PickerSave_SaveNewDesc>
+  <Asq_PickerSave_UpdateButtonDesc>用当前选择的内容替换所选模板的基因组（保留名称与图标）。</Asq_PickerSave_UpdateButtonDesc>
+  <Asq_PickerSave_Updated>已更新模板：{NAME}</Asq_PickerSave_Updated>
+  <Asq_PickerSave_SavedGlobal>已保存到全局模板库：{NAME}</Asq_PickerSave_SavedGlobal>
+  <Asq_PickerSave_UpdatedGlobal>已更新全局模板：{NAME}</Asq_PickerSave_UpdatedGlobal>
+  <Asq_PickerSave_DiffTitle>与“{NAME}”的差异</Asq_PickerSave_DiffTitle>
+  <Asq_PickerSave_DiffCounts>基因组 {0} → {1} · 基因 {2} → {3}</Asq_PickerSave_DiffCounts>
+  <Asq_PickerSave_DiffSame>内容与所选模板相同，无需更新。</Asq_PickerSave_DiffSame>
+  <Asq_PickerSave_DiffGrouping>基因集合相同，但基因组分组、顺序或名称有变化。</Asq_PickerSave_DiffGrouping>
+  <Asq_PickerSave_DiffAdded>新增（{0}）</Asq_PickerSave_DiffAdded>
+  <Asq_PickerSave_DiffRemoved>移除（{0}）</Asq_PickerSave_DiffRemoved>
+  <Asq_PickerSave_DiffAddedTip>保存后将新增以下基因：{0}</Asq_PickerSave_DiffAddedTip>
+  <Asq_PickerSave_DiffRemovedTip>保存后将移除以下基因：{0}</Asq_PickerSave_DiffRemovedTip>
+  <Asq_PickerSave_NoGenes>没有可保存的基因组，请先在装配器中选择基因组。</Asq_PickerSave_NoGenes>
+  <Asq_PickerSave_NameEmpty>模板名称不能为空。</Asq_PickerSave_NameEmpty>
+  <Asq_PickerSave_WillOverwrite>已存在同名模板“{NAME}”，保存将覆盖它。</Asq_PickerSave_WillOverwrite>
+  <Asq_PickerSave_ConfirmUpdate>将用当前选择覆盖模板“{NAME}”的原有基因组（保留名称与图标），且无法撤销。是否继续？</Asq_PickerSave_ConfirmUpdate>
+  <Asq_PickerSave_TargetUnavailable>所选模板当前无法更新。</Asq_PickerSave_TargetUnavailable>
+
+  <Asq_PawnPicker_Subtitle>{0} ({1})</Asq_PawnPicker_Subtitle>
+  <Asq_PawnPicker_ShowPortraits>显示肖像</Asq_PawnPicker_ShowPortraits>
+  <Asq_PawnPicker_ShowPortraitsDesc>在人物选择窗口中显示人物肖像；关闭后隐藏肖像以节省空间。</Asq_PawnPicker_ShowPortraitsDesc>
+  <Asq_PawnPicker_QuickSelect>Pawn快速选择</Asq_PawnPicker_QuickSelect>
+  <Asq_PawnPicker_QuickSelectDesc>开启后，鼠标悬停即选中人物并更新预览；点击人物会直接确认选择并关闭窗口。</Asq_PawnPicker_QuickSelectDesc>
+  <Asq_PawnPicker_Title>选择预览人物</Asq_PawnPicker_Title>
+  <Asq_PawnPicker_Count>人物 {0}</Asq_PawnPicker_Count>
+  <Asq_PawnPicker_Empty>没有可选的人物。</Asq_PawnPicker_Empty>
+  <Asq_PawnPicker_EmptyDesc>当前地图上没有可作为预览目标的殖民者、囚犯、奴隶或食尸鬼。</Asq_PawnPicker_EmptyDesc>
+  <Asq_PawnPicker_Confirm>选择</Asq_PawnPicker_Confirm>
+
+  <Asq_SandboxImport_Count>地图角色 {0}</Asq_SandboxImport_Count>
+  <Asq_SandboxImport_FilterAll>全部</Asq_SandboxImport_FilterAll>
+  <Asq_SandboxImport_FilterColonist>殖民者</Asq_SandboxImport_FilterColonist>
+  <Asq_SandboxImport_FilterPrisoner>囚犯</Asq_SandboxImport_FilterPrisoner>
+  <Asq_SandboxImport_FilterOther>其他</Asq_SandboxImport_FilterOther>
+  <Asq_SandboxImport_SectionColonist>殖民者（{0}）</Asq_SandboxImport_SectionColonist>
+  <Asq_SandboxImport_SectionPrisonerOrSlave>囚犯与奴隶（{0}）</Asq_SandboxImport_SectionPrisonerOrSlave>
+  <Asq_SandboxImport_SectionOther>其他角色（{0}）</Asq_SandboxImport_SectionOther>
+  <Asq_SandboxImport_SearchPlaceholder>搜索角色、异种或基因…</Asq_SandboxImport_SearchPlaceholder>
+  <Asq_SandboxImport_AvailableRatio>可用 {0}/{1}</Asq_SandboxImport_AvailableRatio>
+  <Asq_SandboxImport_SummaryAvailable>可导入 {0} 个基因</Asq_SandboxImport_SummaryAvailable>
+  <Asq_SandboxImport_SummaryWithMissing>可导入 {0} 个基因 · 沙盒缺失 {1} 个</Asq_SandboxImport_SummaryWithMissing>
+  <Asq_SandboxImport_MissingListTip>以下基因不在沙盒基因库中，导入时会跳过：{0}</Asq_SandboxImport_MissingListTip>
+  <Asq_SandboxImport_ModeCount>{0}（{1}）</Asq_SandboxImport_ModeCount>
+  <Asq_SandboxImport_RowTooltipStats>沙盒可用 {0} 个 · 缺失 {1} 个</Asq_SandboxImport_RowTooltipStats>
+  <Asq_SandboxImport_FooterMissing>沙盒缺失 {0} 个基因（悬停查看）</Asq_SandboxImport_FooterMissing>
+
+  <Asq_ImplantTarget_Title>为「{0}」选择植入目标</Asq_ImplantTarget_Title>
+  <Asq_ImplantTarget_Count>可植入 {0} / 共 {1}</Asq_ImplantTarget_Count>
+  <Asq_ImplantTarget_Empty>没有可植入的目标人物。</Asq_ImplantTarget_Empty>
+  <Asq_ImplantTarget_EmptyDesc>当前地图上没有符合原版要求的殖民者、囚犯、奴隶或食尸鬼目标。</Asq_ImplantTarget_EmptyDesc>
+  <Asq_ImplantTarget_FilterAll>全部</Asq_ImplantTarget_FilterAll>
+  <Asq_ImplantTarget_FilterImplantable>可植入</Asq_ImplantTarget_FilterImplantable>
+  <Asq_ImplantTarget_FilterBlocked>不可植入</Asq_ImplantTarget_FilterBlocked>
+  <Asq_ImplantTarget_SectionColonist>殖民者（{0}）</Asq_ImplantTarget_SectionColonist>
+  <Asq_ImplantTarget_SectionPrisonerOrSlave>囚犯与奴隶（{0}）</Asq_ImplantTarget_SectionPrisonerOrSlave>
+  <Asq_ImplantTarget_SectionGhoulOrOther>食尸鬼与其他（{0}）</Asq_ImplantTarget_SectionGhoulOrOther>
+  <Asq_ImplantTarget_SearchPlaceholder>搜索人物、异种或基因…</Asq_ImplantTarget_SearchPlaceholder>
+  <Asq_ImplantTarget_ResultMetabolism>植入后 {0}</Asq_ImplantTarget_ResultMetabolism>
+  <Asq_ImplantTarget_ResultMetabolismTip>植入后代谢：{0}</Asq_ImplantTarget_ResultMetabolismTip>
+  <Asq_ImplantTarget_RowTooltipExtra>植入后代谢：{0}（下限 {1}）</Asq_ImplantTarget_RowTooltipExtra>
+</LanguageData>

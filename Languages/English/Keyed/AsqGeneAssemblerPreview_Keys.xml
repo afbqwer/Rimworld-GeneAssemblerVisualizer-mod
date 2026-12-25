@@ -1,0 +1,649 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Asq_GeneExtractor_AllSinglesPresent>Every germline and xenotype gene on this pawn already has at least one matching single-gene genepack stored in a gene bank on this map.</Asq_GeneExtractor_AllSinglesPresent>
+  <Asq_GeneExtractor_MissingSinglesHeader>Germline and xenotype genes without a matching single-gene genepack in gene banks on this map:</Asq_GeneExtractor_MissingSinglesHeader>
+  <Asq_GenePreview_SkillOriginalValue>Original value: {0}</Asq_GenePreview_SkillOriginalValue>
+  <Asq_GenePreview_SkillAfterXenogerm>Estimated skill level after xenogerm: {0}</Asq_GenePreview_SkillAfterXenogerm>
+  <Asq_GenePreview_TraitAddedByGenes>This trait would be added by the genes in this xenogerm.</Asq_GenePreview_TraitAddedByGenes>
+  <Asq_GenePreview_TraitUnsuppressedByGenes>This trait already belongs to the target pawn but is currently suppressed. The genes in this xenogerm would stop suppressing it, restoring it to effect.</Asq_GenePreview_TraitUnsuppressedByGenes>
+  <Asq_GenePreview_TraitRemovedByGenes>This trait would be removed or suppressed by the genes in this xenogerm.</Asq_GenePreview_TraitRemovedByGenes>
+
+  <Asq_BuildCheck_AssemblerPowered>Gene assembler powered</Asq_BuildCheck_AssemblerPowered>
+  <Asq_BuildCheck_GeneBanksPowered>Selected gene banks powered</Asq_BuildCheck_GeneBanksPowered>
+  <Asq_BuildCheck_PoweredCapacity>powered processors: {0}</Asq_BuildCheck_PoweredCapacity>
+  <Asq_BuildCheck_Prerequisites>Gene prerequisites</Asq_BuildCheck_Prerequisites>
+  <Asq_BuildCheck_PrerequisitesOk>All prerequisites are present in the selected genepacks.</Asq_BuildCheck_PrerequisitesOk>
+  <Asq_BuildCheck_ResearchProject>Research project</Asq_BuildCheck_ResearchProject>
+  <Asq_BuildInfo_Clean>No conflicts, duplicate copies, or redundant packs.</Asq_BuildInfo_Clean>
+  <Asq_BuildInfo_Empty>Select genepacks to see warnings and duration here.</Asq_BuildInfo_Empty>
+  <Asq_BuildWarning_Duplicates>Duplicate gene copies across selected packs: {0}</Asq_BuildWarning_Duplicates>
+  <Asq_BuildWarning_OverwrittenGermline>Germline genes overwritten on target: {0}</Asq_BuildWarning_OverwrittenGermline>
+  <Asq_BuildWarning_Redundant>Redundant selected genepacks: {0}</Asq_BuildWarning_Redundant>
+  <Asq_BuildWarning_Suppressed>Suppressed genes: {0} ({1})</Asq_BuildWarning_Suppressed>
+
+  <Asq_ChipTooltip_ClickRemove>Left-click: remove this genepack from the selection. Right-click: eject it from the gene bank.</Asq_ChipTooltip_ClickRemove>
+  <Asq_ClearSelection>Clear</Asq_ClearSelection>
+  <Asq_ConfirmButton>Confirm?</Asq_ConfirmButton>
+  <Asq_CollapseAll>Collapse</Asq_CollapseAll>
+  <Asq_DedupeBanks>Dedupe banks</Asq_DedupeBanks>
+  <Asq_DedupeBanksShort>Dedupe</Asq_DedupeBanksShort>
+  <Asq_DedupeBanksDesc>Extract duplicate genepacks and redundant multi-gene packs from connected gene banks to the ground.</Asq_DedupeBanksDesc>
+  <Asq_DedupeNothing>No duplicate or redundant genepacks found in connected gene banks.</Asq_DedupeNothing>
+  <Asq_DedupeResult>Extracted duplicates: {0}; redundant multi-gene packs: {1}.</Asq_DedupeResult>
+  <Asq_ExpandAll>Expand</Asq_ExpandAll>
+
+  <Asq_Filter_All>All</Asq_Filter_All>
+  <Asq_Filter_HideRedundant>Hide redundant</Asq_Filter_HideRedundant>
+  <Asq_Filter_HideRedundantDesc>Collapse genepacks with identical gene sets into one entry with a xN count; other genepacks are always shown.</Asq_Filter_HideRedundantDesc>
+  <Asq_Filter_HideRedundantShort>Hide dupes</Asq_Filter_HideRedundantShort>
+  <Asq_Filter_Multi>Multi</Asq_Filter_Multi>
+  <Asq_Filter_Single>Single</Asq_Filter_Single>
+
+  <Asq_Toolbar_MiniIconBackground>Mini icon background</Asq_Toolbar_MiniIconBackground>
+  <Asq_Toolbar_MiniIconBackgroundShort>Background</Asq_Toolbar_MiniIconBackgroundShort>
+  <Asq_Toolbar_MiniIconBackgroundDesc>Draw the vanilla-style gene background (xenogene / endogene / archite) behind the small icons in mini genepack blocks.</Asq_Toolbar_MiniIconBackgroundDesc>
+  <Asq_Toolbar_MiniIconName>Mini icon names</Asq_Toolbar_MiniIconName>
+  <Asq_Toolbar_MiniIconNameShort>Names</Asq_Toolbar_MiniIconNameShort>
+  <Asq_Toolbar_MiniIconNameDesc>Show the gene name along the bottom of each small icon in mini genepack blocks in a single line; long names are truncated, hover for full details.</Asq_Toolbar_MiniIconNameDesc>
+  <Asq_Toolbar_MiniIconStats>Mini icon stats</Asq_Toolbar_MiniIconStats>
+  <Asq_Toolbar_MiniIconStatsShort>Stats</Asq_Toolbar_MiniIconStatsShort>
+  <Asq_Toolbar_MiniIconStatsDesc>Show each gene's own stats on its mini icon in a compact numeric format: archites (green) / complexity (blue) / metabolism (red). Non-archite genes only show the last two values.</Asq_Toolbar_MiniIconStatsDesc>
+  <Asq_Toolbar_MiniIconFullSize>Full-size icons</Asq_Toolbar_MiniIconFullSize>
+  <Asq_Toolbar_MiniIconFullSizeShort>Full size</Asq_Toolbar_MiniIconFullSizeShort>
+  <Asq_Toolbar_MiniIconFullSizeDesc>Use vanilla-sized 64×64 gene icons in mini genepack blocks; when off, use compact 48×48 icons.</Asq_Toolbar_MiniIconFullSizeDesc>
+  <Asq_Toolbar_FavoritesOnly>Favorites only</Asq_Toolbar_FavoritesOnly>
+  <Asq_Toolbar_FavoritesOnlyShort>Favorites</Asq_Toolbar_FavoritesOnlyShort>
+  <Asq_Toolbar_FavoritesOnlyDesc>When enabled, only genepacks containing at least one favorited gene are shown. Genepacks containing favorited genes are highlighted in green.</Asq_Toolbar_FavoritesOnlyDesc>
+  <Asq_Toolbar_SearchFilterOnly>Filter only</Asq_Toolbar_SearchFilterOnly>
+  <Asq_Toolbar_SearchFilterOnlyShort>Filter only</Asq_Toolbar_SearchFilterOnlyShort>
+  <Asq_Toolbar_SearchFilterOnlyDesc>When enabled, search keeps non-matching genepacks visible and highlights matches in yellow instead of hiding them. When disabled, only matching genepacks are shown.</Asq_Toolbar_SearchFilterOnlyDesc>
+  <Asq_Toolbar_CompactLibrary>Compact view</Asq_Toolbar_CompactLibrary>
+  <Asq_Toolbar_CompactLibraryShort>Compact</Asq_Toolbar_CompactLibraryShort>
+  <Asq_Toolbar_CompactLibraryDesc>When enabled, the left gene library is drawn in the mini gene icon style: each genepack is shown as a row of small icons (following the mini icon background / names / stats / full-size settings) so more genepacks fit on screen. When disabled, the standard gene card style is used.</Asq_Toolbar_CompactLibraryDesc>
+  <Asq_Toolbar_UngroupedLibrary>Ungrouped view</Asq_Toolbar_UngroupedLibrary>
+  <Asq_Toolbar_UngroupedLibraryShort>Ungrouped</Asq_Toolbar_UngroupedLibraryShort>
+  <Asq_Toolbar_UngroupedLibraryDesc>When enabled, the left gene library is shown as one flat list instead of being grouped by gene category and multi-gene packs. Single-gene and multi-gene packs are laid out together using the current sort order and wrap to the next row as needed; the Expand / Collapse buttons are hidden.</Asq_Toolbar_UngroupedLibraryDesc>
+
+  <Asq_Footer_DuplicateCount>{0} duplicate</Asq_Footer_DuplicateCount>
+  <Asq_Footer_RedundantCount>{0} redundant</Asq_Footer_RedundantCount>
+  <Asq_Footer_SelectPacks>Select genepacks below to begin</Asq_Footer_SelectPacks>
+  <Asq_Footer_SuppressedCount>{0} suppressed</Asq_Footer_SuppressedCount>
+
+  <Asq_GeneTooltip_Duplicate>{0} appears in {1} selected genepacks.</Asq_GeneTooltip_Duplicate>
+  <Asq_GeneTooltip_Selected>This gene is active in the resulting xenogerm.</Asq_GeneTooltip_Selected>
+  <Asq_GeneTooltip_Suppressed>Suppressed by conflict with {0}.</Asq_GeneTooltip_Suppressed>
+  <Asq_GeneTooltip_SuppressedGeneric>This gene is suppressed by another selected gene.</Asq_GeneTooltip_SuppressedGeneric>
+
+  <Asq_HidePreview>Hide preview</Asq_HidePreview>
+  <Asq_Assembler_SplitterTip>Drag to resize the left and right panels. Double-click to reset to the default ratio.</Asq_Assembler_SplitterTip>
+  <Asq_Library_Empty>No genepacks in connected gene banks. Build or power gene banks, or check the assembler's connected facilities.</Asq_Library_Empty>
+  <Asq_Library_FilteredEmpty>No genepacks match the current filter.</Asq_Library_FilteredEmpty>
+  <Asq_Library_FavoritesEmpty>No genepacks contain a favorited gene. Use a gene or genepack right-click menu to favorite one.</Asq_Library_FavoritesEmpty>
+  <Asq_Library_MultiSection>Multi-gene packs ({0})</Asq_Library_MultiSection>
+  <Asq_Library_NoMatch>No genepacks match your search.</Asq_Library_NoMatch>
+  <Asq_Library_Uncategorized>Uncategorized</Asq_Library_Uncategorized>
+  <Asq_Search_ModesTip>Search syntax:&#10;• Plain text: search genepack names, gene names, and gene categories&#10;• !text: find target genes whose name matches text, plus genes that can cancel or suppress them&#10;• @text: find genes from mods whose name (modContentPack.Name) matches text&#10;• #A/#C/#M+number: find genes whose archites / complexity / metabolism equals the number (e.g. #m2); a search term may follow, e.g. #m2 skin</Asq_Search_ModesTip>
+
+  <Asq_PackTooltip_ClickAdd>Click to add this genepack to the selection.</Asq_PackTooltip_ClickAdd>
+  <Asq_PackTooltip_ClickRemove>Click to remove this genepack from the selection.</Asq_PackTooltip_ClickRemove>
+  <Asq_PackTooltip_ContainsSuppressed>Contains at least one gene suppressed by conflicts in the current selection.</Asq_PackTooltip_ContainsSuppressed>
+  <Asq_PackTooltip_IdenticalCopies>{0} identical genepacks in the library.</Asq_PackTooltip_IdenticalCopies>
+  <Asq_PackTooltip_NewForPawn>Adds at least one gene the target pawn does not currently have active.</Asq_PackTooltip_NewForPawn>
+  <Asq_PackTooltip_OverridesGermline>Would overwrite a germline gene on the target pawn.</Asq_PackTooltip_OverridesGermline>
+  <Asq_PackTooltip_Pack>Genepack: {0}</Asq_PackTooltip_Pack>
+  <Asq_PackTooltip_Redundant>Redundant with the current selection: every gene is already active in the assembled xenogerm.</Asq_PackTooltip_Redundant>
+  <Asq_PackTooltip_RedundantSelected>Redundant: removing this pack would not remove any gene from the selection.</Asq_PackTooltip_RedundantSelected>
+  <Asq_PackTooltip_Selected>Currently selected.</Asq_PackTooltip_Selected>
+
+  <Asq_Preview_ArchCapsules>Archite capsules: {0}</Asq_Preview_ArchCapsules>
+  <Asq_Preview_BuildChecklist>Build checklist</Asq_Preview_BuildChecklist>
+  <Asq_Preview_BuildNotes>Cost, duration &amp; warnings</Asq_Preview_BuildNotes>
+  <Asq_Preview_Complexity>Xenogerm complexity: {0} / {1}</Asq_Preview_Complexity>
+  <Asq_Preview_FinalMetabolism>Final metabolism rate: {0}</Asq_Preview_FinalMetabolism>
+  <Asq_Preview_FinalMetabolismLabel>Final metabolism</Asq_Preview_FinalMetabolismLabel>
+  <Asq_Preview_MetabolismTooltip_Germline>Germline genes (not overridden): {0}</Asq_Preview_MetabolismTooltip_Germline>
+  <Asq_Preview_MetabolismTooltip_Incoming>Incoming genes (active): {0}</Asq_Preview_MetabolismTooltip_Incoming>
+  <Asq_Preview_GeneComplexity>Complexity: {0}</Asq_Preview_GeneComplexity>
+  <Asq_Preview_GeneMetabolic>Metabolic efficiency: {0}</Asq_Preview_GeneMetabolic>
+  <Asq_Preview_GeneOverridden>This gene will be overridden by '{0}'.</Asq_Preview_GeneOverridden>
+  <Asq_Preview_GeneClickHint>Left-click: remove this genepack from the selection. Right-click: eject it from the gene bank.</Asq_Preview_GeneClickHint>
+  <Asq_Preview_GermlineGenes>Germline genes ({0})</Asq_Preview_GermlineGenes>
+  <Asq_Preview_PawnInfoLine>{0} · {1} · {2}</Asq_Preview_PawnInfoLine>
+  <Asq_Preview_NoGermlineGenes>No active germline genes.</Asq_Preview_NoGermlineGenes>
+  <Asq_Preview_NoOverwritten>No germline genes would be overwritten.</Asq_Preview_NoOverwritten>
+  <Asq_Preview_NoPawn>No target pawn selected</Asq_Preview_NoPawn>
+  <Asq_Preview_NoPawnDesc>Use the pawn selector at the top of this panel to preview impacts on a colonist.</Asq_Preview_NoPawnDesc>
+  <Asq_Preview_NoPawnHeader>No pawn selected.</Asq_Preview_NoPawnHeader>
+  <Asq_Preview_NoSkills>No skills.</Asq_Preview_NoSkills>
+  <Asq_Preview_NoTraitChanges>No trait changes from the current selection.</Asq_Preview_NoTraitChanges>
+  <Asq_Preview_OverwrittenTooltipTitle>Overwritten germline genes</Asq_Preview_OverwrittenTooltipTitle>
+  <Asq_Preview_PawnTooltip>{0}&#10;&#10;{1}&#10;Age: {2}&#10;Gender: {3}</Asq_Preview_PawnTooltip>
+  <Asq_Preview_PawnArchiteImplant>Archite implant level: {0}</Asq_Preview_PawnArchiteImplant>
+  <Asq_BuildCheck_ArchitesNotConsumed>VCT permanent archite implants enabled: the gene assembler no longer requires or consumes archite capsules.</Asq_BuildCheck_ArchitesNotConsumed>
+  <Asq_Preview_GeneSource_Germline>Germline gene</Asq_Preview_GeneSource_Germline>
+  <Asq_Preview_GeneSource_Xenogerm>Current xenogerm gene</Asq_Preview_GeneSource_Xenogerm>
+  <Asq_Preview_GeneWillBeReplaced>This gene belongs to the pawn's current xenogerm and will be replaced by the selected genepacks.</Asq_Preview_GeneWillBeReplaced>
+  <Asq_Preview_XenogermGenes>Xenogerm genes</Asq_Preview_XenogermGenes>
+  <Asq_Preview_NoXenogermGenes>No xenogerm genes.</Asq_Preview_NoXenogermGenes>
+  <Asq_Preview_SelectPawn>Select target pawn...</Asq_Preview_SelectPawn>
+  <Asq_Preview_Group_Skills>Skills</Asq_Preview_Group_Skills>
+  <Asq_Preview_Group_SkillsWithPassionChanges>Skills · {0} passion change(s)</Asq_Preview_Group_SkillsWithPassionChanges>
+  <Asq_Preview_PassionLine>Passion: {0} → {1}{2}</Asq_Preview_PassionLine>
+  <Asq_Preview_PassionLineUnchanged>Passion: {0} (no change)</Asq_Preview_PassionLineUnchanged>
+  <Asq_Preview_PassionStepAdded>Added '{0}': {1} → {2}</Asq_Preview_PassionStepAdded>
+  <Asq_Preview_PassionStepRemoved>Removed old xenogerm gene '{0}': {1} → {2}</Asq_Preview_PassionStepRemoved>
+  <Asq_Preview_PassionStepInactive>This gene is not active in the final result (suppressed or inactive), but vanilla still applies its passion change.</Asq_Preview_PassionStepInactive>
+  <Asq_Preview_PassionNoChangeParen>(no change)</Asq_Preview_PassionNoChangeParen>
+  <Asq_Preview_SkillAptitudeLine>Gene aptitude: {0} → {1}{2}</Asq_Preview_SkillAptitudeLine>
+  <Asq_Preview_SkillAptitudeGained>Added aptitude '{0}': {1}</Asq_Preview_SkillAptitudeGained>
+  <Asq_Preview_SkillAptitudeLost>Lost aptitude '{0}': {1}</Asq_Preview_SkillAptitudeLost>
+  <Asq_Preview_Group_DragTip>Click to expand or collapse; drag the header to reorder groups.</Asq_Preview_Group_DragTip>
+  <Asq_Preview_Tab_Build>Build</Asq_Preview_Tab_Build>
+  <Asq_Preview_Tab_ImpactGenes>Impact &amp; Genes</Asq_Preview_Tab_ImpactGenes>
+  <Asq_Preview_GenesSection>Target pawn genes</Asq_Preview_GenesSection>
+  <Asq_Preview_NoSelectablePawn>No selectable pawns</Asq_Preview_NoSelectablePawn>
+  <Asq_Preview_BadgeCurrent>Current</Asq_Preview_BadgeCurrent>
+  <Asq_Preview_BadgeComa>Coma</Asq_Preview_BadgeComa>
+  <Asq_Preview_BadgeLowMetabolism>Low met</Asq_Preview_BadgeLowMetabolism>
+  <Asq_Preview_BadgeIdeology>Ideology</Asq_Preview_BadgeIdeology>
+  <Asq_Preview_RoleColonist>Colonist</Asq_Preview_RoleColonist>
+  <Asq_Preview_RolePrisoner>Prisoner</Asq_Preview_RolePrisoner>
+  <Asq_Preview_RoleSlave>Slave</Asq_Preview_RoleSlave>
+  <Asq_Preview_RoleGhoul>Ghoul</Asq_Preview_RoleGhoul>
+  <Asq_Preview_RoleOther>Other</Asq_Preview_RoleOther>
+  <Asq_Preview_PawnTipIdentity>{0} · {1} y · {2}</Asq_Preview_PawnTipIdentity>
+  <Asq_Preview_PawnTipMetabolism>Current metabolism: {0}</Asq_Preview_PawnTipMetabolism>
+  <Asq_Preview_PawnTipMetabolismChange>Metabolism: {0} → {1}</Asq_Preview_PawnTipMetabolismChange>
+  <Asq_Preview_WarnComaTip>In xenogermination coma; cannot implant or extract right now.</Asq_Preview_WarnComaTip>
+  <Asq_Preview_WarnLowMetabolismTip>Post-implant metabolism {0} (minimum {1}); vanilla blocks this implant.</Asq_Preview_WarnLowMetabolismTip>
+  <Asq_Preview_WarnIdeologyTip>Ideology forbids this implant for this pawn.</Asq_Preview_WarnIdeologyTip>
+
+  <Asq_RemoveRedundant>Prune ({0})</Asq_RemoveRedundant>
+  <Asq_RemoveRedundantShort>Prune</Asq_RemoveRedundantShort>
+  <Asq_RemoveRedundantDesc>Remove selected genepacks whose genes are all also provided by other selected genepacks.</Asq_RemoveRedundantDesc>
+  <Asq_Selection_Header>Selected: {0} packs → {1} final genes</Asq_Selection_Header>
+  <Asq_Selection_SuppressedGenes>Suppressed genes ({0})</Asq_Selection_SuppressedGenes>
+  <Asq_ShowPreview>Show preview</Asq_ShowPreview>
+
+  <Asq_Sort_Category>Category</Asq_Sort_Category>
+  <Asq_Sort_Complexity>Complexity</Asq_Sort_Complexity>
+  <Asq_Sort_GeneCount>Gene count</Asq_Sort_GeneCount>
+  <Asq_Sort_Label>Sort: {0}</Asq_Sort_Label>
+  <Asq_Sort_Metabolism>Metabolic efficiency</Asq_Sort_Metabolism>
+  <Asq_Sort_Name>Name</Asq_Sort_Name>
+
+  <Asq_Template_ArchiteStock>Archite capsules: {0}</Asq_Template_ArchiteStock>
+  <Asq_Template_ArchiteStockInsufficient>Archite capsules: {0} (need {1})</Asq_Template_ArchiteStockInsufficient>
+  <Asq_Template_ArchiteTooltip_Title>Archite capsules</Asq_Template_ArchiteTooltip_Title>
+  <Asq_Template_ArchiteTooltip_Stock>Colony stock: {0}</Asq_Template_ArchiteTooltip_Stock>
+  <Asq_Template_ArchiteTooltip_Required>This template needs: {0}</Asq_Template_ArchiteTooltip_Required>
+  <Asq_Template_ArchiteTooltip_Enough>Enough in stock to assemble this template.</Asq_Template_ArchiteTooltip_Enough>
+  <Asq_Template_ArchiteTooltip_Short>Not enough in stock; missing {0}.</Asq_Template_ArchiteTooltip_Short>
+  <Asq_Template_ArchiteTooltip_NotNeeded>This template does not need archite capsules.</Asq_Template_ArchiteTooltip_NotNeeded>
+  <Asq_Template_ArchiteTooltip_NoTemplate>No template selected.</Asq_Template_ArchiteTooltip_NoTemplate>
+  <Asq_Template_ArchiteTooltip_VctNotConsumed>VCT permanent archite implants enabled: assembling no longer consumes archite capsules.</Asq_Template_ArchiteTooltip_VctNotConsumed>
+  <Asq_Template_AllAvailable>All {0} genepacks are available in your gene banks.</Asq_Template_AllAvailable>
+  <Asq_Template_Empty>No saved templates yet. Select genepacks and use Save template to create one.</Asq_Template_Empty>
+  <Asq_Template_EntryMissing>missing {0}</Asq_Template_EntryMissing>
+  <Asq_Template_EntrySummary>{1}/{0} pack(s) available</Asq_Template_EntrySummary>
+  <Asq_Template_RowMoreGenes>{0} more gene(s): {1}</Asq_Template_RowMoreGenes>
+  <Asq_Template_MissingBeforeLoad>{0} pack(s) missing — loading will select only available packs.</Asq_Template_MissingBeforeLoad>
+  <Asq_Template_NoPacksToLoad>No genepacks from this template are available in connected gene banks.</Asq_Template_NoPacksToLoad>
+  <Asq_Template_OpenFailed>Failed to open the template picker; see the log for details.</Asq_Template_OpenFailed>
+  <Asq_Template_PackAvailable>Available</Asq_Template_PackAvailable>
+  <Asq_Template_PackIndex>Pack {0}: {1}</Asq_Template_PackIndex>
+  <Asq_Template_PackMissing>Missing</Asq_Template_PackMissing>
+  <Asq_Template_PackMissingTip>No matching genepack in your gene banks.</Asq_Template_PackMissingTip>
+  <Asq_Template_PartialAvailable>{0} / {1} genepacks available</Asq_Template_PartialAvailable>
+  <Asq_Template_Export>Export</Asq_Template_Export>
+  <Asq_Template_ExportTooltip>Save this template to the global template library in Mod settings so it can be reused across saves.</Asq_Template_ExportTooltip>
+  <Asq_Template_Exported>Exported template: {NAME}</Asq_Template_Exported>
+  <Asq_Template_ExportUpdated>Updated global template: {NAME}</Asq_Template_ExportUpdated>
+  <Asq_Template_ExportIdentical>The global template library already has a template with identical content: {NAME}</Asq_Template_ExportIdentical>
+  <Asq_Template_ConfirmOverwriteGlobal>A global template named "{NAME}" already exists. Overwriting cannot be undone. Continue?</Asq_Template_ConfirmOverwriteGlobal>
+  <Asq_Template_ConfirmReplaceLocal>A local template named "{NAME}" already exists. Overwriting cannot be undone. Continue?</Asq_Template_ConfirmReplaceLocal>
+  <Asq_Template_ImportMissingGenes>These genes do not exist in the current environment and will be dropped when saved as a local template (the global template is unchanged): {0}</Asq_Template_ImportMissingGenes>
+  <Asq_Template_ImportNoGenes>No genes can be saved to a local template in the current environment.</Asq_Template_ImportNoGenes>
+  <Asq_Template_ImportAlreadyExists>A local template with identical contents already exists: {NAME}</Asq_Template_ImportAlreadyExists>
+  <Asq_Template_LoadGlobalTooltip>Loading a global template only applies the current selection and does not write to local templates. Use "Save to local" on the right to keep a copy.</Asq_Template_LoadGlobalTooltip>
+  <Asq_Template_DeleteFailed>Failed to delete the template. See the log for details.</Asq_Template_DeleteFailed>
+  <Asq_Template_GlobalTag>Global</Asq_Template_GlobalTag>
+  <Asq_Template_Imported>Saved to local templates: {NAME}</Asq_Template_Imported>
+  <Asq_Template_ImportedReplaced>Saved to local templates: {NAME} (replaced same-name template)</Asq_Template_ImportedReplaced>
+  <Asq_Template_ExportFailed>Export failed: could not write mod settings.</Asq_Template_ExportFailed>
+  <Asq_Template_SaveSettingsFailed>Could not write the mod settings file; changes may not be saved.</Asq_Template_SaveSettingsFailed>
+  <Asq_Template_RenameDuplicate>A template named "{NAME}" already exists. Choose another name.</Asq_Template_RenameDuplicate>
+  <Asq_Template_QuickSelect>Template quick select</Asq_Template_QuickSelect>
+  <Asq_Template_QuickSelectDesc>When enabled, hovering selects the entry and updates the preview; clicking an entry loads it directly.</Asq_Template_QuickSelectDesc>
+  <Asq_Template_PawnPreview>Pawn preview</Asq_Template_PawnPreview>
+  <Asq_Template_PawnPreviewDesc>When enabled, the right side shows the implant preview of the current preview pawn under the selected entry (simulated with the genepacks that clicking Load would actually select).</Asq_Template_PawnPreviewDesc>
+  <Asq_Template_PreviewUnavailable>No previewable genes</Asq_Template_PreviewUnavailable>
+  <Asq_Template_PreviewUnavailableDesc>Your current library cannot supply any loadable genepacks for this template. Add genepacks to the library, then preview again.</Asq_Template_PreviewUnavailableDesc>
+  <Asq_Template_LooseMode>Loose matching</Asq_Template_LooseMode>
+  <Asq_Template_LooseModeDesc>Ignore pack grouping and duplicate genes; match only against the template's total gene set. Multiple smaller packs can split or merge to replace one pack, but packs containing genes outside the template are never used.</Asq_Template_LooseModeDesc>
+  <Asq_Template_LooseSummary>covers {0}/{1} genes</Asq_Template_LooseSummary>
+  <Asq_Template_LooseAllAvailable>All {0} genes are covered.</Asq_Template_LooseAllAvailable>
+  <Asq_Template_LoosePartialAvailable>{0} / {1} genes covered, {2} missing.</Asq_Template_LoosePartialAvailable>
+  <Asq_Template_LooseMissingBeforeLoad>{0} gene(s) missing — loading will select only what can be covered.</Asq_Template_LooseMissingBeforeLoad>
+  <Asq_Template_LooseMissingMessage>Template {NAME} is missing genes: {GENES}</Asq_Template_LooseMissingMessage>
+  <Asq_Template_ExportMissingTip>These gene defs are not present in the current environment: {0}</Asq_Template_ExportMissingTip>
+  <Asq_Template_PackPartial>Partially available</Asq_Template_PackPartial>
+  <Asq_Template_PackPartialTip>Some genes in this pack are covered by your current gene banks.</Asq_Template_PackPartialTip>
+  <Asq_Template_GeneProvidedBy>Provided by {0}</Asq_Template_GeneProvidedBy>
+  <Asq_Template_MissingGeneDef>Missing gene def</Asq_Template_MissingGeneDef>
+  <Asq_Template_MissingGeneDefDesc>The gene def "{0}" cannot be resolved in the current environment (a required mod may be missing).</Asq_Template_MissingGeneDefDesc>
+  <Asq_Template_PackMissingDefs>Unresolved gene defs: {0}</Asq_Template_PackMissingDefs>
+  <Asq_Template_MissingDefsNotice>{0} gene def(s) missing (unresolved in the current environment).</Asq_Template_MissingDefsNotice>
+
+  <Asq_Tooltip_DuplicateGenes>Duplicate genes across selected packs</Asq_Tooltip_DuplicateGenes>
+  <Asq_Tooltip_RedundantPacks>Redundant selected genepacks</Asq_Tooltip_RedundantPacks>
+  <Asq_UseVanillaUI>Vanilla UI</Asq_UseVanillaUI>
+  <Asq_UseNewUI>New UI</Asq_UseNewUI>
+  <Asq_SwitchUIButton>⇄</Asq_SwitchUIButton>
+  <Asq_SwitchToVanillaDesc>Switch back to the original gene assembler UI. A button on the original UI lets you return to this interface.</Asq_SwitchToVanillaDesc>
+  <Asq_SwitchToNewDesc>Switch to the new gene assembler interface.</Asq_SwitchToNewDesc>
+  <Asq_MiniSelection_Empty>No genepacks selected</Asq_MiniSelection_Empty>
+  <Asq_MiniSelection_EmptyTip>Pick genepacks from the library on the left to preview them under Xenogerm genes.</Asq_MiniSelection_EmptyTip>
+  <Asq_NoGeneAssemblerOnMap>No gene assembler found on this map.</Asq_NoGeneAssemblerOnMap>
+  <Asq_OpenGeneAssembler>Open Gene Assembler</Asq_OpenGeneAssembler>
+  <Asq_ViewGenepackInfo>View genepack info</Asq_ViewGenepackInfo>
+  <Asq_ViewGeneInfo>View gene info: {0}</Asq_ViewGeneInfo>
+  <Asq_ViewGenesInPack>View gene info in this genepack…</Asq_ViewGenesInPack>
+  <Asq_Favorite_Add>Favorite gene: {0}</Asq_Favorite_Add>
+  <Asq_Favorite_Remove>Unfavorite gene: {0}</Asq_Favorite_Remove>
+  <Asq_Favorite_PackGene>Favorite a gene in this pack…</Asq_Favorite_PackGene>
+  <Asq_SearchSuppressorsOfGene>Search suppressors in suppression mode</Asq_SearchSuppressorsOfGene>
+  <Asq_SearchSuppressorsInPack>Search suppressors for a gene in this pack…</Asq_SearchSuppressorsInPack>
+  <Asq_Search_SuppressTargets>Current suppression target: {0}</Asq_Search_SuppressTargets>
+  <Asq_Search_SuppressNoTarget>No target gene name matches "{0}"</Asq_Search_SuppressNoTarget>
+  <Asq_Library_NoSuppressTarget>No target gene name matches "{0}".</Asq_Library_NoSuppressTarget>
+  <Asq_Library_NoSuppressMatch>No genepacks can suppress the following target genes: {0}</Asq_Library_NoSuppressMatch>
+  <Asq_GeneTooltip_SuppressTargets>Can cancel/suppress target gene(s): {0}</Asq_GeneTooltip_SuppressTargets>
+  <Asq_MoreGenesSuffix>and {0} more</Asq_MoreGenesSuffix>
+  <Asq_EjectNoMap>Gene bank has no map; cannot eject genepack.</Asq_EjectNoMap>
+  <Asq_EjectFailed>Failed to eject the genepack from the gene bank.</Asq_EjectFailed>
+
+  <Asq_Preview_Tab_ImplantInfo>Implant Info</Asq_Preview_Tab_ImplantInfo>
+  <Asq_Preview_GeneSource_Implant>Gene to be implanted</Asq_Preview_GeneSource_Implant>
+  <Asq_Preview_GeneSource_Template>Gene from this template</Asq_Preview_GeneSource_Template>
+  <Asq_Preview_GeneWillBeReplacedByImplant>This gene belongs to the pawn's current xenogerm and will be replaced by this implant.</Asq_Preview_GeneWillBeReplacedByImplant>
+  <Asq_Preview_ImplantGenes>Genes to be implanted ({0})</Asq_Preview_ImplantGenes>
+  <Asq_Preview_TemplateGenes>Template genes ({0})</Asq_Preview_TemplateGenes>
+  <Asq_Preview_CurrentXenogermGenes>Current xenogenes (will be replaced)</Asq_Preview_CurrentXenogermGenes>
+  <Asq_Preview_ComplexityOnly>Xenogerm complexity: {0}</Asq_Preview_ComplexityOnly>
+  <Asq_Implant_GenesSummary>Implanting {0} genes → {1} active</Asq_Implant_GenesSummary>
+  <Asq_Implant_GenesSummaryTip>Genes to be implanted ({0})&#10;{1}</Asq_Implant_GenesSummaryTip>
+  <Asq_Implant_SuppressedList>Suppressed genes ({0}): {1}</Asq_Implant_SuppressedList>
+  <Asq_ImplantInfo_XenogermSection>Xenogerm</Asq_ImplantInfo_XenogermSection>
+  <Asq_ImplantInfo_XenogermLine>{0} · {1} genes</Asq_ImplantInfo_XenogermLine>
+  <Asq_ImplantInfo_XenogermFallbackName>Unnamed xenogerm</Asq_ImplantInfo_XenogermFallbackName>
+  <Asq_ImplantInfo_TargetSection>Target pawn</Asq_ImplantInfo_TargetSection>
+  <Asq_ImplantInfo_TargetLine>{0} ({1})</Asq_ImplantInfo_TargetLine>
+  <Asq_ImplantInfo_TargetTransition>{0} → {1}</Asq_ImplantInfo_TargetTransition>
+  <Asq_ImplantInfo_ReplacedSection>Existing xenogenes to be replaced ({0})</Asq_ImplantInfo_ReplacedSection>
+  <Asq_ImplantInfo_NoReplaced>The target currently has no xenogenes.</Asq_ImplantInfo_NoReplaced>
+  <Asq_ImplantInfo_SurgerySection>Surgery requirements</Asq_ImplantInfo_SurgerySection>
+  <Asq_ImplantInfo_Medicine>Medicine required: {0}</Asq_ImplantInfo_Medicine>
+  <Asq_ImplantInfo_ArchiteImplant>Archite implant level: {0} / {1} required</Asq_ImplantInfo_ArchiteImplant>
+  <Asq_ImplantInfo_ComaDuration>Estimated coma duration: {0}</Asq_ImplantInfo_ComaDuration>
+  <Asq_ImplantInfo_ComaDurationRange>{0} ~ {1}</Asq_ImplantInfo_ComaDurationRange>
+  <Asq_ImplantInfo_ComaNote>Actual duration varies with the surgeon's medical skill and medical facilities.</Asq_ImplantInfo_ComaNote>
+  <Asq_ImplantInfo_ComaFallback>Coma duration varies with the surgeon's medical skill and medical facilities.</Asq_ImplantInfo_ComaFallback>
+  <Asq_ImplantInfo_WarningsSection>Warnings</Asq_ImplantInfo_WarningsSection>
+  <Asq_ImplantInfo_WarnOverwrittenGermline>Germline genes overwritten: {0}</Asq_ImplantInfo_WarnOverwrittenGermline>
+  <Asq_ImplantInfo_WarnSuppressed>Genes suppressed by conflicts: {0} ({1})</Asq_ImplantInfo_WarnSuppressed>
+  <Asq_ImplantInfo_WarnDuplicates>Duplicate gene copies: {0}</Asq_ImplantInfo_WarnDuplicates>
+  <Asq_ImplantInfo_WarnReplaceXenogenes>All {0} existing xenogenes on the target will be replaced.</Asq_ImplantInfo_WarnReplaceXenogenes>
+  <Asq_ImplantInfo_NoWarnings>No warnings.</Asq_ImplantInfo_NoWarnings>
+
+  <Asq_Implant_PreviewTitle>Xenogerm Implant — {0}</Asq_Implant_PreviewTitle>
+  <Asq_Implant_TargetLine>Target: {0} (current xenotype: {1})</Asq_Implant_TargetLine>
+  <Asq_Implant_TargetLineTransition>Target: {0} (current xenotype: {1} → after implant: {2})</Asq_Implant_TargetLineTransition>
+  <Asq_Implant_Confirm>Implant</Asq_Implant_Confirm>
+  <Asq_Implant_Cancel>Cancel</Asq_Implant_Cancel>
+  <Asq_Implant_Close>Close</Asq_Implant_Close>
+  <Asq_Implant_Unnamed>Unnamed xenogerm</Asq_Implant_Unnamed>
+  <Asq_Implant_Footer_ReplaceXenogenes>Replaces {0} existing xenogenes</Asq_Implant_Footer_ReplaceXenogenes>
+  <Asq_Implant_Footer_OverwriteGermline>Overwrites {0} germline genes</Asq_Implant_Footer_OverwriteGermline>
+  <Asq_Implant_Footer_Suppressed>Suppresses {0}</Asq_Implant_Footer_Suppressed>
+  <Asq_Implant_Footer_Duplicates>{0} duplicate(s)</Asq_Implant_Footer_Duplicates>
+  <Asq_Implant_Footer_NoWarnings>No warnings</Asq_Implant_Footer_NoWarnings>
+  <Asq_Implant_Footer_ArchiteShort>Archite implant too low (needs {0}, has {1})</Asq_Implant_Footer_ArchiteShort>
+  <Asq_Implant_Footer_ArchiteShortTip>This xenogerm requires the target's archite implant level to be at least its archite gene count. Have the target use or receive surgery for enough archite capsules first.</Asq_Implant_Footer_ArchiteShortTip>
+  <Asq_ArchiteImplantLevelTooLow>Archite implant too low (needs {0}, has {1})</Asq_ArchiteImplantLevelTooLow>
+  <Asq_Implant_PreviewButton>Preview implant effects</Asq_Implant_PreviewButton>
+  <Asq_Implant_PreviewButtonLabel>Preview</Asq_Implant_PreviewButtonLabel>
+
+  <Asq_SelectXenogerm_Title>Choose a xenogerm to implant</Asq_SelectXenogerm_Title>
+  <Asq_SelectXenogerm_TitleForPawn>Choose a xenogerm for {0}</Asq_SelectXenogerm_TitleForPawn>
+  <Asq_SelectXenogerm_Count>{0} on map</Asq_SelectXenogerm_Count>
+  <Asq_SelectXenogerm_Empty>No xenogerms available on this map.</Asq_SelectXenogerm_Empty>
+  <Asq_SelectXenogerm_EmptyDesc>An un-fogged xenogerm item must exist on the map.</Asq_SelectXenogerm_EmptyDesc>
+  <Asq_SelectXenogerm_SearchPlaceholder>Search xenogerms or genes...</Asq_SelectXenogerm_SearchPlaceholder>
+  <Asq_SelectXenogerm_GeneCount>{0} genes</Asq_SelectXenogerm_GeneCount>
+  <Asq_SelectXenogerm_Implantable>Can implant</Asq_SelectXenogerm_Implantable>
+  <Asq_SelectXenogerm_MetTooLow>Metabolism too low</Asq_SelectXenogerm_MetTooLow>
+  <Asq_SelectXenogerm_IdeoForbidden>Ideoligion forbids</Asq_SelectXenogerm_IdeoForbidden>
+  <Asq_SelectXenogerm_EmptyGenes>This xenogerm contains no genes.</Asq_SelectXenogerm_EmptyGenes>
+  <Asq_SelectXenogerm_DisabledMetTooltip>Resulting metabolism {0} is below minimum {1}; cannot implant.</Asq_SelectXenogerm_DisabledMetTooltip>
+  <Asq_SelectXenogerm_DisabledIdeoTooltip>Ideoligion forbids this pawn from receiving this implant.</Asq_SelectXenogerm_DisabledIdeoTooltip>
+  <Asq_SelectXenogerm_BsNoXenogerms>Gene forbids</Asq_SelectXenogerm_BsNoXenogerms>
+  <Asq_SelectXenogerm_DisabledBsNoXenogerms>This pawn carries a gene that forbids xenogerm implantation.</Asq_SelectXenogerm_DisabledBsNoXenogerms>
+  <Asq_SelectXenogerm_ArchiteShort>Archite implant too low (needs {0}, has {1})</Asq_SelectXenogerm_ArchiteShort>
+  <Asq_SelectXenogerm_DisabledArchiteTooltip>Target's archite implant level is too low (needs {0}, has {1}); cannot implant.</Asq_SelectXenogerm_DisabledArchiteTooltip>
+  <Asq_ImplantUI_SwitchToVanillaDesc>Switch back to the vanilla implant flow (xenogerm selection, target pawn menu and confirmation dialog). The vanilla confirmation and xenogerm selection windows have a button to return to the preview UI; the vanilla target menu has no switch-back button, so turn off "Use vanilla UI for implant flow" in the mod settings to return.</Asq_ImplantUI_SwitchToVanillaDesc>
+  <Asq_ImplantUI_SwitchToNewDesc>Switch to the xenogerm selection, target pawn selection and confirmation interface with previews.</Asq_ImplantUI_SwitchToNewDesc>
+  <Asq_Preview_StatChangesTitle>Stat changes</Asq_Preview_StatChangesTitle>
+  <Asq_Preview_StatChangesCount>Stat changes ({0})</Asq_Preview_StatChangesCount>
+  <Asq_Preview_StatShowTotals>Show totals</Asq_Preview_StatShowTotals>
+  <Asq_Preview_StatTotalsTooltip>When checked, stat rows show current total stat values and values after replacing genes (estimated from the current stat and gene modifier changes). Capacity changes are listed separately and are not converted into stat totals; trait or health changes from the genes are not simulated.</Asq_Preview_StatTotalsTooltip>
+  <Asq_Preview_NoStatChanges>No direct gene stat changes.</Asq_Preview_NoStatChanges>
+  <Asq_Preview_NoStatTotalsChanges>No stat changes after preview.</Asq_Preview_NoStatTotalsChanges>
+  <Asq_Preview_StatNone>None</Asq_Preview_StatNone>
+  <Asq_Preview_StatTooltip_Current>Current gene modifiers:</Asq_Preview_StatTooltip_Current>
+  <Asq_Preview_StatTooltip_After>Gene modifiers after preview (including non-overridden germline genes):</Asq_Preview_StatTooltip_After>
+  <Asq_Preview_StatTooltip_CurrentTotal>Current stat: {0}</Asq_Preview_StatTooltip_CurrentTotal>
+  <Asq_Preview_StatTooltip_AfterTotal>Stat after preview: {0}</Asq_Preview_StatTooltip_AfterTotal>
+  <Asq_Preview_StatTooltip_Indirect>This stat changes indirectly through gene effects (such as capacities or pain) and has no direct gene stat modifier.</Asq_Preview_StatTooltip_Indirect>
+  <Asq_Preview_StatTooltip_Note>Only direct gene stat modifiers are counted (offsets, factors, and conditional modifiers). Final stats are also affected by traits, health, gear, and other sources.</Asq_Preview_StatTooltip_Note>
+  <Asq_Preview_StatTooltip_NoteTotals>Simulated totals are estimated from the current stat and direct gene modifier changes, keeping your current traits, health, gear, and other state; forced or suppressed traits and health changes from implanting are not simulated.</Asq_Preview_StatTooltip_NoteTotals>
+  <Asq_Preview_CapChangesCount>Capacity changes ({0})</Asq_Preview_CapChangesCount>
+  <Asq_Preview_CapSetMax>Max</Asq_Preview_CapSetMax>
+  <Asq_Preview_CapTooltip_Note>The simulated gene list contains non-overridden germline genes plus the selected xenogenes; on conflicts xenogenes win and the conflicting germline genes are inactive. Capacity changes can indirectly affect stats that depend on them; total stat rows do not include this indirect effect.</Asq_Preview_CapTooltip_Note>
+  <Asq_Preview_GeneRandomConflict>This gene is part of a random-selection conflict: the game randomly picks which conflicting gene takes effect on implant, and the preview shows one possible outcome.</Asq_Preview_GeneRandomConflict>
+  <Asq_GeneTooltip_RandomChosenConflict>This gene conflicts with another gene; the game will randomly choose which conflicting gene takes effect on implant (the preview shows one possible outcome).</Asq_GeneTooltip_RandomChosenConflict>
+  <Asq_Selection_RandomConflictTooltip>Random-selection conflicts (the game randomly chooses one of these genes to take effect on implant):</Asq_Selection_RandomConflictTooltip>
+  <Asq_Preview_RandomConflictTooltip>Random-selection conflict present: the game randomly determines which of these genes takes effect on implant; the preview shows only one possible outcome</Asq_Preview_RandomConflictTooltip>
+  <Asq_Footer_RandomConflictCount>random conflicts: {0}</Asq_Footer_RandomConflictCount>
+  <Asq_BuildWarning_RandomConflict>Random-selection conflicts: {0} genes ({1})</Asq_BuildWarning_RandomConflict>
+  <Asq_ImplantInfo_WarnRandomConflict>Random-selection conflicts: {0} (randomly chosen on implant)</Asq_ImplantInfo_WarnRandomConflict>
+  <Asq_GeneTooltip_RandomConflictOthers>Other genes in this random conflict: {0}</Asq_GeneTooltip_RandomConflictOthers>
+  <Asq_SelectedPacksButton>Selected packs ({0})</Asq_SelectedPacksButton>
+  <Asq_SelectedPacksButtonDesc>Expand or collapse the selected genepacks panel below, including packs hidden by the current filter or search.</Asq_SelectedPacksButtonDesc>
+  <Asq_RemoveSelectedPackOption>Remove: {0}</Asq_RemoveSelectedPackOption>
+  <Asq_StatGroup_Section_Capacities>Capacities ({0})</Asq_StatGroup_Section_Capacities>
+  <Asq_StatGroup_Section_Stats>Stats ({0})</Asq_StatGroup_Section_Stats>
+  <Asq_StatGroup_Section_Conditional>Conditional stat modifiers ({0})</Asq_StatGroup_Section_Conditional>
+  <Asq_StatGroup_Section_Damage>Damage factors ({0})</Asq_StatGroup_Section_Damage>
+  <Asq_Preview_ConditionalTooltip_Condition>Condition: {0}</Asq_Preview_ConditionalTooltip_Condition>
+  <Asq_Preview_ConditionalTooltip_Effect>Modifier: {0}</Asq_Preview_ConditionalTooltip_Effect>
+  <Asq_Preview_ConditionalTooltip_AddedSource>Added source: {0}</Asq_Preview_ConditionalTooltip_AddedSource>
+  <Asq_Preview_ConditionalTooltip_RemovedSource>Removed source: {0}</Asq_Preview_ConditionalTooltip_RemovedSource>
+  <Asq_Preview_ConditionalTooltip_AddedApplied>The condition is currently met; this modifier is included in the stat changes above.</Asq_Preview_ConditionalTooltip_AddedApplied>
+  <Asq_Preview_ConditionalTooltip_AddedNotApplied>The condition is currently not met; this modifier is not included in the stat changes above and only applies once the condition is met.</Asq_Preview_ConditionalTooltip_AddedNotApplied>
+  <Asq_Preview_ConditionalTooltip_RemovedApplied>The condition was met before removal; this modifier is lost with the gene and is reflected in the stat changes above.</Asq_Preview_ConditionalTooltip_RemovedApplied>
+  <Asq_Preview_ConditionalTooltip_RemovedNotApplied>The condition was already not met before removal, so stat values are unaffected.</Asq_Preview_ConditionalTooltip_RemovedNotApplied>
+  <Asq_Preview_ConditionalTooltip_NotEvaluated>Whether the condition is met was not evaluated; this modifier is not included in the stat changes above.</Asq_Preview_ConditionalTooltip_NotEvaluated>
+  <Asq_Preview_DamageFactorTooltip_Note>Only direct gene damage factors are shown; final incoming damage can also be affected by other sources.</Asq_Preview_DamageFactorTooltip_Note>
+  <Asq_Preview_AbilityGained>Gained: {0}</Asq_Preview_AbilityGained>
+  <Asq_Preview_AbilityLost>Lost: {0}</Asq_Preview_AbilityLost>
+  <Asq_Preview_Empty_Abilities>No ability changes.</Asq_Preview_Empty_Abilities>
+  <Asq_Preview_AbilityTooltip_Gained>This ability will be gained after the simulation.</Asq_Preview_AbilityTooltip_Gained>
+  <Asq_Preview_AbilityTooltip_Lost>This ability will be lost after the simulation.</Asq_Preview_AbilityTooltip_Lost>
+  <Asq_Preview_Empty_Thoughts>No mood or thought changes.</Asq_Preview_Empty_Thoughts>
+  <Asq_Preview_ThoughtGained>Gained: {0}</Asq_Preview_ThoughtGained>
+  <Asq_Preview_ThoughtLost>Lost: {0}</Asq_Preview_ThoughtLost>
+  <Asq_Preview_ThoughtNullified>Removes: {0}</Asq_Preview_ThoughtNullified>
+  <Asq_Preview_ThoughtNoLongerNullified>No longer removes: {0}</Asq_Preview_ThoughtNoLongerNullified>
+  <Asq_Preview_ThoughtTooltip_Gained>This thought will be gained after the simulation: {0} mood.</Asq_Preview_ThoughtTooltip_Gained>
+  <Asq_Preview_ThoughtTooltip_Lost>This thought will be lost after the simulation: its {0} mood no longer applies.</Asq_Preview_ThoughtTooltip_Lost>
+  <Asq_Preview_ThoughtTooltip_Nullified>This thought will be removed after the simulation: its {0} mood will no longer apply.</Asq_Preview_ThoughtTooltip_Nullified>
+  <Asq_Preview_ThoughtTooltip_NoLongerNullified>This thought will no longer be removed after the simulation: its {0} mood applies again.</Asq_Preview_ThoughtTooltip_NoLongerNullified>
+  <Asq_Preview_ThoughtTooltip_NegativeRemoved>This is a negative thought; removing it eliminates the mood penalty.</Asq_Preview_ThoughtTooltip_NegativeRemoved>
+  <Asq_Appearance_GroupTitle>Appearance</Asq_Appearance_GroupTitle>
+  <Asq_Appearance_GroupTitleWithChanges>Appearance · {0} change(s)</Asq_Appearance_GroupTitleWithChanges>
+  <Asq_Appearance_GroupTitleDebug>Appearance · Debug</Asq_Appearance_GroupTitleDebug>
+  <Asq_Appearance_GroupTitleDebugWithChanges>Appearance · {0} change(s) · Debug</Asq_Appearance_GroupTitleDebugWithChanges>
+  <Asq_Appearance_Direction_North>N</Asq_Appearance_Direction_North>
+  <Asq_Appearance_Direction_East>E</Asq_Appearance_Direction_East>
+  <Asq_Appearance_Direction_South>S</Asq_Appearance_Direction_South>
+  <Asq_Appearance_Direction_West>W</Asq_Appearance_Direction_West>
+  <Asq_Appearance_DirectionTooltip>Current preview facing: {0}</Asq_Appearance_DirectionTooltip>
+  <Asq_Appearance_RotateCWTooltip>Rotate 90° clockwise (current facing: {0})</Asq_Appearance_RotateCWTooltip>
+  <Asq_Appearance_RotateCCWTooltip>Rotate 90° counterclockwise (current facing: {0})</Asq_Appearance_RotateCCWTooltip>
+  <Asq_Appearance_Refresh>Refresh</Asq_Appearance_Refresh>
+  <Asq_Appearance_RefreshTooltip>Re-read the current pawn state and rebuild both shadows and portraits (use when external changes have not updated the preview).</Asq_Appearance_RefreshTooltip>
+  <Asq_Appearance_Label_Current>Current</Asq_Appearance_Label_Current>
+  <Asq_Appearance_Label_After>Simulated</Asq_Appearance_Label_After>
+  <Asq_Appearance_Label_BaselineDebug>Frozen baseline</Asq_Appearance_Label_BaselineDebug>
+  <Asq_Appearance_Label_RealDebug>Real pawn (debug)</Asq_Appearance_Label_RealDebug>
+  <Asq_Appearance_NoChange>No appearance changes after simulation.</Asq_Appearance_NoChange>
+  <Asq_Appearance_None>None</Asq_Appearance_None>
+  <Asq_Appearance_CreateFailed>Could not create the simulated appearance (shadow pawn creation failed).</Asq_Appearance_CreateFailed>
+  <Asq_Appearance_RenderFailed>Failed to render appearance portraits.</Asq_Appearance_RenderFailed>
+  <Asq_Appearance_PortraitTooltip>Facing: {0}\nShows only the unclothed body, hair, beard and gene features.</Asq_Appearance_PortraitTooltip>
+  <Asq_Appearance_Tooltip_ColorNote>Colors use the gene's nominal representative color and ignore random brightness variation.</Asq_Appearance_Tooltip_ColorNote>
+  <Asq_Appearance_Tooltip_StandardOnly>Regular preview only simulates standard appearance fields and gene render nodes; mod side effects such as PostAdd are not run.</Asq_Appearance_Tooltip_StandardOnly>
+  <Asq_Appearance_SourceGenes>Source genes: {0}</Asq_Appearance_SourceGenes>
+  <Asq_Appearance_SourceGeneric>Caused by appearance gene changes.</Asq_Appearance_SourceGeneric>
+  <Asq_Appearance_Visible>Visible</Asq_Appearance_Visible>
+  <Asq_Appearance_Hidden>Hidden</Asq_Appearance_Hidden>
+  <Asq_Appearance_Change_BodyType>Body type: {0} → {1}</Asq_Appearance_Change_BodyType>
+  <Asq_Appearance_Change_HeadType>Head: {0} → {1}</Asq_Appearance_Change_HeadType>
+  <Asq_Appearance_Change_HairDef>Hair: {0} → {1}</Asq_Appearance_Change_HairDef>
+  <Asq_Appearance_Change_HairColor>Hair color: {0} → {1}</Asq_Appearance_Change_HairColor>
+  <Asq_Appearance_Change_SkinColor>Skin color: {0} → {1}</Asq_Appearance_Change_SkinColor>
+  <Asq_Appearance_Change_Beard>Beard: {0} → {1}</Asq_Appearance_Change_Beard>
+  <Asq_Appearance_Change_Fur>Fur: {0} → {1}</Asq_Appearance_Change_Fur>
+  <Asq_Appearance_Change_TattoosVisible>Tattoos: {0} → {1}</Asq_Appearance_Change_TattoosVisible>
+  <Asq_Appearance_Change_RenderAdded>Added feature: {0}</Asq_Appearance_Change_RenderAdded>
+  <Asq_Appearance_Change_RenderRemoved>Removed feature: {0}</Asq_Appearance_Change_RenderRemoved>
+  <Asq_Appearance_RandomHint>Random outcome: showing {0}</Asq_Appearance_RandomHint>
+  <Asq_Appearance_RandomHintCandidates>Random outcome: showing {0}\nCandidates: {1}</Asq_Appearance_RandomHintCandidates>
+  <Asq_Appearance_RandomHintClickTip>Left-click to switch to the next candidate gene.</Asq_Appearance_RandomHintClickTip>
+  <Asq_Appearance_RandomHintLocked>In debug mode the right portrait is the real pawn; the random outcome is decided by the game, so it cannot be switched.</Asq_Appearance_RandomHintLocked>
+  <Asq_Appearance_QuickPreview>Quick preview</Asq_Appearance_QuickPreview>
+  <Asq_Appearance_QuickPreviewTip>When enabled, the gene under the mouse is treated as an extra added gene for the appearance preview. It reverts when the mouse leaves and never changes the actual selection or pawn genes.</Asq_Appearance_QuickPreviewTip>
+  <Asq_Appearance_QuickPreviewDebugLocked>Unavailable in appearance debug mode: hover-switching genes would trigger many real gene-add events on the pawn.</Asq_Appearance_QuickPreviewDebugLocked>
+  <Asq_Appearance_Debug_Toggle>Debug</Asq_Appearance_Debug_Toggle>
+  <Asq_Appearance_Debug_ToggleTooltip>Debug mode directly edits the target pawn's genes through real vanilla APIs. All side effects will occur. Exiting only attempts a best-effort restore and may leave residues. This may be considered cheating; use only on test saves or copied pawns.</Asq_Appearance_Debug_ToggleTooltip>
+  <Asq_Appearance_Debug_DisabledByOtherTooltip>Another window currently holds a debug session. Exit it first.</Asq_Appearance_Debug_DisabledByOtherTooltip>
+  <Asq_Appearance_Debug_UnavailablePawn>Debug direct edit requires Biotech to be active and a pawn with a gene tracker.</Asq_Appearance_Debug_UnavailablePawn>
+  <Asq_Appearance_Debug_ConfirmTitle>Enable appearance debug mode</Asq_Appearance_Debug_ConfirmTitle>
+  <Asq_Appearance_Debug_ConfirmText>Debug mode directly modifies the real pawn's genes and triggers real vanilla and mod side effects (abilities, traits, hediffs, mood, random appearance, etc.). Closing only attempts a best-effort restore and does not guarantee a clean result. This may be considered cheating; use it only on a test save.\n\nEnable debug mode?</Asq_Appearance_Debug_ConfirmText>
+  <Asq_Appearance_Debug_ActiveHint>Debug active: the right portrait is the real modified pawn. Changing genes keeps applying via real APIs. Turning debug off or closing the window attempts to restore the original state.</Asq_Appearance_Debug_ActiveHint>
+  <Asq_Appearance_Debug_ActiveHintShort>Debug: showing real pawn</Asq_Appearance_Debug_ActiveHintShort>
+  <Asq_Appearance_ListSeparator>, </Asq_Appearance_ListSeparator>
+  <Asq_Appearance_Debug_ResidualText>Attempted to restore genes for {0}, but residues were detected: {1}. Consider reloading a save or fixing manually.</Asq_Appearance_Debug_ResidualText>
+  <Asq_Sandbox_Toggle>Sandbox</Asq_Sandbox_Toggle>
+  <Asq_Sandbox_ToggleDesc>Enter/exit sandbox mode: shows every gene for free selection and preview without using the gene bank, and assembling is disabled. Normal mode and sandbox mode keep separate selections; switching restores whichever selection that mode had before.</Asq_Sandbox_ToggleDesc>
+  <Asq_Sandbox_LibraryTitle>Sandbox · All genes ({0})</Asq_Sandbox_LibraryTitle>
+  <Asq_Sandbox_LibraryTitleCount>Sandbox · All genes ({0} / {1})</Asq_Sandbox_LibraryTitleCount>
+  <Asq_Sandbox_EmptyLibrary>No genes are available in the sandbox library.</Asq_Sandbox_EmptyLibrary>
+  <Asq_Sandbox_SelectedPacksButton>Sandbox selected ({0})</Asq_Sandbox_SelectedPacksButton>
+  <Asq_Sandbox_SelectedPacksButtonDesc>Expand or collapse the sandbox selection panel below; sandbox selection is not the real selected genepacks.</Asq_Sandbox_SelectedPacksButtonDesc>
+  <Asq_Sandbox_FooterHint>Sandbox mode: free selection and preview; click Auto-select to convert to real genepacks</Asq_Sandbox_FooterHint>
+  <Asq_Sandbox_CannotAssemble>Cannot assemble directly in sandbox mode. Click Auto-select at the bottom right to pick real genepacks from the current library and switch back to normal mode.</Asq_Sandbox_CannotAssemble>
+  <Asq_Sandbox_AutoSelect>Auto-select</Asq_Sandbox_AutoSelect>
+  <Asq_Sandbox_AutoSelectDesc>Greedily pick real genepacks from the current library for the sandbox selection and switch back to normal mode.</Asq_Sandbox_AutoSelectDesc>
+  <Asq_Sandbox_AutoSelectEmpty>Select genes in the sandbox first, then use Auto-select.</Asq_Sandbox_AutoSelectEmpty>
+  <Asq_Sandbox_AutoSelectSelected>Automatically selected {0} genepacks and switched back to normal mode.</Asq_Sandbox_AutoSelectSelected>
+  <Asq_Sandbox_AutoSelectMissingGenes>Automatically selected {0} genepacks; these genes have no matching genepack in the library and were not selected: {1}</Asq_Sandbox_AutoSelectMissingGenes>
+  <Asq_Sandbox_TemplateLoadMissing>Template "{NAME}" is missing these genes: {GENES}</Asq_Sandbox_TemplateLoadMissing>
+  <Asq_Sandbox_ChipTooltip>Left click: remove this gene from the sandbox selection.</Asq_Sandbox_ChipTooltip>
+  <Asq_Sandbox_Import>Import from pawn...</Asq_Sandbox_Import>
+  <Asq_Sandbox_ImportDesc>Import genes into the sandbox selection from any pawn on the current map (xenogenes, germline genes, or both). Load xenotypes and custom xenotypes from the template / xenotype picker instead.</Asq_Sandbox_ImportDesc>
+  <Asq_SandboxImport_Title>Import genes from pawns to sandbox</Asq_SandboxImport_Title>
+  <Asq_SandboxImport_ModeXenogenes>Xenogenes</Asq_SandboxImport_ModeXenogenes>
+  <Asq_SandboxImport_ModeEndogenes>Germline genes</Asq_SandboxImport_ModeEndogenes>
+  <Asq_SandboxImport_ModeAll>Combined</Asq_SandboxImport_ModeAll>
+  <Asq_SandboxImport_EmptySource>This source has no genes.</Asq_SandboxImport_EmptySource>
+  <Asq_SandboxImport_SelectSource>Select an import source.</Asq_SandboxImport_SelectSource>
+  <Asq_SandboxImport_NoAvailable>This source has no genes available in the sandbox library.</Asq_SandboxImport_NoAvailable>
+  <Asq_SandboxImport_Replace>Replace sandbox selection</Asq_SandboxImport_Replace>
+  <Asq_SandboxImport_Append>Append to sandbox selection</Asq_SandboxImport_Append>
+  <Asq_SandboxImport_Replaced>Imported {0} genes and replaced the sandbox selection.</Asq_SandboxImport_Replaced>
+  <Asq_SandboxImport_Appended>Appended {0} genes to the sandbox selection.</Asq_SandboxImport_Appended>
+  <Asq_SandboxImport_Missing>These genes are not in the sandbox library and were skipped: {0}</Asq_SandboxImport_Missing>
+  <Asq_SandboxImport_NoSandbox>Sandbox mode is no longer active; cannot import.</Asq_SandboxImport_NoSandbox>
+  <Asq_Picker_OpenFailed>Failed to open the picker; it has been closed. See the log for details.</Asq_Picker_OpenFailed>
+  <Asq_SourcePicker_Title>Select template or xenotype</Asq_SourcePicker_Title>
+  <Asq_SourcePicker_Open>Load template / xenotype...</Asq_SourcePicker_Open>
+  <Asq_Source_Empty>No templates or xenotypes yet. Templates saved in the assembler and custom xenotypes saved as templates will appear here.</Asq_Source_Empty>
+  <Asq_Source_SearchPlaceholder>Search name or gene...</Asq_Source_SearchPlaceholder>
+  <Asq_Source_FilterAll>All</Asq_Source_FilterAll>
+  <Asq_Source_FilterTemplate>Template</Asq_Source_FilterTemplate>
+  <Asq_Source_FilterXenotype>Xenotype</Asq_Source_FilterXenotype>
+  <Asq_Source_SectionLocalTemplates>Local templates ({0})</Asq_Source_SectionLocalTemplates>
+  <Asq_Source_SectionGlobalTemplates>Global templates ({0})</Asq_Source_SectionGlobalTemplates>
+  <Asq_Source_SectionSaveCustomXenotypes>Custom xenotypes in this save ({0})</Asq_Source_SectionSaveCustomXenotypes>
+  <Asq_Source_SectionCustomXenotypes>Disk custom xenotypes ({0})</Asq_Source_SectionCustomXenotypes>
+  <Asq_Source_SectionDefXenotypes>Vanilla xenotypes ({0})</Asq_Source_SectionDefXenotypes>
+  <Asq_Source_EntryGeneCount>{0} gene(s) · {1}</Asq_Source_EntryGeneCount>
+  <Asq_Source_EntryCustomTag>Custom</Asq_Source_EntryCustomTag>
+  <Asq_Source_EntryVanillaTag>Vanilla</Asq_Source_EntryVanillaTag>
+  <Asq_Source_KindLocalTemplate>Local template</Asq_Source_KindLocalTemplate>
+  <Asq_Source_KindGlobalTemplate>Global template</Asq_Source_KindGlobalTemplate>
+  <Asq_Source_KindSaveCustomXenotype>Custom xenotype in this save</Asq_Source_KindSaveCustomXenotype>
+  <Asq_Source_KindCustomXenotype>Disk custom xenotype</Asq_Source_KindCustomXenotype>
+  <Asq_Source_KindXenotypeDef>Vanilla xenotype</Asq_Source_KindXenotypeDef>
+  <Asq_Source_StatusAllAvailable>{0} gene(s) available</Asq_Source_StatusAllAvailable>
+  <Asq_Source_StatusAllDefsMissing>All gene defs missing ({0})</Asq_Source_StatusAllDefsMissing>
+  <Asq_Source_StatusPartial>covers {0}/{1}, {2} missing</Asq_Source_StatusPartial>
+  <Asq_Source_MissingGenesTip>Your current gene library is missing these genes: {0}</Asq_Source_MissingGenesTip>
+  <Asq_Source_AllDefsMissingTitle>All gene defs missing</Asq_Source_AllDefsMissingTitle>
+  <Asq_Source_AllDefsMissingDesc>None of the gene defs referenced by this xenotype can be resolved in the current environment; a required mod may be missing.</Asq_Source_AllDefsMissingDesc>
+  <Asq_Source_AllDefsMissingLoadBlocked>{NAME} cannot be loaded because none of its gene defs can be resolved in the current environment.</Asq_Source_AllDefsMissingLoadBlocked>
+  <Asq_Source_ConvertToXenotype>Convert to xenotype...</Asq_Source_ConvertToXenotype>
+  <Asq_Source_ConvertToXenotypeTooltip>Save these genes as a custom xenotype file (.xtp) that can be loaded in the character editor or the xenotype editor.</Asq_Source_ConvertToXenotypeTooltip>
+  <Asq_Source_SaveAsTemplate>Save as template</Asq_Source_SaveAsTemplate>
+  <Asq_Source_SaveAsTemplateTooltip>Save this custom xenotype as a template in the current save (one single-gene geneset per gene).</Asq_Source_SaveAsTemplateTooltip>
+  <Asq_Source_SaveToLocal>Save to local</Asq_Source_SaveToLocal>
+  <Asq_Source_SaveToLocalTooltip>Copy this global template into the current save's local template library. Genes missing from the current environment will be reported and dropped; the global template is unchanged.</Asq_Source_SaveToLocalTooltip>
+  <Asq_Source_LoadReplace>Replace &amp; load</Asq_Source_LoadReplace>
+  <Asq_Source_LoadReplaceDesc>Replace the current sandbox selection with this source's genes and apply its name and icon. The genes must exist in the sandbox gene library.</Asq_Source_LoadReplaceDesc>
+  <Asq_Source_LoadAppend>Append</Asq_Source_LoadAppend>
+  <Asq_Source_LoadAppendDesc>Only append this source's genes to the current sandbox selection without changing the current name, name lock, or icon.</Asq_Source_LoadAppendDesc>
+  <Asq_Source_LoadMissing>{NAME} is missing these genes: {GENES}</Asq_Source_LoadMissing>
+  <Asq_Source_LoadFailed>Loading failed. See the log for details.</Asq_Source_LoadFailed>
+  <Asq_Source_NoMatch>No matching entries.</Asq_Source_NoMatch>
+  <Asq_Source_NoMatchClearSearch>Clear search</Asq_Source_NoMatchClearSearch>
+  <Asq_Source_SelectHint>Select an entry on the left.</Asq_Source_SelectHint>
+  <Asq_Source_LooseModeFlatNote>Xenotypes are matched by gene set coverage and are not affected by this option.</Asq_Source_LooseModeFlatNote>
+  <Asq_Source_OriginFileOnly>From a disk .xtp file; the file can be renamed or deleted</Asq_Source_OriginFileOnly>
+  <Asq_Source_OriginSaveOnly>From this save's custom xenotype list (read-only; cannot be renamed or deleted here)</Asq_Source_OriginSaveOnly>
+  <Asq_Source_SaveToFile>Save to file</Asq_Source_SaveToFile>
+  <Asq_Source_SaveToFileTooltip>Save this xenotype's genes as a custom xenotype file (.xtp) that can be loaded in the starting pawn editor or the xenotype editor; this save's custom xenotype list is not modified.</Asq_Source_SaveToFileTooltip>
+  <Asq_Source_SaveToFileTitle>Save as custom xenotype file</Asq_Source_SaveToFileTitle>
+  <Asq_Source_ConvertTitle>Convert to custom xenotype</Asq_Source_ConvertTitle>
+  <Asq_Source_ConvertSubtitle>Source: {0}</Asq_Source_ConvertSubtitle>
+  <Asq_Source_NameLabel>Name</Asq_Source_NameLabel>
+  <Asq_Source_ConvertInheritable>Inheritable</Asq_Source_ConvertInheritable>
+  <Asq_Source_ConvertInheritableDesc>Germline genes are passed to offspring; xenogenes are only implanted with a xenogerm.</Asq_Source_ConvertInheritableDesc>
+  <Asq_Source_ConvertIgnoreRestrictions>Ignore restrictions</Asq_Source_ConvertIgnoreRestrictions>
+  <Asq_Source_ConvertIgnoreRestrictionsDesc>Allow saving a xenotype with conflicting genes. Missing prerequisites still block saving.</Asq_Source_ConvertIgnoreRestrictionsDesc>
+  <Asq_Source_ConvertMissingDefs>These genes do not exist in the current environment and will not be saved: {0}</Asq_Source_ConvertMissingDefs>
+  <Asq_Source_ConvertMissingDefsCount>{0} gene def(s) cannot be resolved in the current environment and will not be saved.</Asq_Source_ConvertMissingDefsCount>
+  <Asq_Source_ConfirmMissingDefs>Continue with the conversion?</Asq_Source_ConfirmMissingDefs>
+  <Asq_Source_ConvertBuildFailed>Failed to build the conversion data; see the log for details. Conversion cannot continue.</Asq_Source_ConvertBuildFailed>
+  <Asq_Source_ConvertWarningsHeader>Please confirm the following warnings before saving:</Asq_Source_ConvertWarningsHeader>
+  <Asq_Source_ConvertReady>Ready to save.</Asq_Source_ConvertReady>
+  <Asq_Source_ConfirmButton>Save</Asq_Source_ConfirmButton>
+  <Asq_Source_ConfirmOverwriteXenotype>A custom xenotype file named "{NAME}" already exists and will be overwritten. Continue?</Asq_Source_ConfirmOverwriteXenotype>
+  <Asq_Source_ConvertedToXenotype>Saved custom xenotype: {NAME}</Asq_Source_ConvertedToXenotype>
+  <Asq_Source_SaveXenotypeFailed>Failed to save the custom xenotype. See the log for details.</Asq_Source_SaveXenotypeFailed>
+  <Asq_Source_RenameXenotypeDuplicate>A custom xenotype named "{NAME}" already exists. Choose another name.</Asq_Source_RenameXenotypeDuplicate>
+  <Asq_Source_RenameXenotypeFailed>Failed to rename the custom xenotype. See the log for details.</Asq_Source_RenameXenotypeFailed>
+  <Asq_Source_DeleteXenotypeFailed>Failed to delete the custom xenotype. See the log for details.</Asq_Source_DeleteXenotypeFailed>
+  <Asq_Source_ConfirmDeleteXenotypeFile>Delete custom xenotype "{NAME}"? Its .xtp file will be removed from disk.</Asq_Source_ConfirmDeleteXenotypeFile>
+  <Asq_Source_XenotypeSaveOnlyReadOnly>This custom xenotype exists only in this save's xenotype list and is read-only; it cannot be renamed or deleted here.</Asq_Source_XenotypeSaveOnlyReadOnly>
+  <Asq_Source_SaveAsTemplateTitle>Save as local template</Asq_Source_SaveAsTemplateTitle>
+  <Asq_Source_SaveAsTemplateSubtitle>Source: {0}</Asq_Source_SaveAsTemplateSubtitle>
+  <Asq_Source_SaveAsTemplateNote>Templates do not store the inheritable flag; each gene is saved as its own single-gene geneset.</Asq_Source_SaveAsTemplateNote>
+  <Asq_Source_SaveAsTemplateConfirm>Save template</Asq_Source_SaveAsTemplateConfirm>
+  <Asq_Source_TemplateConflictHint>A local template named "{NAME}" already exists and will be overwritten.</Asq_Source_TemplateConflictHint>
+  <Asq_Source_ConfirmOverwriteTemplate>A local template named "{NAME}" already exists. Continuing will overwrite it. Continue?</Asq_Source_ConfirmOverwriteTemplate>
+  <Asq_Source_UseSuggestedName>Use suggested name</Asq_Source_UseSuggestedName>
+  <Asq_Source_TemplateSuffix>{0} template</Asq_Source_TemplateSuffix>
+  <Asq_Source_NoGenesToSave>This xenotype has no genes and cannot be saved as a template.</Asq_Source_NoGenesToSave>
+  <Asq_Source_SavedAsTemplate>Saved template: {NAME}</Asq_Source_SavedAsTemplate>
+  <Asq_Source_SaveTemplateFailed>Failed to save the template. See the log for details.</Asq_Source_SaveTemplateFailed>
+  <Asq_Source_SaveTemplateNotInList>The template did not appear in the template list after saving; the save may have failed.</Asq_Source_SaveTemplateNotInList>
+  <Asq_Source_NameInvalidChars>Names may only contain letters, digits, spaces and a few symbols such as ' - .</Asq_Source_NameInvalidChars>
+  <Asq_SandboxImport_NoPawns>There are no pawns on the current map with genes to import.</Asq_SandboxImport_NoPawns>
+  <Asq_GeneTooltip_RejectedByRace>This race cannot accept this gene; it will have no effect.</Asq_GeneTooltip_RejectedByRace>
+  <Asq_Implant_Footer_RejectedByRace>Race rejects {0}</Asq_Implant_Footer_RejectedByRace>
+  <Asq_Implant_Footer_RejectedByRaceTip>The target's race (HAR) restricts the following genes; they will have no effect:</Asq_Implant_Footer_RejectedByRaceTip>
+  <Asq_Selection_RejectedByRace>Restricted by race ({0})</Asq_Selection_RejectedByRace>
+  <Asq_ImplantInfo_WarnRejectedByRace>Genes rejected by race: {0} ({1})</Asq_ImplantInfo_WarnRejectedByRace>
+  <Asq_BuildWarning_RejectedByRace>Restricted by race (no effect): {0} ({1})</Asq_BuildWarning_RejectedByRace>
+
+  <Asq_PickerSave_Title>Save template</Asq_PickerSave_Title>
+  <Asq_PickerSave_OpenDesc>Open the template picker to preview what will be saved: save as a new template, or pick an existing template to compare changes and update it.</Asq_PickerSave_OpenDesc>
+  <Asq_PickerSave_NewTarget>Save as new template</Asq_PickerSave_NewTarget>
+  <Asq_PickerSave_NewTargetSub>Current selection · {0} genepack(s)</Asq_PickerSave_NewTargetSub>
+  <Asq_PickerSave_NewTargetDesc>Create a new template from the genepacks currently selected in the assembler; edit its name on the right.</Asq_PickerSave_NewTargetDesc>
+  <Asq_PickerSave_ScopeLocal>This save</Asq_PickerSave_ScopeLocal>
+  <Asq_PickerSave_ScopeGlobal>Global</Asq_PickerSave_ScopeGlobal>
+  <Asq_PickerSave_UpdateSection>Update existing template ({0})</Asq_PickerSave_UpdateSection>
+  <Asq_PickerSave_UpdateGlobalSection>Update global template ({0})</Asq_PickerSave_UpdateGlobalSection>
+  <Asq_PickerSave_NoExisting>No local templates to update yet.</Asq_PickerSave_NoExisting>
+  <Asq_PickerSave_NoExistingGlobal>No global templates to update yet.</Asq_PickerSave_NoExistingGlobal>
+  <Asq_PickerSave_NameLabel>Template name</Asq_PickerSave_NameLabel>
+  <Asq_PickerSave_NewSummary>New template · {0} genepack(s) · {1} gene(s)</Asq_PickerSave_NewSummary>
+  <Asq_PickerSave_UpdateSummary>Will update this template · {0} genepack(s) · {1} gene(s)</Asq_PickerSave_UpdateSummary>
+  <Asq_PickerSave_UpdateSummaryTip>Updating keeps the selected template's name and icon and replaces its genepacks with the current selection.</Asq_PickerSave_UpdateSummaryTip>
+  <Asq_PickerSave_SaveNewButton>Save as new template</Asq_PickerSave_SaveNewButton>
+  <Asq_PickerSave_UpdateButton>Update template</Asq_PickerSave_UpdateButton>
+  <Asq_PickerSave_SaveNewDesc>Create a new template from the current selection (the scope is chosen above).</Asq_PickerSave_SaveNewDesc>
+  <Asq_PickerSave_UpdateButtonDesc>Replace the selected template's genepacks with the current selection (name and icon are kept).</Asq_PickerSave_UpdateButtonDesc>
+  <Asq_PickerSave_Updated>Updated template: {NAME}</Asq_PickerSave_Updated>
+  <Asq_PickerSave_SavedGlobal>Saved to global template library: {NAME}</Asq_PickerSave_SavedGlobal>
+  <Asq_PickerSave_UpdatedGlobal>Updated global template: {NAME}</Asq_PickerSave_UpdatedGlobal>
+  <Asq_PickerSave_DiffTitle>Differences from "{NAME}"</Asq_PickerSave_DiffTitle>
+  <Asq_PickerSave_DiffCounts>Genepacks {0} → {1} · Genes {2} → {3}</Asq_PickerSave_DiffCounts>
+  <Asq_PickerSave_DiffSame>Identical to the selected template; no changes to save.</Asq_PickerSave_DiffSame>
+  <Asq_PickerSave_DiffGrouping>Same genes, but genepack grouping, order or names changed.</Asq_PickerSave_DiffGrouping>
+  <Asq_PickerSave_DiffAdded>Added ({0})</Asq_PickerSave_DiffAdded>
+  <Asq_PickerSave_DiffRemoved>Removed ({0})</Asq_PickerSave_DiffRemoved>
+  <Asq_PickerSave_DiffAddedTip>These genes will be added: {0}</Asq_PickerSave_DiffAddedTip>
+  <Asq_PickerSave_DiffRemovedTip>These genes will be removed: {0}</Asq_PickerSave_DiffRemovedTip>
+  <Asq_PickerSave_NoGenes>No genepacks selected to save. Select genepacks in the assembler first.</Asq_PickerSave_NoGenes>
+  <Asq_PickerSave_NameEmpty>Template name cannot be empty.</Asq_PickerSave_NameEmpty>
+  <Asq_PickerSave_WillOverwrite>A template named "{NAME}" already exists; saving will overwrite it.</Asq_PickerSave_WillOverwrite>
+  <Asq_PickerSave_ConfirmUpdate>This will replace the genepacks of template "{NAME}" with the current selection (its name and icon are kept), and cannot be undone. Continue?</Asq_PickerSave_ConfirmUpdate>
+  <Asq_PickerSave_TargetUnavailable>The selected template cannot be updated right now.</Asq_PickerSave_TargetUnavailable>
+
+  <Asq_PawnPicker_Subtitle>{0} ({1})</Asq_PawnPicker_Subtitle>
+  <Asq_PawnPicker_ShowPortraits>Show portraits</Asq_PawnPicker_ShowPortraits>
+  <Asq_PawnPicker_ShowPortraitsDesc>Show pawn portraits in pawn picker windows; turn off to hide them and save space.</Asq_PawnPicker_ShowPortraitsDesc>
+  <Asq_PawnPicker_QuickSelect>Pawn quick select</Asq_PawnPicker_QuickSelect>
+  <Asq_PawnPicker_QuickSelectDesc>When enabled, hovering selects the pawn and updates the preview; clicking a pawn confirms the choice and closes the window.</Asq_PawnPicker_QuickSelectDesc>
+  <Asq_PawnPicker_Title>Choose a preview pawn</Asq_PawnPicker_Title>
+  <Asq_PawnPicker_Count>Pawns {0}</Asq_PawnPicker_Count>
+  <Asq_PawnPicker_Empty>No selectable pawns.</Asq_PawnPicker_Empty>
+  <Asq_PawnPicker_EmptyDesc>No colonists, prisoners, slaves or ghouls on this map can be used as a preview target.</Asq_PawnPicker_EmptyDesc>
+  <Asq_PawnPicker_Confirm>Select</Asq_PawnPicker_Confirm>
+
+  <Asq_SandboxImport_Count>Map pawns {0}</Asq_SandboxImport_Count>
+  <Asq_SandboxImport_FilterAll>All</Asq_SandboxImport_FilterAll>
+  <Asq_SandboxImport_FilterColonist>Colonists</Asq_SandboxImport_FilterColonist>
+  <Asq_SandboxImport_FilterPrisoner>Prisoners</Asq_SandboxImport_FilterPrisoner>
+  <Asq_SandboxImport_FilterOther>Others</Asq_SandboxImport_FilterOther>
+  <Asq_SandboxImport_SectionColonist>Colonists ({0})</Asq_SandboxImport_SectionColonist>
+  <Asq_SandboxImport_SectionPrisonerOrSlave>Prisoners and slaves ({0})</Asq_SandboxImport_SectionPrisonerOrSlave>
+  <Asq_SandboxImport_SectionOther>Other pawns ({0})</Asq_SandboxImport_SectionOther>
+  <Asq_SandboxImport_SearchPlaceholder>Search pawns, xenotypes or genes...</Asq_SandboxImport_SearchPlaceholder>
+  <Asq_SandboxImport_AvailableRatio>{0}/{1} available</Asq_SandboxImport_AvailableRatio>
+  <Asq_SandboxImport_SummaryAvailable>{0} genes importable</Asq_SandboxImport_SummaryAvailable>
+  <Asq_SandboxImport_SummaryWithMissing>{0} genes importable · {1} missing from sandbox</Asq_SandboxImport_SummaryWithMissing>
+  <Asq_SandboxImport_MissingListTip>These genes are not in the sandbox library and will be skipped: {0}</Asq_SandboxImport_MissingListTip>
+  <Asq_SandboxImport_ModeCount>{0} ({1})</Asq_SandboxImport_ModeCount>
+  <Asq_SandboxImport_RowTooltipStats>{0} available in sandbox · {1} missing</Asq_SandboxImport_RowTooltipStats>
+  <Asq_SandboxImport_FooterMissing>{0} genes missing from sandbox (hover for details)</Asq_SandboxImport_FooterMissing>
+
+  <Asq_ImplantTarget_Title>Choose an implant target for "{0}"</Asq_ImplantTarget_Title>
+  <Asq_ImplantTarget_Count>{0} implantable / {1} total</Asq_ImplantTarget_Count>
+  <Asq_ImplantTarget_Empty>No implantable targets.</Asq_ImplantTarget_Empty>
+  <Asq_ImplantTarget_EmptyDesc>No colonists, prisoners, slaves or ghouls on this map meet the vanilla requirements.</Asq_ImplantTarget_EmptyDesc>
+  <Asq_ImplantTarget_FilterAll>All</Asq_ImplantTarget_FilterAll>
+  <Asq_ImplantTarget_FilterImplantable>Implantable</Asq_ImplantTarget_FilterImplantable>
+  <Asq_ImplantTarget_FilterBlocked>Blocked</Asq_ImplantTarget_FilterBlocked>
+  <Asq_ImplantTarget_SectionColonist>Colonists ({0})</Asq_ImplantTarget_SectionColonist>
+  <Asq_ImplantTarget_SectionPrisonerOrSlave>Prisoners and slaves ({0})</Asq_ImplantTarget_SectionPrisonerOrSlave>
+  <Asq_ImplantTarget_SectionGhoulOrOther>Ghouls and others ({0})</Asq_ImplantTarget_SectionGhoulOrOther>
+  <Asq_ImplantTarget_SearchPlaceholder>Search pawns, xenotypes or genes...</Asq_ImplantTarget_SearchPlaceholder>
+  <Asq_ImplantTarget_ResultMetabolism>After {0}</Asq_ImplantTarget_ResultMetabolism>
+  <Asq_ImplantTarget_ResultMetabolismTip>Resulting metabolism: {0}</Asq_ImplantTarget_ResultMetabolismTip>
+  <Asq_ImplantTarget_RowTooltipExtra>Resulting metabolism: {0} (minimum {1})</Asq_ImplantTarget_RowTooltipExtra>
+</LanguageData>

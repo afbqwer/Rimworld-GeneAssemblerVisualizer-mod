@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ModMetaData>
+	<name>Gene Assembler Preview and Summary</name>
+	<author>assssssqwww</author>
+	<packageId>assssssqwww.genepreview</packageId>
+	<supportedVersions>
+		<li>1.7</li>
+	</supportedVersions>
+	<url>https://github.com/afbqwer/Rimworld-GeneAssemblerVisualizer-mod</url>
+	<modDependencies>
+		<li>
+			<packageId>brrainz.harmony</packageId>
+			<displayName>Harmony</displayName>
+			<steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+			<downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
+		</li>
+		<li>
+			<packageId>Ludeon.RimWorld.Biotech</packageId>
+			<displayName>Biotech</displayName>
+		</li>
+	</modDependencies>
+	<loadAfter>
+		<li>brrainz.harmony</li>
+		<li>Ludeon.RimWorld.Biotech</li>
+	</loadAfter>
+	<incompatibleWith>
+		<li>coolnether123.xenopreview</li>
+	</incompatibleWith>
+	<description>[b]Gene Assembler Preview And Summary[/b]
+Adds live previews and cleaner interfaces to Biotech's gene systems: a redesigned gene assembler, xenogerm implant previews, and a summary/compare view for the vanilla genes tab.
+
+[hr][/hr]
+[b]Included Features[/b]
+[list]
+[*][b]Gene Assembler[/b]: New window with a filterable, sortable gene library and a live preview panel. Includes grouped views and redundant-pack pruning.
+[*][b]Live Preview[/b]: Select any colonist to see skill and passion changes, traits, stats, conditional modifiers, abilities, thoughts, final metabolism and conflicts. Includes appearance preview.
+[*][b]Xenogerm Implant Preview[/b]: Choose a xenogerm, pick a target and confirm with a full before/after preview.
+[*][b]Genes Tab Summary[/b]: Adds summary/compare modes for a gene set or an implant, plus a button to open the assembler.
+[*][b]Templates[/b]: Supports local (per-save) and global (cross-save) templates with strict/loose matching, pawn preview, and conversion to custom xenotypes.
+[*][b]Sandbox Mode[/b]: Freely select and preview any gene, then save as a template.
+[/list]
+
+[hr][/hr]
+[b]Save Impact and Compatibility[/b]
+This mod can be added to or removed from an existing save at any time. Interface only. Requires Biotech and Harmony.
+
+[hr][/hr]
+[b]基因装配器预览与汇总[/b]
+为 Biotech 的基因系统加入实时预览与更顺手的界面：重做的基因装配器、异种胚芽植入预览，以及原版基因页签的汇总 / 对比视图。
+
+[hr][/hr]
+[b]包含功能[/b]
+[list]
+[*][b]基因装配器[/b]：新版整窗界面，左侧基因库支持筛选、排序、紧凑视图、隐藏重复，右侧实时预览。附带基因库去重。
+[*][b]实时预览[/b]：选择任意人物，查看技能与兴趣、特性、属性、能力上限、条件修正、伤害系数、能力、心情、最终代谢率与冲突提示，并支持外观预览。
+[*][b]异种胚芽植入预览[/b]：选择异种胚芽、选择目标人物与确认窗口均提供完整的植入前后预览。
+[*][b]基因页签汇总[/b]：在原版基因页签中打开汇总 / 对比视图，并可直接打开基因装配器。
+[*][b]模板库[/b]：本存档与跨存档全局模板，支持严格 / 宽松匹配、角色预览、重命名，以及异种型与模板互转。
+[*][b]沙盒模式[/b]：自由选择并预览任意基因，然后保存为模板。
+[/list]
+
+[hr][/hr]
+[b]存档影响与兼容性[/b]
+可随时加入或移出已有存档，仅界面增强。需要 Biotech 与 Harmony。
+</description>
+</ModMetaData>

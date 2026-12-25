@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Summary mode section titles -->
+  <Asq_Summary_Section_Stats>Stat changes</Asq_Summary_Section_Stats>
+  <Asq_Summary_Section_Capacities>Capacity changes</Asq_Summary_Section_Capacities>
+  <Asq_Summary_Section_Conditional>Conditional modifiers</Asq_Summary_Section_Conditional>
+  <Asq_Summary_Section_Aptitudes>Skill aptitudes</Asq_Summary_Section_Aptitudes>
+  <Asq_Summary_Section_Passions>Passion changes</Asq_Summary_Section_Passions>
+  <Asq_Summary_Section_Traits>Traits</Asq_Summary_Section_Traits>
+  <Asq_Summary_Section_Abilities>Abilities</Asq_Summary_Section_Abilities>
+  <Asq_Summary_Section_Damage>Damage factors</Asq_Summary_Section_Damage>
+  <Asq_Summary_Section_Thoughts>Mood &amp; thoughts</Asq_Summary_Section_Thoughts>
+  <Asq_Summary_Section_Other>Other effects</Asq_Summary_Section_Other>
+  <Asq_Summary_Section_Effective>Active genes</Asq_Summary_Section_Effective>
+  <Asq_Summary_Section_Suppressed>Suppressed genes</Asq_Summary_Section_Suppressed>
+  <Asq_Summary_Section_RandomGroups>Random conflicts</Asq_Summary_Section_RandomGroups>
+  <Asq_Summary_Section_Duplicates>Duplicates</Asq_Summary_Section_Duplicates>
+
+  <!-- Section empty-state hints -->
+  <Asq_Summary_Empty_Stats>No stat modifiers.</Asq_Summary_Empty_Stats>
+  <Asq_Summary_Empty_Capacities>No capacity modifiers.</Asq_Summary_Empty_Capacities>
+  <Asq_Summary_Empty_Conditional>No conditional modifiers.</Asq_Summary_Empty_Conditional>
+  <Asq_Summary_Empty_Aptitudes>No skill aptitudes.</Asq_Summary_Empty_Aptitudes>
+  <Asq_Summary_Empty_Passions>No passion changes.</Asq_Summary_Empty_Passions>
+  <Asq_Summary_Empty_Traits>No trait changes.</Asq_Summary_Empty_Traits>
+  <Asq_Summary_Empty_Abilities>No granted abilities.</Asq_Summary_Empty_Abilities>
+  <Asq_Summary_Empty_Damage>No damage factors.</Asq_Summary_Empty_Damage>
+  <Asq_Summary_Empty_Thoughts>No mood or thought effects.</Asq_Summary_Empty_Thoughts>
+  <Asq_Summary_Empty_Other>No other effects.</Asq_Summary_Empty_Other>
+  <Asq_Summary_Empty_Effective>No active genes.</Asq_Summary_Empty_Effective>
+  <Asq_Summary_Empty_Suppressed>No suppressed genes.</Asq_Summary_Empty_Suppressed>
+  <Asq_Summary_Empty_RandomGroups>No random conflicts.</Asq_Summary_Empty_RandomGroups>
+  <Asq_Summary_Empty_Duplicates>No duplicate genes.</Asq_Summary_Empty_Duplicates>
+  <Asq_Summary_EmptyAll>No genes selected.</Asq_Summary_EmptyAll>
+  <Asq_Summary_Failed>Failed to build the summary preview; see the log.</Asq_Summary_Failed>
+
+  <!-- Shared hints and declarations -->
+  <Asq_Summary_TooltipSources>Sources:</Asq_Summary_TooltipSources>
+  <Asq_Summary_ConditionFallback>When conditions are met</Asq_Summary_ConditionFallback>
+  <Asq_Summary_ConditionalNotEvaluated>(not evaluated)</Asq_Summary_ConditionalNotEvaluated>
+  <Asq_Summary_CapSetMaxDynamic>Depends on pawn state</Asq_Summary_CapSetMaxDynamic>
+  <Asq_Summary_PassionAddOneLevel>Passion raised one level</Asq_Summary_PassionAddOneLevel>
+  <Asq_Summary_PassionDropAll>Passion cleared</Asq_Summary_PassionDropAll>
+  <Asq_Summary_PassionNone>No passion change</Asq_Summary_PassionNone>
+  <Asq_Summary_TraitForced>Forced</Asq_Summary_TraitForced>
+  <Asq_Summary_TraitSuppressed>Suppressed</Asq_Summary_TraitSuppressed>
+  <Asq_Summary_RandomRepresentative>Counted (random conflict representative)</Asq_Summary_RandomRepresentative>
+  <Asq_Summary_RandomCandidate>Not counted (random conflict candidate)</Asq_Summary_RandomCandidate>
+  <Asq_Summary_RandomGroupList>Random conflict group: {0}</Asq_Summary_RandomGroupList>
+  <Asq_Summary_RandomMemberIncluded>{0} (counted)</Asq_Summary_RandomMemberIncluded>
+  <Asq_Summary_StatusEffective>Status: active</Asq_Summary_StatusEffective>
+  <Asq_Summary_StatusSuppressed>Status: suppressed</Asq_Summary_StatusSuppressed>
+  <Asq_Summary_SuppressedBy>Overridden by {0}</Asq_Summary_SuppressedBy>
+  <Asq_Summary_SuppressedInactive>Inactive conditions</Asq_Summary_SuppressedInactive>
+  <Asq_Summary_BsConditionNotMet>Prerequisites/conditions not met (Big and Small)</Asq_Summary_BsConditionNotMet>
+  <Asq_Summary_AgSelfReplacing>Randomly self-replaced after adding; result indeterminate, excluded from active stats</Asq_Summary_AgSelfReplacing>
+  <Asq_Summary_AgConditionUnconfirmed>Active condition unverified (mechanitor/shambler state), not counted as active</Asq_Summary_AgConditionUnconfirmed>
+  <Asq_Summary_DuplicateCount>x{0}</Asq_Summary_DuplicateCount>
+  <Asq_Summary_FlagOn>Yes</Asq_Summary_FlagOn>
+  <Asq_Summary_UnknownSkill>Unknown skill</Asq_Summary_UnknownSkill>
+  <Asq_Summary_FactorValue>{0}</Asq_Summary_FactorValue>
+  <Asq_Summary_ResourceLossValue>{0}/day · {1}</Asq_Summary_ResourceLossValue>
+  <Asq_Summary_WorkTagsValue>{0}</Asq_Summary_WorkTagsValue>
+
+  <!-- F-14 vanilla semantics for special factor values -->
+  <Asq_Summary_Value_FoodPoisoningImmune>Immune to food poisoning</Asq_Summary_Value_FoodPoisoningImmune>
+  <Asq_Summary_Value_WillNeverSocialFight>Will never start social fights</Asq_Summary_Value_WillNeverSocialFight>
+  <Asq_Summary_Value_AlwaysAggroMentalBreak>Mental breaks are always violent</Asq_Summary_Value_AlwaysAggroMentalBreak>
+  <Asq_Summary_Value_NeverAggroMentalBreak>Mental breaks are never violent</Asq_Summary_Value_NeverAggroMentalBreak>
+  <Asq_Summary_Value_WillNeverPrisonBreak>Will never prison break</Asq_Summary_Value_WillNeverPrisonBreak>
+  <Asq_Summary_Value_AddictionImmune>Addiction immune</Asq_Summary_Value_AddictionImmune>
+  <Asq_Summary_Value_AddictionImmuneChemical>Immune to {0} addiction</Asq_Summary_Value_AddictionImmuneChemical>
+
+  <!-- F-04 mood / thoughts -->
+  <Asq_Summary_Thought_NullifiedLabel>Removes · {0}</Asq_Summary_Thought_NullifiedLabel>
+  <Asq_Summary_Thought_GrantedTooltip>Grants this thought: {0} mood.</Asq_Summary_Thought_GrantedTooltip>
+  <Asq_Summary_Thought_NullifiedTooltip>Removes this thought: no longer affected by its {0} mood.</Asq_Summary_Thought_NullifiedTooltip>
+  <Asq_Summary_Thought_NullifiedNegativeTooltip>Removes this thought: no longer suffers its {0} negative mood penalty.</Asq_Summary_Thought_NullifiedNegativeTooltip>
+
+  <!-- Other effect category names -->
+  <Asq_Summary_Other_PainOffset>Pain offset</Asq_Summary_Other_PainOffset>
+  <Asq_Summary_Other_PainFactor>Pain factor</Asq_Summary_Other_PainFactor>
+  <Asq_Summary_Other_FoodPoisoningChanceFactor>Food poisoning chance factor</Asq_Summary_Other_FoodPoisoningChanceFactor>
+  <Asq_Summary_Other_LovinMTBFactor>Lovin MTB factor</Asq_Summary_Other_LovinMTBFactor>
+  <Asq_Summary_Other_SocialFightChanceFactor>Social fight chance factor</Asq_Summary_Other_SocialFightChanceFactor>
+  <Asq_Summary_Other_AggroMentalBreakSelectionChanceFactor>Aggro mental break selection chance factor</Asq_Summary_Other_AggroMentalBreakSelectionChanceFactor>
+  <Asq_Summary_Other_MentalBreakMtbDays>Mental break interval (days)</Asq_Summary_Other_MentalBreakMtbDays>
+  <Asq_Summary_Other_MentalBreakDef>Mental break type</Asq_Summary_Other_MentalBreakDef>
+  <Asq_Summary_Other_PrisonBreakMTBFactor>Prison break MTB factor</Asq_Summary_Other_PrisonBreakMTBFactor>
+  <Asq_Summary_Other_MissingGeneRomanceChanceFactor>Missing-gene romance chance factor</Asq_Summary_Other_MissingGeneRomanceChanceFactor>
+  <Asq_Summary_Other_IgnoreDarkness>Ignores darkness</Asq_Summary_Other_IgnoreDarkness>
+  <Asq_Summary_Other_DislikesSunlight>Dislikes sunlight</Asq_Summary_Other_DislikesSunlight>
+  <Asq_Summary_Other_ImmuneToToxGasExposure>Immune to tox gas exposure</Asq_Summary_Other_ImmuneToToxGasExposure>
+  <Asq_Summary_Other_ImmuneToVacuumBurns>Immune to vacuum burns</Asq_Summary_Other_ImmuneToVacuumBurns>
+  <Asq_Summary_Other_PreventPermanentWounds>Prevents permanent wounds</Asq_Summary_Other_PreventPermanentWounds>
+  <Asq_Summary_Other_DontMindRawFood>Does not mind raw food</Asq_Summary_Other_DontMindRawFood>
+  <Asq_Summary_Other_Sterilize>Sterilizes</Asq_Summary_Other_Sterilize>
+  <Asq_Summary_Other_EnablesNeed>Enables need</Asq_Summary_Other_EnablesNeed>
+  <Asq_Summary_Other_DisablesNeed>Disables need</Asq_Summary_Other_DisablesNeed>
+  <Asq_Summary_Other_DisabledWorkTags>Disabled work</Asq_Summary_Other_DisabledWorkTags>
+  <Asq_Summary_Other_ResourceLossPerDay>Resource loss per day</Asq_Summary_Other_ResourceLossPerDay>
+  <Asq_Summary_Other_Chemical>Chemical</Asq_Summary_Other_Chemical>
+  <Asq_Summary_Other_AddictionChanceFactor>Addiction chance factor</Asq_Summary_Other_AddictionChanceFactor>
+  <Asq_Summary_Other_OverdoseChanceFactor>Overdose chance factor</Asq_Summary_Other_OverdoseChanceFactor>
+  <Asq_Summary_Other_ToleranceBuildupFactor>Tolerance buildup factor</Asq_Summary_Other_ToleranceBuildupFactor>
+  <Asq_Summary_Other_CustomEffectDescription>Custom effect</Asq_Summary_Other_CustomEffectDescription>
+  <Asq_Summary_Other_UnsupportedExtension>Extension effects</Asq_Summary_Other_UnsupportedExtension>
+  <Asq_Summary_Other_UnsupportedExtension_Note>This gene carries third-party extension effects; see the gene tooltip.</Asq_Summary_Other_UnsupportedExtension_Note>
+  <Asq_Summary_Other_SelfReplacing_Note>After being added, this gene is replaced by a random gene or xenotype; the preview does not simulate this replacement.</Asq_Summary_Other_SelfReplacing_Note>
+  <Asq_Summary_Other_CharacterCreationOnly_Note>Only takes effect at character creation / game start; it has no effect if added mid-game.</Asq_Summary_Other_CharacterCreationOnly_Note>
+  <Asq_Summary_CustomEffectMany>{0} et al. ({1} genes)</Asq_Summary_CustomEffectMany>
+  <Asq_Summary_Other_HairColorOverride>Hair color override</Asq_Summary_Other_HairColorOverride>
+  <Asq_Summary_Other_SkinColorBase>Skin color base</Asq_Summary_Other_SkinColorBase>
+  <Asq_Summary_Other_SkinColorOverride>Skin color override</Asq_Summary_Other_SkinColorOverride>
+  <Asq_Summary_Other_BodyType>Body type</Asq_Summary_Other_BodyType>
+  <Asq_Summary_Other_ForcedHeadTypes>Forced head types</Asq_Summary_Other_ForcedHeadTypes>
+  <Asq_Summary_Other_Fur>Fur</Asq_Summary_Other_Fur>
+  <Asq_Summary_Other_SkinIsHairColor>Skin is hair color</Asq_Summary_Other_SkinIsHairColor>
+  <Asq_Summary_Other_RenderNodeProperties>Render node properties</Asq_Summary_Other_RenderNodeProperties>
+  <Asq_Summary_Other_HairTagFilter>Hair tag filter</Asq_Summary_Other_HairTagFilter>
+  <Asq_Summary_Other_BeardTagFilter>Beard tag filter</Asq_Summary_Other_BeardTagFilter>
+  <Asq_Summary_Other_ForcedHair>Forced hair</Asq_Summary_Other_ForcedHair>
+  <Asq_Summary_Other_WomenCanHaveBeards>Women can have beards</Asq_Summary_Other_WomenCanHaveBeards>
+  <Asq_Summary_Other_MakeImmuneTo>Immune to</Asq_Summary_Other_MakeImmuneTo>
+  <Asq_Summary_Other_HediffGiversCannotGive>Hediff givers blocked</Asq_Summary_Other_HediffGiversCannotGive>
+  <Asq_Summary_Other_AttachedHediff>Attached hediff</Asq_Summary_Other_AttachedHediff>
+  <Asq_Summary_Other_BiologicalAgeCurve>Age curve</Asq_Summary_Other_BiologicalAgeCurve>
+  <Asq_Summary_Other_NeverGrayHair>Never gray hair</Asq_Summary_Other_NeverGrayHair>
+  <Asq_Summary_Other_TattoosHidden>Tattoos hidden</Asq_Summary_Other_TattoosHidden>
+  <Asq_Summary_Other_MinAgeActive>Minimum active age</Asq_Summary_Other_MinAgeActive>
+  <Asq_Summary_StatusRejected>Status: not active (race restriction)</Asq_Summary_StatusRejected>
+  <Asq_Summary_RejectedByRace>This race cannot accept this gene (HAR race restriction)</Asq_Summary_RejectedByRace>
+
+  <!-- Priority 3: other effect groups and shared texts -->
+  <Asq_Summary_OtherGroup_ImmunityBody>Immunity &amp; body</Asq_Summary_OtherGroup_ImmunityBody>
+  <Asq_Summary_OtherGroup_ImmunityBody_WithCount>Immunity &amp; body ({0})</Asq_Summary_OtherGroup_ImmunityBody_WithCount>
+  <Asq_Summary_OtherGroup_WorkNeeds>Work &amp; needs</Asq_Summary_OtherGroup_WorkNeeds>
+  <Asq_Summary_OtherGroup_WorkNeeds_WithCount>Work &amp; needs ({0})</Asq_Summary_OtherGroup_WorkNeeds_WithCount>
+  <Asq_Summary_OtherGroup_ChemicalAddiction>Chemicals &amp; addiction</Asq_Summary_OtherGroup_ChemicalAddiction>
+  <Asq_Summary_OtherGroup_ChemicalAddiction_WithCount>Chemicals &amp; addiction ({0})</Asq_Summary_OtherGroup_ChemicalAddiction_WithCount>
+  <Asq_Summary_OtherGroup_BehaviorTendency>Behavior &amp; tendencies</Asq_Summary_OtherGroup_BehaviorTendency>
+  <Asq_Summary_OtherGroup_BehaviorTendency_WithCount>Behavior &amp; tendencies ({0})</Asq_Summary_OtherGroup_BehaviorTendency_WithCount>
+  <Asq_Summary_OtherGroup_ResourceAge>Resources &amp; age</Asq_Summary_OtherGroup_ResourceAge>
+  <Asq_Summary_OtherGroup_ResourceAge_WithCount>Resources &amp; age ({0})</Asq_Summary_OtherGroup_ResourceAge_WithCount>
+  <Asq_Summary_OtherGroup_CustomEffect>Custom effects</Asq_Summary_OtherGroup_CustomEffect>
+  <Asq_Summary_OtherGroup_CustomEffect_WithCount>Custom effects ({0})</Asq_Summary_OtherGroup_CustomEffect_WithCount>
+  <Asq_Summary_OtherGroup_AppearanceDeclaration>Appearance declarations</Asq_Summary_OtherGroup_AppearanceDeclaration>
+  <Asq_Summary_OtherGroup_AppearanceDeclaration_WithCount>Appearance declarations ({0})</Asq_Summary_OtherGroup_AppearanceDeclaration_WithCount>
+  <Asq_Summary_ListTruncated>first {0} of {1}</Asq_Summary_ListTruncated>
+  <Asq_Summary_WorkTagSuffix> ({0})</Asq_Summary_WorkTagSuffix>
+  <Asq_Summary_NeedsConflict>Both enabled and disabled: {0}</Asq_Summary_NeedsConflict>
+  <Asq_Summary_ResourceLossShort>{0} {1}/day</Asq_Summary_ResourceLossShort>
+  <Asq_Summary_Other_ResourceLossTooltip>Daily resource consumption (merged by resource)</Asq_Summary_Other_ResourceLossTooltip>
+  <Asq_Summary_Other_HediffGiversTooltip>Blocks the following hediff givers: {0}</Asq_Summary_Other_HediffGiversTooltip>
+  <Asq_Summary_AgeGate>Takes effect at biological age ≥ {0}</Asq_Summary_AgeGate>
+  <Asq_Summary_SuppressedAge>Inactive: requires biological age ≥ {0} (currently {1})</Asq_Summary_SuppressedAge>
+  <Asq_Summary_PrerequisiteMissing>Missing prerequisite: {0}</Asq_Summary_PrerequisiteMissing>
+  <Asq_Summary_PrerequisiteResourceWarning>Missing prerequisite {0}; there may be no matching resource to consume</Asq_Summary_PrerequisiteResourceWarning>
+  <Asq_Summary_ViolentSideEffect>Will drop the primary weapon on implant</Asq_Summary_ViolentSideEffect>
+  <Asq_Summary_BodyType_Standard>Standard</Asq_Summary_BodyType_Standard>
+  <Asq_Summary_BodyType_Fat>Fat</Asq_Summary_BodyType_Fat>
+  <Asq_Summary_BodyType_Hulk>Hulk</Asq_Summary_BodyType_Hulk>
+  <Asq_Summary_BodyType_Thin>Thin</Asq_Summary_BodyType_Thin>
+  <Asq_Summary_ConditionalTooltip_NotEvaluated>Condition not evaluated; excluded from totals.</Asq_Summary_ConditionalTooltip_NotEvaluated>
+  <Asq_Summary_ConditionalTooltip_Applies>Condition met; included in totals.</Asq_Summary_ConditionalTooltip_Applies>
+  <Asq_Summary_ConditionalTooltip_NotApplies>Condition not met; excluded from totals.</Asq_Summary_ConditionalTooltip_NotApplies>
+  <Asq_Summary_Thought_AggregateNote>Also granted by {0} and nullified by {1}; counted as nullified under the active-gene-set rule.</Asq_Summary_Thought_AggregateNote>
+  <Asq_Preview_Empty_OtherEffects>No other effect changes.</Asq_Preview_Empty_OtherEffects>
+</LanguageData>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Mod settings page strings; toggle labels shared with the assembler / toolbar / template picker stay in AsqGeneAssemblerPreview_Keys.xml -->
+  <Asq_Settings_VanillaImplantUI>Use vanilla UI for implant flow</Asq_Settings_VanillaImplantUI>
+  <Asq_Settings_SelectedPacksOpen>Auto-expand the selected genepacks panel</Asq_Settings_SelectedPacksOpen>
+  <Asq_Settings_SelectedPacksOpenDesc>Remember whether the selected genepacks panel above the assembler footer is expanded: while any genepacks are selected it opens or stays collapsed according to this preference; with nothing selected the button and panel stay hidden.</Asq_Settings_SelectedPacksOpenDesc>
+  <Asq_Settings_Section_Interface>Interface and window</Asq_Settings_Section_Interface>
+  <Asq_Settings_Section_Library>Gene library and search</Asq_Settings_Section_Library>
+  <Asq_Settings_FullGenepackName>Use full genepack names</Asq_Settings_FullGenepackName>
+  <Asq_Settings_FullGenepackNameDesc>This option changes vanilla behavior: when enabled, every newly generated genepack in the game (including those from vanilla events, trade, and other mods) is named at generation time after its first 3 genes using full gene names (for example "Gene A + Gene B + Gene C"), with any remaining genes summarized as +N (for example "+2"); that name is saved with the game and shown by vanilla and other mod UIs as well; when disabled, vanilla generated names are used. Existing genepacks are not renamed retroactively, and sandbox pseudo packs and template names are unaffected.</Asq_Settings_FullGenepackNameDesc>
+  <Asq_Settings_Section_VanillaBehavior>Vanilla behavior changes</Asq_Settings_Section_VanillaBehavior>
+  <Asq_Settings_VanillaBehaviorNote>The options below change vanilla game behavior and apply to all saves; enable them deliberately. They are not affected by "Restore defaults".</Asq_Settings_VanillaBehaviorNote>
+  <Asq_Settings_Section_MiniIcons>Mini gene icons</Asq_Settings_Section_MiniIcons>
+  <Asq_Settings_Section_Templates>Template picker</Asq_Settings_Section_Templates>
+  <Asq_Settings_Section_Debug>Developer options</Asq_Settings_Section_Debug>
+  <Asq_Settings_PreviewWidth>Preview panel width: {0}</Asq_Settings_PreviewWidth>
+  <Asq_Settings_PreviewWidthDesc>Share of the main area taken by the right-side preview panel in the new gene assembler ({0}–{1}). You can also drag the splitter inside the assembler; double-click it to restore the default {2}.</Asq_Settings_PreviewWidthDesc>
+  <Asq_Settings_WindowSize>Assembler window size: {0}</Asq_Settings_WindowSize>
+  <Asq_Settings_WindowSizeValue>{0} × {1}</Asq_Settings_WindowSizeValue>
+  <Asq_Settings_WindowSizeDefault>Default</Asq_Settings_WindowSizeDefault>
+  <Asq_Settings_Reset>Reset</Asq_Settings_Reset>
+  <Asq_Settings_ResetWindowSizeDesc>Forget the window size remembered when the assembler was last closed; the next open uses the default screen-relative size.</Asq_Settings_ResetWindowSizeDesc>
+  <Asq_Settings_ResetAll>Restore defaults</Asq_Settings_ResetAll>
+  <Asq_Settings_ResetAllDesc>Restore every interface preference on this page (including the preview group order and collapsed sections) to its default value; the saved global template library and the options under "Vanilla behavior changes" are not affected.</Asq_Settings_ResetAllDesc>
+  <Asq_Settings_GlobalTemplateCount>Global template library: {0} template(s) (not affected by Restore defaults)</Asq_Settings_GlobalTemplateCount>
+  <Asq_Settings_SectionOrder>Preview group order: {0}</Asq_Settings_SectionOrder>
+  <Asq_Settings_SectionOrderCustom>Custom</Asq_Settings_SectionOrderCustom>
+  <Asq_Settings_SectionOrderDefault>Default</Asq_Settings_SectionOrderDefault>
+  <Asq_Settings_ResetSectionOrderDesc>Restore the drag-and-drop order of preview sections to the default order (applies to preview windows opened afterwards).</Asq_Settings_ResetSectionOrderDesc>
+  <Asq_Settings_CollapsedSections>Collapsed preview sections: {0}</Asq_Settings_CollapsedSections>
+  <Asq_Settings_ResetCollapsedDesc>Restore every preview section to expanded (applies to preview windows opened afterwards).</Asq_Settings_ResetCollapsedDesc>
+  <Asq_Settings_AppearanceDebug>Allow appearance debug direct edit</Asq_Settings_AppearanceDebug>
+  <Asq_Settings_AppearanceDebugDesc>Only shown in developer mode. When enabled (and the debug confirmation has been accepted), opening a supported appearance preview host automatically starts a debug direct-edit session; disable to stop auto-entering.</Asq_Settings_AppearanceDebugDesc>
+  <Asq_Settings_DrawFailed>Failed to draw the settings page. See the game log for details.</Asq_Settings_DrawFailed>
+</LanguageData>

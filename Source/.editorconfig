@@ -1,0 +1,6 @@
+root = true
+
+[*.cs]
+# 文件夹只用于组织代码，命名空间统一保持 AsqGeneAssemblerPreview
+dotnet_style_namespace_match_folder = false
+dotnet_diagnostic.IDE0130.severity = none

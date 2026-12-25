@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Asq_GenesTab_SummaryButton>Summary</Asq_GenesTab_SummaryButton>
+  <Asq_GenesTab_SummaryButtonDesc>Open the gene-set preview: review a summary, or compare an implanted xenogerm against a target pawn.</Asq_GenesTab_SummaryButtonDesc>
+  <Asq_GenesTab_CompareXenogermChoose>Select comparison xenogerm…</Asq_GenesTab_CompareXenogermChoose>
+  <Asq_GenesTab_CompareXenogermCurrent>Comparison xenogerm: {0}</Asq_GenesTab_CompareXenogermCurrent>
+  <Asq_GenesTab_CompareXenogermTip>Choose an available xenogerm on the map to compare before/after implantation into this pawn.</Asq_GenesTab_CompareXenogermTip>
+  <Asq_GenesTab_CompareXenogermHint>No comparison xenogerm selected. Click the button above to choose one.</Asq_GenesTab_CompareXenogermHint>
+  <Asq_GenesTab_ComparePawnChoose>Select comparison pawn…</Asq_GenesTab_ComparePawnChoose>
+  <Asq_GenesTab_ComparePawnCurrent>Comparison pawn: {0}</Asq_GenesTab_ComparePawnCurrent>
+  <Asq_GenesTab_ComparePawnTip>Choose a target pawn to compare before/after implantation of this xenogerm.</Asq_GenesTab_ComparePawnTip>
+  <Asq_GenesTab_ComparePawnHint>No comparison pawn selected. Click the button above to choose a colonist.</Asq_GenesTab_ComparePawnHint>
+  <Asq_GenesTab_CompareHintPawn>Implant target: {0} · Xenogerm genes: {1}</Asq_GenesTab_CompareHintPawn>
+  <Asq_GenesTab_CompareHintHolder>Xenogerm source: {0} · Comparison pawn: {1}</Asq_GenesTab_CompareHintHolder>
+  <Asq_GenesTab_CompareMissingXenogermTitle>No comparison xenogerm selected</Asq_GenesTab_CompareMissingXenogermTitle>
+  <Asq_GenesTab_CompareMissingXenogermDesc>Choose an available xenogerm at the top of the tab to compare before/after implantation into this pawn.</Asq_GenesTab_CompareMissingXenogermDesc>
+  <Asq_GenesTab_CompareMissingPawnTitle>No comparison pawn selected</Asq_GenesTab_CompareMissingPawnTitle>
+  <Asq_GenesTab_CompareMissingPawnDesc>Choose a target pawn at the top of the tab to compare before/after implantation of this xenogerm.</Asq_GenesTab_CompareMissingPawnDesc>
+  <Asq_GenesTab_NoXenogermOnMap>No available xenogerm found on the map</Asq_GenesTab_NoXenogermOnMap>
+  <Asq_GenesTab_CompareXenogermWindowTitle>Choose a comparison xenogerm for {0}</Asq_GenesTab_CompareXenogermWindowTitle>
+  <Asq_GenesTab_ComparePawnWindowTitle>Choose a comparison pawn for "{0}"</Asq_GenesTab_ComparePawnWindowTitle>
+  <Asq_GenesTab_ComparePawnWindowCount>Pawns {0}</Asq_GenesTab_ComparePawnWindowCount>
+  <Asq_GenesTab_ComparePawnEmpty>No pawns available for comparison.</Asq_GenesTab_ComparePawnEmpty>
+  <Asq_GenesTab_ComparePawnEmptyDesc>No colonists, prisoners, slaves or ghouls on this map can be used as a comparison target.</Asq_GenesTab_ComparePawnEmptyDesc>
+  <Asq_GenesTab_BackToVanilla>Vanilla</Asq_GenesTab_BackToVanilla>
+  <Asq_GenesTab_CompareSelectConfirm>Select</Asq_GenesTab_CompareSelectConfirm>
+  <Asq_GenesTab_BackToVanillaDesc>Leave the summary preview and return to the vanilla genes tab.</Asq_GenesTab_BackToVanillaDesc>
+  <Asq_Summary_FooterNeutralHint>Summary mode shows only the gene set's own modifiers; the final metabolism rate and implantation warnings for a specific pawn are not computed.</Asq_Summary_FooterNeutralHint>
+</LanguageData>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Mode / scope switch labels and tooltips -->
+  <Asq_SummaryUI_ModeCompare>Compare</Asq_SummaryUI_ModeCompare>
+  <Asq_SummaryUI_ModeSummary>Summary</Asq_SummaryUI_ModeSummary>
+  <Asq_SummaryUI_ModeCompareTip>Compare the current gene set against the target pawn.</Asq_SummaryUI_ModeCompareTip>
+  <Asq_SummaryUI_ModeSummaryTip>Review a standalone summary of the gene set's stats, traits and effects.</Asq_SummaryUI_ModeSummaryTip>
+  <Asq_SummaryUI_ScopeAll>All genes</Asq_SummaryUI_ScopeAll>
+  <Asq_SummaryUI_ScopeEndogenes>Endogenes</Asq_SummaryUI_ScopeEndogenes>
+  <Asq_SummaryUI_ScopeXenogenes>Xenogenes</Asq_SummaryUI_ScopeXenogenes>
+  <Asq_SummaryUI_ScopeAllTip>Show both endogenes and xenogenes; Melanin endogenes are hidden, as in vanilla, when a skin color override endogene is present.</Asq_SummaryUI_ScopeAllTip>
+  <Asq_SummaryUI_ScopeEndogenesTip>Show endogenes only.</Asq_SummaryUI_ScopeEndogenesTip>
+  <Asq_SummaryUI_ScopeXenogenesTip>Show xenogenes only.</Asq_SummaryUI_ScopeXenogenesTip>
+  <Asq_SummaryUI_Tab_Pawn>Preview target pawn</Asq_SummaryUI_Tab_Pawn>
+  <Asq_SummaryUI_Tab_Assembled>Xenogerm being assembled</Asq_SummaryUI_Tab_Assembled>
+
+  <!-- Empty state and failure messages -->
+  <Asq_SummaryUI_EmptyAll_All>No genes selected.</Asq_SummaryUI_EmptyAll_All>
+  <Asq_SummaryUI_EmptyAll_Endogenes>No endogenes.</Asq_SummaryUI_EmptyAll_Endogenes>
+  <Asq_SummaryUI_EmptyAll_Xenogenes>No xenogenes.</Asq_SummaryUI_EmptyAll_Xenogenes>
+  <Asq_SummaryUI_Failed>Summary could not be generated.</Asq_SummaryUI_Failed>
+
+  <!-- Summary section titles (with count) -->
+  <Asq_SummaryUI_Title_Skills>Skills ({0})</Asq_SummaryUI_Title_Skills>
+  <Asq_SummaryUI_Title_Traits>Traits ({0})</Asq_SummaryUI_Title_Traits>
+  <Asq_SummaryUI_Title_Stats>Stat changes ({0})</Asq_SummaryUI_Title_Stats>
+  <Asq_SummaryUI_Title_Conditional>Conditional modifiers ({0})</Asq_SummaryUI_Title_Conditional>
+  <Asq_SummaryUI_Title_Abilities>Abilities ({0})</Asq_SummaryUI_Title_Abilities>
+  <Asq_SummaryUI_Title_Damage>Damage factors ({0})</Asq_SummaryUI_Title_Damage>
+  <Asq_SummaryUI_Title_Other>Other effects ({0})</Asq_SummaryUI_Title_Other>
+  <Asq_SummaryUI_Title_Thoughts>Mood &amp; thoughts ({0})</Asq_SummaryUI_Title_Thoughts>
+  <Asq_SummaryUI_Title_Genes>Gene set ({0})</Asq_SummaryUI_Title_Genes>
+
+  <!-- Biostat and origin labels -->
+  <Asq_SummaryUI_BiostatFormat>Complexity {0} · Metabolic efficiency {1} · Archite capsules {2}</Asq_SummaryUI_BiostatFormat>
+  <Asq_SummaryUI_OriginEndogene>Endogene</Asq_SummaryUI_OriginEndogene>
+  <Asq_SummaryUI_OriginXenogene>Xenogene</Asq_SummaryUI_OriginXenogene>
+</LanguageData>

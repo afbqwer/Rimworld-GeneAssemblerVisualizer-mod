@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- 模式 / 范围切换标签与提示 -->
+  <Asq_SummaryUI_ModeCompare>对比</Asq_SummaryUI_ModeCompare>
+  <Asq_SummaryUI_ModeSummary>汇总</Asq_SummaryUI_ModeSummary>
+  <Asq_SummaryUI_ModeCompareTip>对比当前基因集合与目标人物的变化。</Asq_SummaryUI_ModeCompareTip>
+  <Asq_SummaryUI_ModeSummaryTip>只查看基因集合自身的属性、特性与效果汇总。</Asq_SummaryUI_ModeSummaryTip>
+  <Asq_SummaryUI_ScopeAll>全部基因</Asq_SummaryUI_ScopeAll>
+  <Asq_SummaryUI_ScopeEndogenes>系谱基因</Asq_SummaryUI_ScopeEndogenes>
+  <Asq_SummaryUI_ScopeXenogenes>异种基因</Asq_SummaryUI_ScopeXenogenes>
+  <Asq_SummaryUI_ScopeAllTip>同时显示系谱基因与异种基因；存在肤色覆盖系谱基因时按原版隐藏 Melanin 系谱基因。</Asq_SummaryUI_ScopeAllTip>
+  <Asq_SummaryUI_ScopeEndogenesTip>仅显示系谱基因。</Asq_SummaryUI_ScopeEndogenesTip>
+  <Asq_SummaryUI_ScopeXenogenesTip>仅显示异种基因。</Asq_SummaryUI_ScopeXenogenesTip>
+  <Asq_SummaryUI_Tab_Pawn>预览人物本身</Asq_SummaryUI_Tab_Pawn>
+  <Asq_SummaryUI_Tab_Assembled>将装配的异种胚芽</Asq_SummaryUI_Tab_Assembled>
+
+  <!-- 空态与错误提示 -->
+  <Asq_SummaryUI_EmptyAll_All>未选择任何基因。</Asq_SummaryUI_EmptyAll_All>
+  <Asq_SummaryUI_EmptyAll_Endogenes>无系谱基因。</Asq_SummaryUI_EmptyAll_Endogenes>
+  <Asq_SummaryUI_EmptyAll_Xenogenes>无异种基因。</Asq_SummaryUI_EmptyAll_Xenogenes>
+  <Asq_SummaryUI_Failed>无法生成汇总。</Asq_SummaryUI_Failed>
+
+  <!-- 汇总分区标题（带计数） -->
+  <Asq_SummaryUI_Title_Skills>技能（{0}）</Asq_SummaryUI_Title_Skills>
+  <Asq_SummaryUI_Title_Traits>特性（{0}）</Asq_SummaryUI_Title_Traits>
+  <Asq_SummaryUI_Title_Stats>属性修正（{0}）</Asq_SummaryUI_Title_Stats>
+  <Asq_SummaryUI_Title_Conditional>条件属性修正（{0}）</Asq_SummaryUI_Title_Conditional>
+  <Asq_SummaryUI_Title_Abilities>能力（{0}）</Asq_SummaryUI_Title_Abilities>
+  <Asq_SummaryUI_Title_Damage>伤害系数（{0}）</Asq_SummaryUI_Title_Damage>
+  <Asq_SummaryUI_Title_Other>其他效果（{0}）</Asq_SummaryUI_Title_Other>
+  <Asq_SummaryUI_Title_Thoughts>情绪与想法（{0}）</Asq_SummaryUI_Title_Thoughts>
+  <Asq_SummaryUI_Title_Genes>基因组（{0}）</Asq_SummaryUI_Title_Genes>
+
+  <!-- 生统与来源标注 -->
+  <Asq_SummaryUI_BiostatFormat>复杂度 {0} · 代谢率 {1} · 超凡胶囊 {2}</Asq_SummaryUI_BiostatFormat>
+  <Asq_SummaryUI_OriginEndogene>系谱</Asq_SummaryUI_OriginEndogene>
+  <Asq_SummaryUI_OriginXenogene>异种</Asq_SummaryUI_OriginXenogene>
+</LanguageData>

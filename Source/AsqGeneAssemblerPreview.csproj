@@ -1,0 +1,53 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+		<!-- 让 dll 直接落到 1.7/Assemblies，而不是 …/net10.0/ -->
+		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+		<AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+		<DebugType>embedded</DebugType>
+		<LangVersion>latest</LangVersion>
+		<Nullable>enable</Nullable>
+		<!-- 类库不需要 *.deps.json，避免污染模组 Assemblies 目录 -->
+		<GenerateDependencyFile>false</GenerateDependencyFile>
+		<!--
+			本工程位于 <游戏>\Mods\<模组>\Source\ 下，距游戏根只有 3 级，
+			因此输出目录相对路径是 ..\1.7\Assemblies\。
+		-->
+		<IntermediateOutputPath>obj\$(Configuration)\net10.0\</IntermediateOutputPath>
+		<OutputPath>..\1.7\Assemblies\</OutputPath>
+	</PropertyGroup>
+
+	<!--
+		引用游戏安装目录：可用 -p:RimWorldDir=… 或环境变量 RIMWORLD_DIR 覆盖。
+		本工程位于 Source\ 下一级（距游戏根 3 级），所以默认向上三级。
+	-->
+	<PropertyGroup>
+		<RimWorldDir Condition="'$(RimWorldDir)' == ''">$(RIMWORLD_DIR)</RimWorldDir>
+		<RimWorldDir Condition="'$(RimWorldDir)' == ''">$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '..', '..', '..'))</RimWorldDir>
+	</PropertyGroup>
+
+	<!-- 直接引用游戏程序集；Unity 由 UnityStubs 提供，Waylith 是 UnityStubs 的实现层 -->
+	<ItemGroup>
+		<Reference Include="Assembly-CSharp">
+			<HintPath>$(RimWorldDir)Assembly-CSharp.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="UnityStubs">
+			<HintPath>$(RimWorldDir)UnityStubs.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="Waylith">
+			<HintPath>$(RimWorldDir)Waylith.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+	</ItemGroup>
+
+	<!-- Harmony 运行时由游戏/依赖模组提供，不复制到输出 -->
+	<ItemGroup>
+		<PackageReference Include="Lib.Harmony">
+			<Version>3.0.0-rc.2</Version>
+			<ExcludeAssets>runtime</ExcludeAssets>
+		</PackageReference>
+	</ItemGroup>
+</Project>

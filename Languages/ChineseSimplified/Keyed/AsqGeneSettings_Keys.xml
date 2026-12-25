@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Mod 设置页专用文案；设置页复用的装配器 / 工具栏 / 模板选择器开关文案仍保留在 AsqGeneAssemblerPreview_Keys.xml -->
+  <Asq_Settings_VanillaImplantUI>植入流程使用原版界面</Asq_Settings_VanillaImplantUI>
+  <Asq_Settings_SelectedPacksOpen>自动展开“已选基因包”面板</Asq_Settings_SelectedPacksOpen>
+  <Asq_Settings_SelectedPacksOpenDesc>记住装配器页脚“已选基因包”面板的展开状态：已选基因包大于 0 时按该状态自动展开或收起；已选为 0 时按钮与面板仍保持隐藏。</Asq_Settings_SelectedPacksOpenDesc>
+  <Asq_Settings_Section_Interface>界面与窗口</Asq_Settings_Section_Interface>
+  <Asq_Settings_Section_Library>基因库与搜索</Asq_Settings_Section_Library>
+  <Asq_Settings_FullGenepackName>基因组使用全名</Asq_Settings_FullGenepackName>
+  <Asq_Settings_FullGenepackNameDesc>此选项会改变原版行为：开启后，游戏中所有新生成的基因组（包括原版事件、交易与其他模组产生的）在生成时都会以其中前 3 个基因的全名拼接命名（如“基因A + 基因B + 基因C”），超出的基因以 +N 省略（如“+2”），名字会随存档保存，原版与其他模组界面同样显示该名字；关闭时沿用原版随机名称。已存在的基因组不会追溯改名，沙盒伪包与模板名称不受影响。</Asq_Settings_FullGenepackNameDesc>
+  <Asq_Settings_Section_VanillaBehavior>原版行为改动</Asq_Settings_Section_VanillaBehavior>
+  <Asq_Settings_VanillaBehaviorNote>以下选项会改变原版游戏行为，对所有存档生效，请确认后再开启；不受“恢复默认设置”影响。</Asq_Settings_VanillaBehaviorNote>
+  <Asq_Settings_Section_MiniIcons>迷你基因图标</Asq_Settings_Section_MiniIcons>
+  <Asq_Settings_Section_Templates>模板选择器</Asq_Settings_Section_Templates>
+  <Asq_Settings_Section_Debug>开发者选项</Asq_Settings_Section_Debug>
+  <Asq_Settings_PreviewWidth>预览面板宽度：{0}</Asq_Settings_PreviewWidth>
+  <Asq_Settings_PreviewWidthDesc>新版基因装配器右侧预览面板占主区域宽度的比例（{0}–{1}）。也可以在装配器内拖动左右分隔条调整，双击分隔条恢复默认 {2}。</Asq_Settings_PreviewWidthDesc>
+  <Asq_Settings_WindowSize>装配器窗口尺寸：{0}</Asq_Settings_WindowSize>
+  <Asq_Settings_WindowSizeValue>{0} × {1}</Asq_Settings_WindowSizeValue>
+  <Asq_Settings_WindowSizeDefault>默认</Asq_Settings_WindowSizeDefault>
+  <Asq_Settings_Reset>重置</Asq_Settings_Reset>
+  <Asq_Settings_ResetWindowSizeDesc>清除上次关闭装配器时记住的窗口尺寸，下次打开时按屏幕比例使用默认尺寸。</Asq_Settings_ResetWindowSizeDesc>
+  <Asq_Settings_ResetAll>恢复默认设置</Asq_Settings_ResetAll>
+  <Asq_Settings_ResetAllDesc>把本页所有界面偏好（含预览面板分组顺序与折叠状态）恢复为默认值；不会影响已保存的全局模板库，也不会改动“原版行为改动”分组中的选项。</Asq_Settings_ResetAllDesc>
+  <Asq_Settings_GlobalTemplateCount>全局模板库：{0} 个模板（不受“恢复默认设置”影响）</Asq_Settings_GlobalTemplateCount>
+  <Asq_Settings_SectionOrder>预览面板分组顺序：{0}</Asq_Settings_SectionOrder>
+  <Asq_Settings_SectionOrderCustom>自定义</Asq_Settings_SectionOrderCustom>
+  <Asq_Settings_SectionOrderDefault>默认</Asq_Settings_SectionOrderDefault>
+  <Asq_Settings_ResetSectionOrderDesc>把预览面板各分组的拖拽排列顺序恢复为默认顺序（对之后打开的预览窗口生效）。</Asq_Settings_ResetSectionOrderDesc>
+  <Asq_Settings_CollapsedSections>预览分组折叠：{0}</Asq_Settings_CollapsedSections>
+  <Asq_Settings_ResetCollapsedDesc>把预览面板各分组的展开 / 收起状态恢复为全部展开（对之后打开的预览窗口生效）。</Asq_Settings_ResetCollapsedDesc>
+  <Asq_Settings_AppearanceDebug>允许外形调试直写</Asq_Settings_AppearanceDebug>
+  <Asq_Settings_AppearanceDebugDesc>仅在开发者模式下显示。开启并已确认过调试提示后，进入受支持的外形预览宿主时会自动进入调试直写会话；关闭后不再自动进入。</Asq_Settings_AppearanceDebugDesc>
+  <Asq_Settings_DrawFailed>设置页绘制失败，详情请查看游戏日志。</Asq_Settings_DrawFailed>
+</LanguageData>
