@@ -95,8 +95,12 @@ internal static partial class Dialog_CreateXenogermUI
 		// 已选基因包面板：已选为 0 时按钮与面板始终隐藏，但不改写持久化的展开偏好；
 	// 已选大于 0 时按保存的偏好自动展开（首个基因包被选中后即自动打开）。
 	bool drawerOpen = state.SelectionDrawerOpen && view.Selection.Packs.Count > 0;
-		float drawerContentH = 0f;
-		float drawerH = drawerOpen ? MeasureSelectionDrawerHeight(rect, bottomH, view.Selection.Packs, out drawerContentH) : 0f;
+		float drawerH = 0f;
+		SelectionDrawerLayout drawerLayout = default;
+		if (drawerOpen)
+		{
+			drawerH = MeasureSelectionDrawerHeight(rect, bottomH, view.Selection.Packs, out drawerLayout);
+		}
 		Rect footerRect = new(rect.xMin, rect.yMax - FooterHeight, rect.width, FooterHeight);
 		Rect drawerRect = default;
 		float stackBottom = footerRect.yMin;
@@ -147,7 +151,7 @@ internal static partial class Dialog_CreateXenogermUI
 		DrawBottomPanel(dialog, bottomRect, statsH, state);
 		if (drawerOpen)
 		{
-			DrawSelectionDrawer(dialog, drawerRect, drawerContentH, state, view);
+			DrawSelectionDrawer(dialog, drawerRect, drawerLayout, state, view);
 		}
 		DrawFooter(dialog, footerRect, state, view);
 	}
