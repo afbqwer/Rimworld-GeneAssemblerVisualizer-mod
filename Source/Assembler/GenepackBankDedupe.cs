@@ -20,6 +20,25 @@ public static class GenepackBankDedupe
 		public int TotalExtracted => DuplicatePacksExtracted + RedundantMultiPacksExtracted;
 	}
 
+	/// <summary>
+	/// 是否是“能从基因库弹到地上”的真实基因包：由某个 <see cref="CompGenepackContainer"/>（基因库设施）直接持有，
+	/// 且不是 Gene Data Center 的数据包。
+	/// Gene Extractor Tiers 的基因节点（Comp_GeneNode）等虚拟持有者里的基因包不满足该条件——
+	/// 它们只是借用 GetGenepacks 混进基因库列表，无法取出，也不该被当作去重时的“保留副本 / 已有单包”。
+	/// </summary>
+	internal static bool IsEjectableBankPack(Genepack? pack)
+	{
+		if (pack == null || pack.Destroyed)
+		{
+			return false;
+		}
+		if (GdcCompat.IsDataPack(pack))
+		{
+			return false;
+		}
+		return pack.ParentHolder is CompGenepackContainer;
+	}
+
 	public static Result Dedupe(Building_GeneAssembler assembler)
 	{
 		Result result = new();
@@ -36,15 +55,13 @@ public static class GenepackBankDedupe
 				return result;
 			}
 
-			// Gene Data Center 兼容：数据中心的数据包（每个已收集基因一个单基因占位包）混在 GetGenepacks 结果里，
-			// 它们不是基因库实体物品、也不能被弹出。必须排除，否则会被当成“已有单基因包”而把真实的多基因包 / 重复包弹出到地上。
-			if (GdcCompat.IsInstalled)
+			// 只处理可“从基因库取出”的真实基因包：Gene Data Center 的数据包、Gene Extractor Tiers 基因节点的虚拟基因包
+			// 等非基因库持有的包都混在 GetGenepacks 结果里，不能弹出。必须排除，否则会被当成“已有单基因包 / 重复副本”
+			// 而把真实的多基因包 / 重复包弹出到地上，或者去重看似可行却弹不走任何东西。
+			packs = packs.Where(IsEjectableBankPack).ToList();
+			if (packs.Count == 0)
 			{
-				packs = packs.Where(p => !GdcCompat.IsDataPack(p)).ToList();
-				if (packs.Count == 0)
-				{
-					return result;
-				}
+				return result;
 			}
 
 			Dictionary<Genepack, List<GeneDef>> packGenes = new();
@@ -61,11 +78,11 @@ public static class GenepackBankDedupe
 				}
 			}
 
-			// 第一步：基因集合完全相同的基因包只保留一个（按 ThingID 稳定排序），其余弹出到地上。
+			// 第一步：基因集合完全相同的基因包只保留一个（按 thingIDNumber 数值稳定排序，先创建的旧包保留），其余弹出到地上。
 			HashSet<Genepack> duplicates = new();
 			foreach (IGrouping<string, Genepack> group in packGenes.Keys.GroupBy(p => MakeSignature(packGenes[p])))
 			{
-				List<Genepack> ordered = group.OrderBy(p => p.ThingID, StringComparer.Ordinal).ToList();
+				List<Genepack> ordered = group.OrderBy(p => p.thingIDNumber).ToList();
 				if (ordered.Count <= 1)
 				{
 					continue;

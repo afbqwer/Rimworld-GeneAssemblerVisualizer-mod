@@ -246,6 +246,8 @@ internal static class AssemblerViewBuilder
 	/// <summary>
 	/// 与 GenepackBankDedupe.Dedupe 同样的判定：存在重复基因集合的包，或存在全部基因都有对应单基因包的多基因包。
 	/// 直接基于视图构建时已缓存的 rawInfos 计算，不重新扫描基因库；仅在视图重建时调用。
+	/// 只统计可弹出的真实基因包（<see cref="GenepackBankDedupe.IsEjectableBankPack"/>）：GDC 数据包与基因节点等
+	/// 虚拟持有者里的包弹不走，不能算作可去重内容，否则会出现“有去重按钮却什么也弹不走”的假阳性。
 	/// </summary>
 	private static bool ComputeDedupeHasWork(List<PackInfo> rawInfos)
 	{
@@ -259,6 +261,10 @@ internal static class AssemblerViewBuilder
 		for (int i = 0; i < rawInfos.Count; i++)
 		{
 			PackInfo info = rawInfos[i];
+			if (!GenepackBankDedupe.IsEjectableBankPack(info.Pack))
+			{
+				continue;
+			}
 			if (!seenSignatures.Add(info.Signature))
 			{
 				return true;
