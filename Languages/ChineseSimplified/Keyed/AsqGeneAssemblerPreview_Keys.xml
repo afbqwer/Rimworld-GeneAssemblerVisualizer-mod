@@ -413,7 +413,7 @@
   <Asq_Appearance_RenderFailed>外形渲染失败，暂无法显示预览肖像。</Asq_Appearance_RenderFailed>
   <Asq_Appearance_PortraitTooltip>朝向：{0}\n仅显示未着装的身体、头发、胡须与基因特征。</Asq_Appearance_PortraitTooltip>
   <Asq_Appearance_Tooltip_ColorNote>颜色取基因的标称代表色，忽略随机亮度浮动。</Asq_Appearance_Tooltip_ColorNote>
-  <Asq_Appearance_Tooltip_StandardOnly>常规预览只模拟标准外观字段与基因渲染节点，不执行 PostAdd 等模组副作用。</Asq_Appearance_Tooltip_StandardOnly>
+  <Asq_Appearance_Tooltip_StandardOnly>常规预览只模拟标准外观字段，不会产生副作用。</Asq_Appearance_Tooltip_StandardOnly>
   <Asq_Appearance_SourceGenes>来源基因：{0}</Asq_Appearance_SourceGenes>
   <Asq_Appearance_SourceGeneric>由外形基因变化导致。</Asq_Appearance_SourceGeneric>
   <Asq_Appearance_Visible>可见</Asq_Appearance_Visible>

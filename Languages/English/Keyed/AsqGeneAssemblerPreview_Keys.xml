@@ -413,7 +413,7 @@
   <Asq_Appearance_RenderFailed>Failed to render appearance portraits.</Asq_Appearance_RenderFailed>
   <Asq_Appearance_PortraitTooltip>Facing: {0}\nShows only the unclothed body, hair, beard and gene features.</Asq_Appearance_PortraitTooltip>
   <Asq_Appearance_Tooltip_ColorNote>Colors use the gene's nominal representative color and ignore random brightness variation.</Asq_Appearance_Tooltip_ColorNote>
-  <Asq_Appearance_Tooltip_StandardOnly>Regular preview only simulates standard appearance fields and gene render nodes; mod side effects such as PostAdd are not run.</Asq_Appearance_Tooltip_StandardOnly>
+  <Asq_Appearance_Tooltip_StandardOnly>Regular preview only simulates standard appearance fields and gene render nodes; side effects are not run.</Asq_Appearance_Tooltip_StandardOnly>
   <Asq_Appearance_SourceGenes>Source genes: {0}</Asq_Appearance_SourceGenes>
   <Asq_Appearance_SourceGeneric>Caused by appearance gene changes.</Asq_Appearance_SourceGeneric>
   <Asq_Appearance_Visible>Visible</Asq_Appearance_Visible>
