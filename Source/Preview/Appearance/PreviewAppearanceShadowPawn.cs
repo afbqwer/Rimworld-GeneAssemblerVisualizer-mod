@@ -73,6 +73,7 @@ internal static class PreviewAppearanceShadowPawn
 			HarCompat.CopyAlienState(source, shadow);
 			ReplaceGenes(shadow, sourceTracker: null, endoSource: simGenes.Endogenes, xenoSource: simGenes.Xenogenes);
 			HarCompat.SyncAlienChannels(shadow, after);
+			FaCompat.ResetForeignFaceTypes(shadow);
 			MarkDirty(shadow);
 		}
 		finally
