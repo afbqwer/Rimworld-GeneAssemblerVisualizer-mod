@@ -25,5 +25,6 @@
   <Asq_GenesTab_BackToVanilla>原版界面</Asq_GenesTab_BackToVanilla>
   <Asq_GenesTab_CompareSelectConfirm>确认选择</Asq_GenesTab_CompareSelectConfirm>
   <Asq_GenesTab_BackToVanillaDesc>退出汇总预览，回到原版基因页签。</Asq_GenesTab_BackToVanillaDesc>
+  <Asq_GenesTab_ResizeTip>按住顶部拖动可调整页签高度</Asq_GenesTab_ResizeTip>
   <Asq_Summary_FooterNeutralHint>汇总模式仅展示基因集合自身的修正；不计算针对某个人物的最终代谢率与植入提示。</Asq_Summary_FooterNeutralHint>
 </LanguageData>

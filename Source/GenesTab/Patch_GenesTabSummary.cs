@@ -18,14 +18,23 @@ public static class Patch_GenesTabSummary
 {
 	private const float ButtonWidth = 115f;
 
-		/// <summary>顶部居中入口与右侧保留区/左边缘之间的安全间距。</summary>
-		private const float HeaderButtonGap = 8f;
+	/// <summary>按钮两侧高度调整条与按钮之间的水平间距。</summary>
+	private const float DragBarGap = 8f;
 
-		/// <summary>
-		/// 计算「汇总」与「回到原版」共用的顶部按钮槽位：同一 y（5）、同一水平中心线（size.x / 2）、同一宽高。
-		/// 宽度取两个文案所需宽度的较大值；右侧保留区同时扣除“打开基因装配器”按钮与开发者模式 Devtool 槽位，
-		/// 槽位随可用空间收窄；极端窄宽度下退回右侧保留区左侧的可用区域，保证不重叠。
-		/// </summary>
+	/// <summary>页签最小高度（避免被拖到只剩标题行）。</summary>
+	private const float MinTabHeight = 180f;
+
+	/// <summary>顶部调整条在右侧让出的关闭按钮区域宽度。</summary>
+	private const float CloseButtonReservedWidth = 28f;
+
+	/// <summary>顶部居中入口与右侧保留区/左边缘之间的安全间距。</summary>
+	private const float HeaderButtonGap = 8f;
+
+	/// <summary>
+	/// 计算「汇总」与「回到原版」共用的顶部按钮槽位：同一 y（5）、同一水平中心线（size.x / 2）、同一宽高。
+	/// 宽度取两个文案所需宽度的较大值；右侧保留区同时扣除“打开基因装配器”按钮与开发者模式 Devtool 槽位，
+	/// 槽位随可用空间收窄；极端窄宽度下退回右侧保留区左侧的可用区域，保证不重叠。
+	/// </summary>
 		private static Rect ComputeCenteredHeaderButtonRect(Vector2 size)
 		{
 			string summaryLabel = "Asq_GenesTab_SummaryButton".Translate();
@@ -121,6 +130,7 @@ public static class Patch_GenesTabSummary
 		if (state.SelectedThingId != thingId)
 		{
 			state.SelectedThingId = thingId;
+			state.ResizingHeight = false;
 			state.Preview.PreviewScroll = Vector2.zero;
 			state.Preview.Cache.Invalidate();
 			state.Preview.SummaryCache.Invalidate();
@@ -220,6 +230,7 @@ public static class Patch_GenesTabSummary
 	private static void DrawPanel(ITab_Genes tab, GenesTabState state, Pawn? pawn, List<GeneSourceEntry> sources, Thing target)
 	{
 		Vector2 size = (Vector2)SizeField!.GetValue(tab)!;
+		size = LimitTabHeightToScreen(tab, size);
 		GameFont oldFont = Text.Font;
 		TextAnchor oldAnchor = Text.Anchor;
 		Color oldColor = GUI.color;
@@ -233,6 +244,9 @@ public static class Patch_GenesTabSummary
 			// 调用前已设为 Small 字体，保证与 Postfix 中测算的宽度一致。
 			string backLabel = "Asq_GenesTab_BackToVanilla".Translate();
 			Rect backRect = ComputeCenteredHeaderButtonRect(size);
+
+			// 顶部高度调整条：只在模组版面板启用，分布在居中按钮左右两侧，拖动改变页签高度（底边固定，向上拖动增高）。
+			DrawHeightResizeBar(tab, state, size, backRect);
 			if (Widgets.ButtonText(backRect, backLabel.Truncate(Mathf.Max(0f, backRect.width - 12f))))
 			{
 				state.Active = false;
@@ -288,6 +302,132 @@ public static class Patch_GenesTabSummary
 			Text.Anchor = oldAnchor;
 			GUI.color = oldColor;
 		}
+	}
+
+	/// <summary>
+	/// 顶部高度调整条：分布在居中标题按钮的左右两侧，按住上下拖动改变页签高度。底边固定在页签栏上方，
+	/// 因此上拖增高、下拖变矮；拖动位移按屏幕 UI 坐标换算（页签窗口顶边会随高度移动，不能用窗口局部坐标做参考）。
+	/// 右侧让出关闭按钮区域，避免抢占关闭点击。
+	/// </summary>
+	private static void DrawHeightResizeBar(ITab_Genes tab, GenesTabState state, Vector2 size, Rect headerButtonRect)
+	{
+		Event? ev = Event.current;
+		Rect leftRect = new(0f, headerButtonRect.yMin, Mathf.Max(0f, headerButtonRect.xMin - DragBarGap), headerButtonRect.height);
+		float rightStart = headerButtonRect.xMax + DragBarGap;
+		float rightEdge = Mathf.Max(rightStart, size.x - CloseButtonReservedWidth);
+		Rect rightRect = new(rightStart, headerButtonRect.yMin, rightEdge - rightStart, headerButtonRect.height);
+
+		bool dragging = state.ResizingHeight;
+		bool overLeft = ev != null && leftRect.width > 0f && leftRect.Contains(ev.mousePosition);
+		bool overRight = ev != null && rightRect.width > 0f && rightRect.Contains(ev.mousePosition);
+		bool overBar = overLeft || overRight;
+		if (ev != null)
+		{
+			if (dragging)
+			{
+				if (ev.type == EventType.MouseDrag)
+				{
+					float mouseY = UI.MousePositionOnUIInverted.y;
+					float height = ClampTabHeight(state.ResizeStartHeight + (state.ResizeStartMouseY - mouseY));
+					if (Mathf.Abs(height - size.y) > 0.01f)
+					{
+						SizeField!.SetValue(tab, new Vector2(size.x, height));
+					}
+					ev.Use();
+				}
+				else if (ev.type == EventType.MouseUp)
+				{
+					state.ResizingHeight = false;
+					ev.Use();
+				}
+				else if (!Input.GetMouseButton(0))
+				{
+					// 鼠标在页签外松开时收不到 MouseUp，回到任何事件时按按键状态结束拖动。
+					state.ResizingHeight = false;
+				}
+			}
+			else if (ev.type == EventType.MouseDown && ev.button == 0 && overBar)
+			{
+				state.ResizingHeight = true;
+				state.ResizeStartMouseY = UI.MousePositionOnUIInverted.y;
+				state.ResizeStartHeight = size.y;
+				ev.Use();
+			}
+		}
+
+		bool highlighted = dragging || overBar;
+		DrawHeightResizeBarVisual(leftRect, highlighted, dragging);
+		DrawHeightResizeBarVisual(rightRect, highlighted, dragging);
+		if (overBar && !dragging)
+		{
+			Rect hoveredRect = overLeft ? leftRect : rightRect;
+			TooltipHandler.TipRegion(hoveredRect, "Asq_GenesTab_ResizeTip".Translate());
+		}
+	}
+
+	private static void DrawHeightResizeBarVisual(Rect barRect, bool highlighted, bool dragging)
+	{
+		if (!GeneAssemblerDrawUtil.IsRepaintEvent() || barRect.width <= 0f)
+		{
+			return;
+		}
+		const float inset = 10f;
+		float width = barRect.width - inset * 2f;
+		if (width < 12f)
+		{
+			width = barRect.width;
+		}
+		if (width <= 0f)
+		{
+			return;
+		}
+		float height = dragging ? 4f : (highlighted ? 3f : 2f);
+		Rect gripRect = new(Mathf.Floor(barRect.center.x - width * 0.5f),
+			Mathf.Floor(barRect.center.y - height * 0.5f), width, height);
+		Color gripColor = dragging
+			? GeneAssemblerDrawUtil.SelectedOutline
+			: (highlighted ? new Color(1f, 1f, 1f, 0.65f) : new Color(1f, 1f, 1f, 0.22f));
+		Widgets.DrawBoxSolid(gripRect, gripColor);
+	}
+
+	/// <summary>
+	/// 页签高度上限：以页签实际底边（页签栏上沿）为基准，保证顶边不低于屏幕顶部。
+	/// 底边读取当前正在绘制的页签窗口实际矩形，因此其它 mod 修改观察面板高度（<c>PaneTopY</c>）时也能自动适配；
+	/// 读不到窗口矩形时退回原版 <c>GeneUIUtility.DrawGenesInfo</c> 的屏幕高度公式。
+	/// </summary>
+	private static float ResolveMaxTabHeight()
+	{
+		float bottom = (float)(UI.screenHeight - 35) - 165f - 30f;
+		Window? window = Find.WindowStack?.currentlyDrawnWindow;
+		if (window != null && window.windowRect.height > 0f)
+		{
+			bottom = window.windowRect.yMax;
+		}
+		return Mathf.Max(120f, Mathf.Min(bottom, UI.screenHeight));
+	}
+
+	/// <summary>把已经超出屏幕上限的页签高度收回（例如切换物品后或其它 mod 调整了观察面板高度），返回修正后的尺寸。</summary>
+	private static Vector2 LimitTabHeightToScreen(ITab_Genes tab, Vector2 size)
+	{
+		float maxHeight = ResolveMaxTabHeight();
+		if (size.y > maxHeight + 0.01f)
+		{
+			size.y = maxHeight;
+			SizeField!.SetValue(tab, new Vector2(size.x, maxHeight));
+		}
+		return size;
+	}
+
+	/// <summary>高度夹取：上限由 <see cref="ResolveMaxTabHeight"/> 按实际页签底边计算，下限避免压扁到不可用。</summary>
+	private static float ClampTabHeight(float height)
+	{
+		float maxHeight = ResolveMaxTabHeight();
+		float minHeight = Mathf.Min(MinTabHeight, maxHeight);
+		if (float.IsNaN(height) || float.IsInfinity(height))
+		{
+			return Mathf.Clamp(550f, minHeight, maxHeight);
+		}
+		return Mathf.Clamp(height, minHeight, maxHeight);
 	}
 
 	private const float CompareInfoHeight = 18f;

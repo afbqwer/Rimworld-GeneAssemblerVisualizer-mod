@@ -25,5 +25,6 @@
   <Asq_GenesTab_BackToVanilla>Vanilla</Asq_GenesTab_BackToVanilla>
   <Asq_GenesTab_CompareSelectConfirm>Select</Asq_GenesTab_CompareSelectConfirm>
   <Asq_GenesTab_BackToVanillaDesc>Leave the summary preview and return to the vanilla genes tab.</Asq_GenesTab_BackToVanillaDesc>
+  <Asq_GenesTab_ResizeTip>Drag the top edge to resize the tab height</Asq_GenesTab_ResizeTip>
   <Asq_Summary_FooterNeutralHint>Summary mode shows only the gene set's own modifiers; the final metabolism rate and implantation warnings for a specific pawn are not computed.</Asq_Summary_FooterNeutralHint>
 </LanguageData>

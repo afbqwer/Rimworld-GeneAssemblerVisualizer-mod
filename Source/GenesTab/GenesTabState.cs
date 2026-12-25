@@ -30,6 +30,15 @@ internal sealed class GenesTabState
 	/// <summary>汇总入口是否激活；未激活时沿用原版 <c>FillTab</c> 绘制。</summary>
 	public bool Active;
 
+	/// <summary>当前是否正在拖动顶部高度调整条。</summary>
+	public bool ResizingHeight;
+
+	/// <summary>开始拖动高度时的鼠标屏幕 y（UI 坐标、左上角原点），用于按位移换算新高度。</summary>
+	public float ResizeStartMouseY;
+
+	/// <summary>开始拖动高度时的页签高度。</summary>
+	public float ResizeStartHeight;
+
 	/// <summary>上一次绘制时选中物的 <see cref="Thing.ThingID"/>；用于检测切换选中物品。</summary>
 	public string? SelectedThingId;
 
