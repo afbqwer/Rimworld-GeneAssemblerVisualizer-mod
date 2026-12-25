@@ -646,4 +646,18 @@
   <Asq_ImplantTarget_ResultMetabolism>植入后 {0}</Asq_ImplantTarget_ResultMetabolism>
   <Asq_ImplantTarget_ResultMetabolismTip>植入后代谢：{0}</Asq_ImplantTarget_ResultMetabolismTip>
   <Asq_ImplantTarget_RowTooltipExtra>植入后代谢：{0}（下限 {1}）</Asq_ImplantTarget_RowTooltipExtra>
+  <!-- Gene Data Center 兼容：新版装配器左侧“基因库 / 基因数据库”页签与基因数据库页面 -->
+  <Asq_Gdc_TabDatabase>基因数据库</Asq_Gdc_TabDatabase>
+  <Asq_Gdc_TabLibraryDesc>显示基因库中的实体基因包（含过滤、排序、去重与右键取出）；数据中心已数字化的基因单独显示在“基因数据库”页签。</Asq_Gdc_TabLibraryDesc>
+  <Asq_Gdc_TabDatabaseDesc>查看全部可收集基因与收集进度；点击已收集的基因可将其加入或移出当前装配。数据来自基因数据中心，不是实体基因包，不能从基因库取出。</Asq_Gdc_TabDatabaseDesc>
+  <Asq_Gdc_Progress>基因数据库：{0} / {1}</Asq_Gdc_Progress>
+  <Asq_Gdc_ProgressDesc>已收集 {0} / {1} 个可收集基因（仅统计计入收集进度的基因）。</Asq_Gdc_ProgressDesc>
+  <Asq_Gdc_ProgressComplete>已收集全部 {0} 个可收集基因。</Asq_Gdc_ProgressComplete>
+  <Asq_Gdc_OwnedOnly>仅显示已收集</Asq_Gdc_OwnedOnly>
+  <Asq_Gdc_OwnedOnlyDesc>开启后只列出已经收集（数据库中已有）的基因；未收集的基因默认以灰显剪影显示，仅供查看。</Asq_Gdc_OwnedOnlyDesc>
+  <Asq_Gdc_NotCollected>尚未收集。</Asq_Gdc_NotCollected>
+  <Asq_Gdc_UnlistedGenes>其他已收集基因（不计入进度）</Asq_Gdc_UnlistedGenes>
+  <Asq_Gdc_EmptyOwned>尚未收集任何基因。</Asq_Gdc_EmptyOwned>
+  <Asq_Gdc_EmptyCollection>没有可收集的基因。</Asq_Gdc_EmptyCollection>
+  <Asq_Gdc_NoMatch>没有符合搜索条件的基因。</Asq_Gdc_NoMatch>
 </LanguageData>

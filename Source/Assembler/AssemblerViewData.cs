@@ -161,6 +161,18 @@ internal sealed class AssemblerView
 
 	public int ShownLibraryCount;
 
+	/// <summary>Gene Data Center 兼容：装配器已接入数据中心且数据库快照可用（左侧显示“基因库 / 基因数据库”页签）。</summary>
+	public bool HasGdcDataCenter;
+
+	/// <summary>Gene Data Center 兼容：本次视图使用的基因数据库快照（未接入数据中心时为 null）。</summary>
+	public GdcDatabaseSnapshot? GdcDatabase;
+
+	/// <summary>
+	/// Gene Data Center 兼容：本对话框未过滤的基因库集合（含数据库数据包），用于判断数据库页里的基因为“本装配器可用”。
+	/// 与 GDC 原版界面 state.library = dialog.libraryGenepacks 的语义一致。
+	/// </summary>
+	public HashSet<Genepack>? GdcLibrarySet;
+
 	public bool HasRedundantSelected => Selection.RedundantPackList.Count > 0;
 
 	/// <summary>当前基因库是否存在可去重内容；为 false 时页脚不显示“去重”按钮。</summary>

@@ -10,11 +10,6 @@ namespace AsqGeneAssemblerPreview;
 
 internal static partial class Dialog_CreateXenogermUI
 {
-	private static void DrawLeftPanel(Dialog_CreateXenogerm dialog, Rect leftRect, AssemblerUIState state, AssemblerView view)
-	{
-		DrawLibrary(dialog, leftRect, state, view);
-	}
-
 	private static int GeneTileColumns(float contentWidth)
 	{
 		return Mathf.Max(1, Mathf.FloorToInt((contentWidth + GeneAssemblerDrawUtil.TileGap) / (GeneAssemblerDrawUtil.GeneTileWidth + GeneAssemblerDrawUtil.TileGap)));
@@ -249,26 +244,31 @@ internal static partial class Dialog_CreateXenogermUI
 		string expandLabel = "Asq_ExpandAll".Translate();
 		string collapseLabel = "Asq_CollapseAll".Translate();
 
-		string libraryLabel = isSandbox
-			? (view.ShownLibraryCount == view.TotalLibraryCount
-				? "Asq_Sandbox_LibraryTitle".Translate(view.TotalLibraryCount)
-				: "Asq_Sandbox_LibraryTitleCount".Translate(view.ShownLibraryCount, view.TotalLibraryCount))
-			: (view.TotalLibraryCount == view.ShownLibraryCount
-				? "GenepackLibrary".Translate() + " (" + view.TotalLibraryCount + ")"
-				: "GenepackLibrary".Translate() + " (" + view.ShownLibraryCount + " / " + view.TotalLibraryCount + ")");
+		// Gene Data Center 兼容：接入数据中心时左侧顶部已有“基因库 / 基因数据库”页签（页签上带基因库数量），
+		// 标题行不再重复显示“基因库 (n)”，把宽度让给搜索框。
+		string libraryLabel = view.HasGdcDataCenter
+			? string.Empty
+			: isSandbox
+				? (view.ShownLibraryCount == view.TotalLibraryCount
+					? "Asq_Sandbox_LibraryTitle".Translate(view.TotalLibraryCount)
+					: "Asq_Sandbox_LibraryTitleCount".Translate(view.ShownLibraryCount, view.TotalLibraryCount))
+				: (view.TotalLibraryCount == view.ShownLibraryCount
+					? "GenepackLibrary".Translate() + " (" + view.TotalLibraryCount + ")"
+					: "GenepackLibrary".Translate() + " (" + view.ShownLibraryCount + " / " + view.TotalLibraryCount + ")");
 
 		// 左侧标题，右侧依次为展开、收起、精简、显示 / 隐藏预览（按实际文字宽度靠右排布），搜索框夹在中间占满剩余宽度。
 		// 无分组模式下没有可折叠的分区，隐藏展开 / 收起按钮，把空间让给标题和搜索框。
 		bool showGroupButtons = !view.Ungrouped;
 		string previewLabel = state.PreviewOpen ? "Asq_HidePreview".Translate() : "Asq_ShowPreview".Translate();
 		float headerGap = 4f;
-		float labelNaturalWidth = Mathf.Ceil(Text.CalcSize(libraryLabel).x) + 1f;
+		bool hasLibraryLabel = libraryLabel.Length > 0;
+		float labelNaturalWidth = hasLibraryLabel ? Mathf.Ceil(Text.CalcSize(libraryLabel).x) + 1f : 0f;
 		float expandWidth = showGroupButtons ? Mathf.Max(56f, Text.CalcSize(expandLabel).x + 20f) : 0f;
 		float collapseWidth = showGroupButtons ? Mathf.Max(56f, Text.CalcSize(collapseLabel).x + 20f) : 0f;
 		float pruneFullWidth = hasPrune ? Mathf.Max(50f, Text.CalcSize(pruneLabelFull).x + 12f) : 0f;
 		float pruneShortWidth = hasPrune ? Mathf.Max(44f, Text.CalcSize(pruneLabelShort).x + 12f) : 0f;
 		float previewWidth = Mathf.Max(56f, Text.CalcSize(previewLabel).x + 20f);
-		const float labelSearchGap = 6f;
+		float labelSearchGap = hasLibraryLabel ? 6f : 0f;
 		const float searchButtonGap = 6f;
 		const float searchMinWidth = 80f;
 		float buttonsFullSpan = previewWidth + headerGap + (hasPrune ? pruneFullWidth + headerGap : 0f);
@@ -359,9 +359,12 @@ internal static partial class Dialog_CreateXenogermUI
 			Widgets.DrawBox(previewRect, 2);
 			GUI.color = oldPreviewColor;
 		}
-		Text.Anchor = TextAnchor.MiddleLeft;
-		Widgets.Label(libraryLabelRect, libraryLabel.Truncate(libraryLabelRect.width));
-		Text.Anchor = TextAnchor.UpperLeft;
+		if (hasLibraryLabel)
+		{
+			Text.Anchor = TextAnchor.MiddleLeft;
+			Widgets.Label(libraryLabelRect, libraryLabel.Truncate(libraryLabelRect.width));
+			Text.Anchor = TextAnchor.UpperLeft;
+		}
 
 		QuickSearchWidget quickSearch = GeneAssemblerDialogAccess.GetQuickSearch(dialog);
 		// 搜索文本变化时：普通文本仍走原版 UpdateSearchResults 重建匹配集合；

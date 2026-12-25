@@ -646,4 +646,18 @@
   <Asq_ImplantTarget_ResultMetabolism>After {0}</Asq_ImplantTarget_ResultMetabolism>
   <Asq_ImplantTarget_ResultMetabolismTip>Resulting metabolism: {0}</Asq_ImplantTarget_ResultMetabolismTip>
   <Asq_ImplantTarget_RowTooltipExtra>Resulting metabolism: {0} (minimum {1})</Asq_ImplantTarget_RowTooltipExtra>
+  <!-- Gene Data Center compat: Genepack library / Gene database tabs and the gene database page in the new assembler UI -->
+  <Asq_Gdc_TabDatabase>Gene database</Asq_Gdc_TabDatabase>
+  <Asq_Gdc_TabLibraryDesc>Show the physical genepacks in your gene banks (filters, sorting, dedupe and right-click eject). Genes digitized in the data center are listed on the Gene database tab instead.</Asq_Gdc_TabLibraryDesc>
+  <Asq_Gdc_TabDatabaseDesc>Browse all collectable genes and collection progress. Click a collected gene to add or remove it from this assembly. The gene comes from the gene data center as data, not as a physical genepack, so it cannot be ejected.</Asq_Gdc_TabDatabaseDesc>
+  <Asq_Gdc_Progress>Gene database: {0} / {1}</Asq_Gdc_Progress>
+  <Asq_Gdc_ProgressDesc>{0} of {1} collectable genes collected (only genes that count toward progress are included).</Asq_Gdc_ProgressDesc>
+  <Asq_Gdc_ProgressComplete>All {0} collectable genes collected.</Asq_Gdc_ProgressComplete>
+  <Asq_Gdc_OwnedOnly>Show collected only</Asq_Gdc_OwnedOnly>
+  <Asq_Gdc_OwnedOnlyDesc>When on, only genes already collected (present in the database) are listed. Uncollected genes are shown as greyed silhouettes for reference.</Asq_Gdc_OwnedOnlyDesc>
+  <Asq_Gdc_NotCollected>Not collected yet.</Asq_Gdc_NotCollected>
+  <Asq_Gdc_UnlistedGenes>Other collected genes (not counted)</Asq_Gdc_UnlistedGenes>
+  <Asq_Gdc_EmptyOwned>No genes collected yet.</Asq_Gdc_EmptyOwned>
+  <Asq_Gdc_EmptyCollection>No collectable genes.</Asq_Gdc_EmptyCollection>
+  <Asq_Gdc_NoMatch>No genes match your search.</Asq_Gdc_NoMatch>
 </LanguageData>

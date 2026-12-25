@@ -36,6 +36,17 @@ public static class GenepackBankDedupe
 				return result;
 			}
 
+			// Gene Data Center 兼容：数据中心的数据包（每个已收集基因一个单基因占位包）混在 GetGenepacks 结果里，
+			// 它们不是基因库实体物品、也不能被弹出。必须排除，否则会被当成“已有单基因包”而把真实的多基因包 / 重复包弹出到地上。
+			if (GdcCompat.IsInstalled)
+			{
+				packs = packs.Where(p => !GdcCompat.IsDataPack(p)).ToList();
+				if (packs.Count == 0)
+				{
+					return result;
+				}
+			}
+
 			Dictionary<Genepack, List<GeneDef>> packGenes = new();
 			foreach (Genepack pack in packs)
 			{

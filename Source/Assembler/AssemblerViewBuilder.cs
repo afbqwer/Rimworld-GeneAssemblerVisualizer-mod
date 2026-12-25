@@ -45,6 +45,24 @@ internal static class AssemblerViewBuilder
 		}
 		// 沙盒模式下列表来源改为对话框私有的伪单基因基因包缓存。
 		List<Genepack> library = sandbox != null ? sandbox.AllPacks : GeneAssemblerDialogAccess.GetLibrary(dialog);
+		if (sandbox == null && GdcCompat.IsInstalled)
+		{
+			// Gene Data Center 兼容：数据中心会把数据库里的数据包混进基因库列表，原版界面由 GDC 的 DrawSection 补丁
+			// 把它们从基因库分区过滤掉；新版界面在这里过滤，让它们只在“基因数据库”页签出现。
+			// 模板匹配仍使用未过滤的 GetLibrary，与 GDC 原版 LoadTemplate 允许使用已数字化基因的行为一致。
+			Building_GeneAssembler? gdcAssembler = GeneAssemblerDialogAccess.GetAssembler(dialog);
+			if (GdcCompat.HasDataCenter(gdcAssembler))
+			{
+				GdcCompat.EnsureCollectableSynced(state);
+				view.GdcDatabase = GdcCompat.GetSnapshot(state);
+				if (view.GdcDatabase != null)
+				{
+					view.HasGdcDataCenter = true;
+					view.GdcLibrarySet = new HashSet<Genepack>(library);
+				}
+			}
+			library = FilterOutGdcDataPacks(library);
+		}
 		view.TotalLibraryCount = library.Count;
 
 		List<PackInfo> rawInfos = GetOrBuildBaseInfos(state, library, sandbox, pawn);
@@ -196,6 +214,33 @@ internal static class AssemblerViewBuilder
 			quickSearch.noResultsMatched = !anyMatchedVisible;
 		}
 		return view;
+	}
+
+	/// <summary>
+	/// Gene Data Center 兼容：从基因库列表里剔除 GDC 基因数据库的数据包（每个已收集基因一个单基因占位包）。
+	/// 没有数据包时原样返回入参列表，避免无谓分配。
+	/// </summary>
+	private static List<Genepack> FilterOutGdcDataPacks(List<Genepack> library)
+	{
+		List<Genepack>? filtered = null;
+		for (int i = 0; i < library.Count; i++)
+		{
+			Genepack pack = library[i];
+			if (GdcCompat.IsDataPack(pack))
+			{
+				if (filtered == null)
+				{
+					filtered = new List<Genepack>(library.Count - 1);
+					for (int j = 0; j < i; j++)
+					{
+						filtered.Add(library[j]);
+					}
+				}
+				continue;
+			}
+			filtered?.Add(pack);
+		}
+		return filtered ?? library;
 	}
 
 	/// <summary>

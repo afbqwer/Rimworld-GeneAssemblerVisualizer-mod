@@ -190,6 +190,42 @@ internal sealed class AssemblerUIState : GenePreviewState
 	private readonly Dictionary<Genepack, string> packLabelCache = new();
 
 	/// <summary>
+	/// Gene Data Center 兼容：当前是否停留在“基因数据库”页签（仅在装配器接入数据中心时有效）。
+	/// 每个对话框独立、不写入 Mod 设置，与 GDC 原版界面的页签状态一致。
+	/// </summary>
+	public bool DatabaseTab;
+
+	/// <summary>Gene Data Center 兼容：基因数据库页是否只显示已收集的基因。</summary>
+	public bool DatabaseOwnedOnly;
+
+	/// <summary>Gene Data Center 兼容：本次对话框是否已触发过可收集基因集合的同步（RefreshFromEditor）。</summary>
+	public bool GdcCollectableSynced;
+
+	/// <summary>Gene Data Center 兼容：按数据库内容指纹缓存的基因数据库快照；数据库变化时由 GdcCompat 重建。</summary>
+	public GdcDatabaseSnapshot? GdcSnapshot;
+
+	public int GdcSnapshotFingerprint;
+
+	/// <summary>Gene Data Center 兼容：基因数据库页可见性布局缓存（按视图实例、内容宽度、显示模式与筛选状态复用）。</summary>
+	public AssemblerView? GdcLayoutView;
+
+	public float GdcLayoutWidth;
+
+	public bool GdcLayoutCompact;
+
+	public bool GdcLayoutOwnedOnly;
+
+	public bool GdcLayoutSearchActive;
+
+	public bool GdcLayoutSearchFiltering;
+
+	public bool GdcLayoutFullSize;
+
+	public GdcDatabaseSnapshot? GdcLayoutSnapshot;
+
+	public GdcDatabaseLayout? GdcLayout;
+
+	/// <summary>
 	/// 取基因包显示标签（已首字母大写）：沙盒伪包直接使用构建时保存的基因标签，
 	/// 不读取 Genepack.Label（避免逐包语法解析）；真实基因包按 Genepack 缓存，只解析一次。
 	/// </summary>

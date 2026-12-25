@@ -133,36 +133,46 @@ internal static class AssemblerSelectionUtil
 		}
 		AddFavoritePackOptions(options, dialog, packGenes, hoveredGene);
 		AddPackSuppressSearchOptions(options, dialog, packGenes, hoveredGene);
-		options.Add(new FloatMenuOption("Asq_ViewGenepackInfo".Translate(), () => OpenInfoCard(pack)));
-		Building_GeneAssembler? assembler = GeneAssemblerDialogAccess.GetAssembler(dialog);
-		CompGenepackContainer? bank = assembler?.GetGeneBankHoldingPack(pack);
-		if (bank?.parent != null)
+		// Gene Data Center 兼容：数据库数据包不是实体基因包，不能“查看基因组信息”，也不能从基因库取出
+		// （GDC 的 GetGeneBankHoldingPack 后置补丁会拒绝并弹出“Gene data cannot be turned back into a genepack.”提示）。
+		// 对数据包直接跳过这两项，避免选中后右键触发无意义的拒绝消息。
+		bool isGdcDataPack = GdcCompat.IsDataPack(pack);
+		if (!isGdcDataPack)
 		{
-			options.Add(new FloatMenuOption("EjectGenepackFromGeneBank".Translate(), () =>
+			options.Add(new FloatMenuOption("Asq_ViewGenepackInfo".Translate(), () => OpenInfoCard(pack)));
+			Building_GeneAssembler? assembler = GeneAssemblerDialogAccess.GetAssembler(dialog);
+			CompGenepackContainer? bank = assembler?.GetGeneBankHoldingPack(pack);
+			if (bank?.parent != null)
 			{
-				Thing parent = bank.parent;
-				Map? map = parent.Map;
-				if (map == null)
+				options.Add(new FloatMenuOption("EjectGenepackFromGeneBank".Translate(), () =>
 				{
-					Messages.Message("Asq_EjectNoMap".Translate(), MessageTypeDefOf.RejectInput, false);
-					return;
-				}
-				IntVec3 dropPos = parent.def.hasInteractionCell ? parent.InteractionCell : parent.Position;
-				ThingOwner? directlyHeld = bank.GetDirectlyHeldThings();
-				bool dropped = directlyHeld != null
-					&& directlyHeld.TryDrop(pack, dropPos, map, ThingPlaceMode.Near, out Thing _, null, null, true);
-				if (dropped)
-				{
-					GeneAssemblerDialogAccess.RefreshGenepackLists(dialog);
-					SoundDefOf.Tick_High.PlayOneShotOnCamera();
-				}
-				else
-				{
-					Messages.Message("Asq_EjectFailed".Translate(), MessageTypeDefOf.RejectInput, false);
-				}
-			}));
+					Thing parent = bank.parent;
+					Map? map = parent.Map;
+					if (map == null)
+					{
+						Messages.Message("Asq_EjectNoMap".Translate(), MessageTypeDefOf.RejectInput, false);
+						return;
+					}
+					IntVec3 dropPos = parent.def.hasInteractionCell ? parent.InteractionCell : parent.Position;
+					ThingOwner? directlyHeld = bank.GetDirectlyHeldThings();
+					bool dropped = directlyHeld != null
+						&& directlyHeld.TryDrop(pack, dropPos, map, ThingPlaceMode.Near, out Thing _, null, null, true);
+					if (dropped)
+					{
+						GeneAssemblerDialogAccess.RefreshGenepackLists(dialog);
+						SoundDefOf.Tick_High.PlayOneShotOnCamera();
+					}
+					else
+					{
+						Messages.Message("Asq_EjectFailed".Translate(), MessageTypeDefOf.RejectInput, false);
+					}
+				}));
+			}
 		}
-		Find.WindowStack.Add(new FloatMenu(options));
+		if (options.Count > 0)
+		{
+			Find.WindowStack.Add(new FloatMenu(options));
+		}
 	}
 
 	/// <summary>
