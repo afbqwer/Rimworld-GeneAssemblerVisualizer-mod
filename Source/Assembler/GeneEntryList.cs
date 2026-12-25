@@ -265,24 +265,23 @@ internal sealed class GeneEntryListView<T> where T : class
 			TooltipHandler.TipRegion(searchRect, skin.SearchPlaceholderKey.Translate());
 		}
 
+		// 筛选行与搜索框下方附加卡片可同时存在（保存模式：作用域页签 + “保存为新模板”入口），两者依次向下排布。
 		Rect outRect;
+		float top = searchRect.yMax + 2f;
+		if (skin.DrawFilters != null)
+		{
+			Rect filterRow = new(inner.xMin, top, inner.width, FilterButtonHeight);
+			skin.DrawFilters(filterRow);
+			top = filterRow.yMax + 2f;
+		}
 		if (skin.DrawBelowSearch != null)
 		{
-			Rect area = new(inner.xMin, searchRect.yMax + 4f, inner.width, Mathf.Max(0f, inner.yMax - searchRect.yMax - 4f));
+			Rect area = new(inner.xMin, top, inner.width, Mathf.Max(0f, inner.yMax - top));
 			float used = skin.DrawBelowSearch(area);
-			float top = area.yMin + used + 4f;
-			outRect = new Rect(inner.xMin, top, inner.width, Mathf.Max(0f, inner.yMax - top));
+			top += used + 2f;
 		}
-		else if (skin.DrawFilters != null)
-		{
-			Rect filterRow = new(inner.xMin, searchRect.yMax + 2f, inner.width, FilterButtonHeight);
-			skin.DrawFilters(filterRow);
-			outRect = new Rect(inner.xMin, filterRow.yMax + 4f, inner.width, Mathf.Max(0f, inner.yMax - filterRow.yMax - 4f));
-		}
-		else
-		{
-			outRect = new Rect(inner.xMin, searchRect.yMax + 4f, inner.width, Mathf.Max(0f, inner.yMax - searchRect.yMax - 4f));
-		}
+		top += 2f;
+		outRect = new Rect(inner.xMin, top, inner.width, Mathf.Max(0f, inner.yMax - top));
 		LastOutHeight = outRect.height;
 
 		if (Rows.Count == 0)

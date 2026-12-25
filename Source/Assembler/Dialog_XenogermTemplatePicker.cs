@@ -2459,7 +2459,9 @@ internal sealed class Dialog_XenogermTemplatePicker : PickerWindowBase
 		GUI.color = oldColor;
 
 		float headerRight = inner.xMax;
-		if (pendingEntry != null && pendingEntry.Packs.Count > 0)
+		// 三属性统计只属于“保存为新模板”的标题区；选择已有模板时标题区高度（50px）不足以容纳三行统计，
+		// 继续绘制会与下方差异面板重叠。
+		if (target == null && pendingEntry != null && pendingEntry.Packs.Count > 0)
 		{
 			GetPendingTotals(out int complexity, out int metabolism, out int archites);
 			GeneAssemblerDrawUtil.DrawBiostatsWide(complexity, metabolism, archites, headerRight - BiostatWidth, y - BiostatPadding, BiostatPadding, BiostatWidth);
