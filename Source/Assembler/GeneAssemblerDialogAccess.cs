@@ -428,6 +428,8 @@ internal static class GeneAssemblerDialogAccess
 
 	/// <summary>
 	/// 重新同步原版对话框的基因包列表（库、无电、匹配集合、选中项），并触发原版的搜索/基因变更回调。
+	/// 同时是外部状态世界快照的失效点（<see cref="AssemblerUIState.NotifyWorldMutated"/>）：凡是弹出 / 去重等改变基因库内容的入口，
+	/// 完成后都必须调用本方法，否则装配器暂停期间底部校验与列表会停留在旧快照。
 	/// </summary>
 	public static void RefreshGenepackLists(Dialog_CreateXenogerm dialog)
 	{
@@ -461,6 +463,7 @@ internal static class GeneAssemblerDialogAccess
 		}
 		UpdateSearchResults(dialog);
 		OnGenesChanged(dialog);
+		AssemblerUIState.Peek(dialog)?.NotifyWorldMutated();
 		AssemblerUIState.Peek(dialog)?.Cache.Invalidate();
 		// 库内容变化时，同步清掉打开中的模板选择器行高 / 合计 / 匹配包缓存。
 		foreach (Window window in Find.WindowStack.Windows)

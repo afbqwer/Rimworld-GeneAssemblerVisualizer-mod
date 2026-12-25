@@ -59,7 +59,8 @@ internal static partial class Dialog_CreateXenogermUI
 			state.MarkViewDirty();
 		}
 		// 研究完成 / 供电 / 工作组状态 / 处理器算力 / 蓝图胶囊库存变化时重建视图，避免底部校验提示滞留旧状态。
-		// 同一帧内 OnGUI 会按 Layout / Repaint / 鼠标键盘事件多次进入，这里每帧只扫描一次设施与胶囊库存。
+		// 同一帧内 OnGUI 会按 Layout / Repaint / 鼠标键盘事件多次进入，这里每帧只检查一次；世界侧原始快照按 (tick, 装配器, 显式世界变更) 缓存在 ComputeExternalStateKey 内，
+		// 而装配器窗口 forcePause、暂停期间 tick 不前进，所以本窗口暂停期改库时必须调用 NotifyWorldMutated，它会同时重置 ExternalStateCheckedFrame 让本帧重算指纹。
 		if (state.ExternalStateCheckedFrame != Time.frameCount)
 		{
 			state.ExternalStateCheckedFrame = Time.frameCount;

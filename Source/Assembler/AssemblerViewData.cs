@@ -194,6 +194,19 @@ internal sealed class AssemblerView
 }
 
 /// <summary>
+/// 世界侧外部状态快照：只保存纯世界数据，不含 arc / 沙盒 / VCT 开关等界面侧参数，
+/// 因此可以按（TicksGame、装配器、显式世界变更序号）安全缓存；最终的比较指纹由调用方每帧
+/// 无条件混入所有界面侧输入与这些字段组合而成，不再根据入参决定“混不混”某个字段。
+/// </summary>
+internal readonly record struct WorldStateSnapshot(
+	bool ArchogeneticsFinished,
+	bool PowerOn,
+	bool Working,
+	int MaxComplexity,
+	int GeneBanksHash,
+	int ColonyArchites);
+
+/// <summary>
 /// 全库基础扫描缓存：缓存与选择 / 搜索 / 筛选无关的逐包数据（标签、基因列表、生统、签名、与目标人物相关标记）。
 /// 仅当库内容快照、预览人物或人物基因指纹变化时重建；搜索输入、切换筛选与选中变化只做轻量重建。
 /// </summary>

@@ -259,6 +259,37 @@ internal sealed class AssemblerUIState : GenePreviewState
 	/// <summary>上次扫描外部状态指纹的帧号；同一帧的 Layout / Repaint / 输入事件复用一次扫描结果。</summary>
 	public int ExternalStateCheckedFrame = -1;
 
+	/// <summary>
+	/// 世界侧外部状态快照的缓存 tick（-1 表示尚未计算）、对应装配器与显式世界变更序号。
+	/// 缓存前提：世界侧状态（供电 / 工作组 / 处理器算力 / 连接基因库内容 / 胶囊库存）只随 tick 变化，
+	/// 而装配器窗口 forcePause，暂停期间 TicksGame 不前进，所以快照只能在 tick 前进时或本窗口显式改库后重取。
+	/// 已知限制：暂停期间由其他来源（逐帧 GameComponentUpdate / UI 补丁等非 tick 路径）改动的世界侧状态不会刷新，
+	/// 直到下一次 tick 前进或重开窗口；原版范围内这些状态都只在 tick 中变化，可接受。
+	/// </summary>
+	public int WorldSnapshotTick = -1;
+
+	public int WorldSnapshotAssemblerId;
+
+	public int WorldSnapshotMutationSerial;
+
+	/// <summary>暂停期间本窗口直接改动世界侧状态（去重 / 弹出基因包等）时递增，使世界快照缓存失效。</summary>
+	public int WorldMutationSerial;
+
+	public WorldStateSnapshot WorldSnapshot;
+
+	/// <summary>
+	/// 标记暂停期间发生了本窗口主导的世界侧变更；下一次外部状态检查会重取世界快照。
+	/// 约定：任何在对话框打开期间改动世界侧状态（基因库内容 / 装配器 / 胶囊等，被 <see cref="WorldStateSnapshot"/> 读取的字段）的入口
+	/// 都必须调用本方法；基因包增减类改库还必须经 <see cref="GeneAssemblerDialogAccess.RefreshGenepackLists"/> 同步原版列表。
+	/// </summary>
+	public void NotifyWorldMutated()
+	{
+		WorldMutationSerial++;
+		// 重置本帧的扫描门控，让同一帧后续的 Repaint（或下一帧首个 OnGUI 事件）立即重取快照并把新指纹写回 ExternalStateKey；
+		// 否则变更后的重建发生在同帧 Repaint，但 ExternalStateKey 仍是旧值，下一帧会再整窗重建一次。
+		ExternalStateCheckedFrame = -1;
+	}
+
 	/// <summary>基因库内容总高度缓存键与结果；同一帧的多个 OnGUI 事件不再重复测量整库布局。</summary>
 	public AssemblerView? LibraryHeightView;
 

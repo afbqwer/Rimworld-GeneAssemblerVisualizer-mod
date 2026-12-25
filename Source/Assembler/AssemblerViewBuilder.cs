@@ -874,36 +874,74 @@ internal static class AssemblerViewBuilder
 	/// <summary>
 	/// 视图缓存之外、但会影响底部校验提示的外部状态（研究完成 / 供电 / 工作组状态 / 处理器算力 / 连接基因库供电与内容 / 蓝图胶囊库存）的轻量指纹。
 	/// 每个 OnGUI 事件算一次，变化时让视图重建，避免提示滞留在旧状态。
+	/// 昂贵的世界侧读取先缓存成与界面参数无关的 <see cref="WorldStateSnapshot"/>，只随 tick、装配器引用或显式世界变更失效；
+	/// 界面侧输入（装配器引用、沙盒开关、已选基因的超凡胶囊需求、VCT 开关）每帧无条件混入最终指纹。
 	/// </summary>
 	internal static int ComputeExternalStateKey(Dialog_CreateXenogerm dialog)
 	{
 		Building_GeneAssembler? assembler = GeneAssemblerDialogAccess.GetAssembler(dialog);
-		int key = 17;
-		key = key * 31 + (ResearchProjectDefOf.Archogenetics.IsFinished ? 1 : 0);
-		key = key * 31 + (assembler != null ? 1 : 0);
-		if (assembler != null)
+		AssemblerUIState? state = AssemblerUIState.Peek(dialog);
+		SandboxSession? sandbox = state?.ActiveSandbox;
+		int arc = sandbox != null ? sandbox.Archites : GeneAssemblerDialogAccess.GetArc(dialog);
+		// 世界侧状态（供电 / 工作组 / 处理器算力 / 连接基因库内容 / 胶囊库存）正常情况下只随 tick 变化；
+		// 装配器窗口 forcePause，暂停期间 TicksGame 不前进，按 tick 缓存可避免每帧重复扫描 ConnectedFacilities
+		// （含 GDC 数据中心上百个数据包）与地图上的胶囊库存。暂停期间本窗口主导的改库（去重 / 弹出基因包）通过
+		// NotifyWorldMutated 递增序号强制重取快照。
+		// 注意：新增任何在对话框打开期间改动世界侧状态的入口，都必须调用 AssemblerUIState.NotifyWorldMutated，
+		// 否则暂停期间（tick 不变）快照不会重取；暂停期间来自其他 Mod 的非 tick 变动不在支持范围内（见 WorldSnapshotTick 注释）。
+		int ticks = Find.TickManager.TicksGame;
+		int assemblerId = assembler != null ? assembler.thingIDNumber : 0;
+		WorldStateSnapshot snapshot;
+		if (state != null
+			&& state.WorldSnapshotTick == ticks
+			&& state.WorldSnapshotAssemblerId == assemblerId
+			&& state.WorldSnapshotMutationSerial == state.WorldMutationSerial)
 		{
-			key = key * 31 + (AssemblerUIState.Peek(dialog)?.ActiveSandbox != null ? 1 : 0);
-			key = key * 31 + (assembler.def.IsResearchFinished ? 1 : 0);
-			key = key * 31 + (assembler.PowerOn ? 1 : 0);
-			key = key * 31 + (assembler.Working ? 1 : 0);
-			key = key * 31 + assembler.MaxComplexity();
-			key = HashConnectedGeneBanks(key, assembler);
-			SandboxSession? sandbox = AssemblerUIState.Peek(dialog)?.ActiveSandbox;
-			int arc = sandbox != null ? sandbox.Archites : GeneAssemblerDialogAccess.GetArc(dialog);
-			key = key * 31 + arc;
-			if (arc > 0 && !VctArchiteCompat.IsEnabled)
+			snapshot = state.WorldSnapshot;
+		}
+		else
+		{
+			snapshot = CaptureWorldStateSnapshot(assembler);
+			if (state != null)
 			{
-				key = key * 31 + CountColonyArchites(assembler);
+				state.WorldSnapshot = snapshot;
+				state.WorldSnapshotTick = ticks;
+				state.WorldSnapshotAssemblerId = assemblerId;
+				state.WorldSnapshotMutationSerial = state.WorldMutationSerial;
 			}
 		}
+		// 所有影响派生结果的输入无条件混入：界面侧输入可能在暂停期间随点击 / 设置变化，不能用来决定哈希形状。
+		int key = 17;
+		key = key * 31 + (assembler != null ? 1 : 0);
+		key = key * 31 + (assembler != null && assembler.def.IsResearchFinished ? 1 : 0);
+		key = key * 31 + (sandbox != null ? 1 : 0);
+		key = key * 31 + arc;
+		key = key * 31 + (VctArchiteCompat.IsEnabled ? 1 : 0);
+		key = key * 31 + (snapshot.ArchogeneticsFinished ? 1 : 0);
+		key = key * 31 + (snapshot.PowerOn ? 1 : 0);
+		key = key * 31 + (snapshot.Working ? 1 : 0);
+		key = key * 31 + snapshot.MaxComplexity;
+		key = key * 31 + snapshot.GeneBanksHash;
+		key = key * 31 + snapshot.ColonyArchites;
 		return key;
 	}
 
-	/// <summary>连接基因库的供电状态、内部基因包数量与 ThingID 指纹：仅库断电/恢复或包进出时也触发视图重建。</summary>
-	private static int HashConnectedGeneBanks(int key, Building_GeneAssembler assembler)
+	/// <summary>采集一次纯世界侧快照（不含 arc / 沙盒 / VCT 开关等界面侧参数）；一次开窗通常只调用一次。</summary>
+	private static WorldStateSnapshot CaptureWorldStateSnapshot(Building_GeneAssembler? assembler)
 	{
-		List<Thing>? facilities = assembler.ConnectedFacilities;
+		return new WorldStateSnapshot(
+			ResearchProjectDefOf.Archogenetics.IsFinished,
+			assembler != null && assembler.PowerOn,
+			assembler != null && assembler.Working,
+			assembler != null ? assembler.MaxComplexity() : 0,
+			HashConnectedGeneBanks(23, assembler),
+			CountColonyArchites(assembler));
+	}
+
+	/// <summary>连接基因库的供电状态、内部基因包数量与 ThingID 指纹：仅库断电/恢复或包进出时也触发视图重建。</summary>
+	private static int HashConnectedGeneBanks(int key, Building_GeneAssembler? assembler)
+	{
+		List<Thing>? facilities = assembler?.ConnectedFacilities;
 		if (facilities == null)
 		{
 			return key * 31;
