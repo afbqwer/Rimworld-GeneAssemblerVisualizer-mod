@@ -114,7 +114,8 @@ internal static partial class Dialog_CreateXenogermUI
 		if (previewWidth > 0f)
 		{
 			Rect splitterRect = new(mainRect.xMax - previewWidth - PreviewGap, mainRect.yMin, PreviewGap, mainRect.height);
-			bool splitterHovered = splitterRect.Contains(Event.current.mousePosition);
+			Event? currentEvent = Event.current;
+			bool splitterHovered = currentEvent != null && splitterRect.Contains(currentEvent.mousePosition);
 			if (splitterHovered && !state.DraggingPreviewSplitter)
 			{
 				TooltipHandler.TipRegion(splitterRect, "Asq_Assembler_SplitterTip".Translate());
