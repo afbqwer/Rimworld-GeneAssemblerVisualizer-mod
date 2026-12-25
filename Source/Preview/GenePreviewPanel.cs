@@ -100,10 +100,7 @@ internal static partial class GenePreviewPanel
 
 	private static readonly Color SkillBarFillColor = new(1f, 1f, 1f, 0.26f);
 
-	private static readonly Color SkillBarGainColor = new(0.45f, 0.88f, 0.58f, 0.55f);
-
-	/// <summary>负值条（适性减益）：与上升绿色条同宽的红色绝对值条，从左端起绘制。</summary>
-	private static readonly Color SkillBarNegativeColor = new(0.95f, 0.52f, 0.48f, 0.55f);
+	private static readonly Color SkillBarGainColor = new(0.45f, 0.88f, 0.58f, 0.34f);
 
 	private static readonly Color SkillBarLossColor = new(0.95f, 0.52f, 0.48f, 0.34f);
 
@@ -2533,7 +2530,7 @@ internal static partial class GenePreviewPanel
 			float negativePct = Mathf.Clamp01(-previewLevel / 20f);
 			if (negativePct > 0f)
 			{
-				Widgets.DrawBoxSolid(new Rect(rect.x, rect.y, rect.width * negativePct, rect.height), SkillBarNegativeColor);
+				Widgets.DrawBoxSolid(new Rect(rect.x, rect.y, rect.width * negativePct, rect.height), SkillBarLossColor);
 			}
 			Color negativeOldColor = GUI.color;
 			GUI.color = SkillBarOutlineColor;
