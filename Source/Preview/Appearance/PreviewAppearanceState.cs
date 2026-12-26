@@ -74,13 +74,13 @@ internal sealed class PreviewAppearanceState
 	/// <summary>该宿主是否支持调试直写（ITab_Genes 暂不开放）。</summary>
 	public static bool IsDebugSupportedHost(GenePreviewContext? context)
 	{
-		return context != null && !context.IsGenesTab;
+		return context != null && !context.IsGenesTab && !context.IsGeneFarm;
 	}
 
 	/// <summary>当前快照语义是否走“植入 / 清空异种基因”语义。</summary>
 	public static bool IsImplantSemantics(GenePreviewContext? context)
 	{
-		return context != null && (context.IsImplant || context.ImplantCompare);
+		return context != null && !context.IsGeneFarm && (context.IsImplant || context.ImplantCompare);
 	}
 
 	public bool IsDebugOwnedHere()

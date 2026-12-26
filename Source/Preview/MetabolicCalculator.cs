@@ -81,6 +81,85 @@ public static class MetabolicCalculator
 	}
 
 	/// <summary>
+	/// DMSSR 基因农场操作的纯数据模拟：
+	/// 基因窃取 = 按 DMSSR 的顺序逐个移除目标人物身上的第一枚同名基因；
+	/// 基因重建 = 按输入顺序以 <c>xenogene: false</c> 追加系谱基因（原版 <c>AddGene</c> 自动按 <c>HasEndogene</c> 去重）。
+	/// 不触发任何真实游戏状态变化或合成 Hook。
+	/// </summary>
+	/// <param name="source">目标人物（可处于停滞仓等容器中）。</param>
+	/// <param name="removedGenes">要移除的基因定义（基因窃取）。</param>
+	/// <param name="addedEndogenes">要追加为系谱基因的基因定义（基因重建）。</param>
+	internal static GeneSimulationResult SimulateGeneFarmDelta(Pawn? source, IReadOnlyList<GeneDef>? removedGenes, IReadOnlyList<GeneDef>? addedEndogenes)
+	{
+		GeneSimulationResult result = new();
+		if (source?.genes == null)
+		{
+			return result;
+		}
+
+		MockGeneTracker tracker = result.Genes = new MockGeneTracker(source);
+		List<Gene> sourceEndogenes = source.genes.Endogenes;
+		for (int i = 0; i < sourceEndogenes.Count; i++)
+		{
+			Gene sourceGene = sourceEndogenes[i];
+			if (sourceGene?.def != null && sourceGene.overriddenByGene != null)
+			{
+				result.PreOverriddenEndogenes.Add(sourceGene.def);
+			}
+		}
+		tracker.LoadFromPawn(source);
+
+		if (removedGenes != null)
+		{
+			for (int i = 0; i < removedGenes.Count; i++)
+			{
+				GeneDef? def = removedGenes[i];
+				if (def == null)
+				{
+					continue;
+				}
+				// 镜像 Pawn_GeneTracker.GetGene(def)：按 GenesListForReading 顺序取第一枚同名基因后 RemoveGene。
+				Gene? found = null;
+				List<Gene> current = tracker.GenesListForReading;
+				for (int j = 0; j < current.Count; j++)
+				{
+					if (current[j]?.def == def)
+					{
+						found = current[j];
+						break;
+					}
+				}
+				if (found != null)
+				{
+					tracker.RemoveGene(found);
+				}
+			}
+		}
+
+		HashSet<GeneDef> addedSet = new();
+		if (addedEndogenes != null)
+		{
+			for (int i = 0; i < addedEndogenes.Count; i++)
+			{
+				GeneDef? def = addedEndogenes[i];
+				if (def == null)
+				{
+					continue;
+				}
+				if (addedSet.Add(def))
+				{
+					// 页脚复杂度沿用“本次加入基因”的口径，只记录每个基因一次。
+					result.XenogermGenes.Add(def);
+				}
+				tracker.AddGene(def, xenogene: false);
+			}
+		}
+
+		FinishSimulation(result, tracker, source, runPassion: true, addedSet);
+		return result;
+	}
+
+	/// <summary>
 	/// 汇总模式的无人物空基线入口：<see cref="MockGeneTracker(Pawn?)"/> 传 null，
 	/// 不调用 LoadFromPawn、不加 Baseliner、不调用 PassionSimulator；
 	/// 全程只做纯数据写入，不触发任何可能修改真实游戏状态或 Harmony 副作用的方法。
@@ -141,7 +220,8 @@ public static class MetabolicCalculator
 	}
 
 	/// <summary>随机冲突组合并排序与代谢结算，对比 / 汇总两种入口共用同一口径。</summary>
-	private static void FinishSimulation(GeneSimulationResult result, MockGeneTracker tracker, Pawn? source, bool runPassion)
+	/// <param name="extraIncoming">非植入入口（基因农场追加系谱基因）本次新加入的基因定义，参与随机冲突组归属判断。</param>
+	private static void FinishSimulation(GeneSimulationResult result, MockGeneTracker tracker, Pawn? source, bool runPassion, HashSet<GeneDef>? extraIncoming = null)
 	{
 		// 随机冲突组只适用于将要加入的异种基因：已存在的系谱 / 异种基因的随机结果在角色身上已经确定，
 		// 不把模拟中因清理旧异种基因或重新选择而产生的既存基因候选池当成新的随机冲突组。
@@ -155,6 +235,16 @@ public static class MetabolicCalculator
 			if (def != null)
 			{
 				incomingGenes.Add(def);
+			}
+		}
+		if (extraIncoming != null && extraIncoming.Count > 0)
+		{
+			foreach (GeneDef def in extraIncoming)
+			{
+				if (def != null)
+				{
+					incomingGenes.Add(def);
+				}
 			}
 		}
 		List<RandomConflictGroup> mergedGroups = GeneSimulationResult.MergeRandomGroups(tracker.RandomChoices);

@@ -660,4 +660,39 @@
   <Asq_Gdc_EmptyOwned>No genes collected yet.</Asq_Gdc_EmptyOwned>
   <Asq_Gdc_EmptyCollection>No collectable genes.</Asq_Gdc_EmptyCollection>
   <Asq_Gdc_NoMatch>No genes match your search.</Asq_Gdc_NoMatch>
+<Asq_GeneFarm_PreviewButton>Preview</Asq_GeneFarm_PreviewButton>
+  <Asq_GeneFarm_PreviewButtonTip>Read-only preview of how this gene farm operation changes the target's genes, or of the successfully produced gene set. Nothing is executed and no game state is modified.</Asq_GeneFarm_PreviewButtonTip>
+  <Asq_GeneFarm_PreviewTitle>Gene Farm Operation Preview</Asq_GeneFarm_PreviewTitle>
+  <Asq_GeneFarm_SourceClosedTitle>Source window closed</Asq_GeneFarm_SourceClosedTitle>
+  <Asq_GeneFarm_SourceClosedDesc>Close this preview and reopen the DMSSR operation window.</Asq_GeneFarm_SourceClosedDesc>
+  <Asq_GeneFarm_Op_Theft>Gene Theft</Asq_GeneFarm_Op_Theft>
+  <Asq_GeneFarm_Op_Rebuild>Gene Rebuild</Asq_GeneFarm_Op_Rebuild>
+  <Asq_GeneFarm_Op_None>Gene Farm Operation</Asq_GeneFarm_Op_None>
+  <Asq_GeneFarm_OpDesc_Theft>Removes the selected genes from the target and turns them into genepack output. Each removal recalculates vanilla overrides in the target's gene list order.</Asq_GeneFarm_OpDesc_Theft>
+  <Asq_GeneFarm_OpDesc_Rebuild>Adds each gene from the input genepacks as a germline gene (AddGene xenogene:false) to every selected target. Germline genes the target already has, or that its race cannot accept, are ignored.</Asq_GeneFarm_OpDesc_Rebuild>
+  <Asq_GeneFarm_RuntimeNote>Only gene-driven effect changes are simulated. DMSSR's random failure branches, gene decay timers, DMS degenerative syndrome (+0.3 severity after theft), ceramic bone plating, control circuit mech buffs, modular body prosthetic replacement, hippocampal mutation consciousness cap and other runtime effects are not included.</Asq_GeneFarm_RuntimeNote>
+  <Asq_GeneFarm_DeltaSummary>Remove {0} gene(s) · add {1} germline gene(s)</Asq_GeneFarm_DeltaSummary>
+  <Asq_GeneFarm_RemovedGenes>Genes removed ({0})</Asq_GeneFarm_RemovedGenes>
+  <Asq_GeneFarm_AddedGenes>Germline genes added ({0})</Asq_GeneFarm_AddedGenes>
+  <Asq_GeneFarm_PostGermline>Simulated germline genes ({0})</Asq_GeneFarm_PostGermline>
+  <Asq_GeneFarm_PostXenogerm>Simulated xenogerm genes ({0})</Asq_GeneFarm_PostXenogerm>
+  <Asq_GeneFarm_GenesSection>Gene changes in this operation</Asq_GeneFarm_GenesSection>
+  <Asq_GeneFarm_RemovedTip>This operation removes this gene from the target.</Asq_GeneFarm_RemovedTip>
+  <Asq_GeneFarm_AddedTip>This operation adds this gene as a germline gene.</Asq_GeneFarm_AddedTip>
+  <Asq_GeneFarm_Section_Target>Target</Asq_GeneFarm_Section_Target>
+  <Asq_GeneFarm_Section_Input>Operation input</Asq_GeneFarm_Section_Input>
+  <Asq_GeneFarm_Section_Indicators>Operation metrics</Asq_GeneFarm_Section_Indicators>
+  <Asq_GeneFarm_IndicatorLine>Success: {0} · Expression: {1} · Compatibility: {2}</Asq_GeneFarm_IndicatorLine>
+  <Asq_GeneFarm_IndicatorEffects>Feature match: {0} / {1}</Asq_GeneFarm_IndicatorEffects>
+  <Asq_GeneFarm_TargetLine>{0} ({1})</Asq_GeneFarm_TargetLine>
+  <Asq_GeneFarm_TargetListTitle>Choose a selected target to preview</Asq_GeneFarm_TargetListTitle>
+  <Asq_GeneFarm_MoreTargets>+ {0} more selected target(s) not listed</Asq_GeneFarm_MoreTargets>
+  <Asq_GeneFarm_Summary_Theft>To steal: {0} gene(s)</Asq_GeneFarm_Summary_Theft>
+  <Asq_GeneFarm_Summary_Rebuild>Input genes: {0} · selected targets: {1}</Asq_GeneFarm_Summary_Rebuild>
+  <Asq_GeneFarm_NoTarget>No target selected</Asq_GeneFarm_NoTarget>
+  <Asq_GeneFarm_NoTargetDesc>Select the pawns to rebuild genes for in the DMSSR window first, then open the preview.</Asq_GeneFarm_NoTargetDesc>
+  <Asq_GeneFarm_NoTheftTarget>No genes selected for theft</Asq_GeneFarm_NoTheftTarget>
+  <Asq_GeneFarm_NoTheftTargetDesc>Select the theft target and the genes to steal in the DMSSR gene theft window first, then open the preview.</Asq_GeneFarm_NoTheftTargetDesc>
+  <Asq_GeneFarm_UnknownOpTitle>Unknown operation</Asq_GeneFarm_UnknownOpTitle>
+  <Asq_GeneFarm_UnknownOpDesc>The DMSSR window currently has no gene operation to preview.</Asq_GeneFarm_UnknownOpDesc>
 </LanguageData>

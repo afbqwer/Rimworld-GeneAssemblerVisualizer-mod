@@ -19,6 +19,29 @@ public static class GenePreviewTooltip
 
 	private static readonly Color TooltipPreviewOther = new(0.96f, 0.82f, 0.35f);
 
+	/// <summary>基因农场增量预览的轻量提示：基因名 + 本次操作说明 + 原版描述。</summary>
+	internal static string BuildFarmGeneTooltip(GeneDef gene, string note)
+	{
+		StringBuilder sb = new();
+		if (gene == null)
+		{
+			return string.Empty;
+		}
+		sb.Append(gene.LabelCap);
+		if (!note.NullOrEmpty())
+		{
+			sb.AppendLine();
+			sb.Append(note);
+		}
+		if (!gene.description.NullOrEmpty())
+		{
+			sb.AppendLine();
+			sb.AppendLine();
+			sb.Append(gene.description);
+		}
+		return sb.ToString();
+	}
+
 	/// <summary>从模拟后效果画像读取技能适性合计（等价于旧逐基因 IsActive + AptitudeFor 口径）。</summary>
 	internal static int SimulatedGeneAptitude(SkillDef skillDef, GeneEffectProfile after)
 	{

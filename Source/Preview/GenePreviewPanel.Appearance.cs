@@ -87,7 +87,7 @@ internal static partial class GenePreviewPanel
 	/// <summary>快捷预览仅在装配器界面提供；植入 / 模板 / 基因页签等宿主不显示该开关，也不生效。</summary>
 	private static bool IsQuickPreviewHost(GenePreviewContext? context)
 	{
-		return context != null && context.Mode == GenePreviewMode.Assembler;
+		return context != null && context.Mode == GenePreviewMode.Assembler && !context.IsGeneFarm;
 	}
 
 	/// <summary>

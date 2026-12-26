@@ -31,6 +31,15 @@ public static class HarmonyInit
 					(name ?? string.Empty).GetHashCode() ^ 0x4A1B2C58);
 			}
 		}
+		// 可选兼容层的手动补丁：DMSSR 未安装或成员探测不通过时内部直接跳过，不影响其他功能。
+		try
+		{
+			Patch_DmssrGeneFarmPreview.Install(harmony);
+		}
+		catch (Exception ex)
+		{
+			Log.ErrorOnce("[AsqGeneAssemblerPreview] DMSSR 基因农场预览补丁挂载失败：\n" + ex, 0x4A1B2C7F);
+		}
 	}
 
 	/// <summary>类上有 [HarmonyPatch] 特性，或声明了带 [Harmony*] 方法特性的补丁方法。</summary>

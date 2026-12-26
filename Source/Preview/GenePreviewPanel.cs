@@ -284,9 +284,13 @@ internal static partial class GenePreviewPanel
 		}
 
 		Pawn? pawn = context.Pawn;
-		GenePreviewSnapshot? snapshot = pawn != null
-			? state.Cache.GetSnapshot(pawn, context.IncomingGenes, context.EmptySelectionClearsXenogenes)
-			: null;
+		GenePreviewSnapshot? snapshot = null;
+		if (pawn != null)
+		{
+			snapshot = context.SnapshotProvider != null
+				? context.SnapshotProvider(pawn)
+				: state.Cache.GetSnapshot(pawn, context.IncomingGenes, context.EmptySelectionClearsXenogenes);
+		}
 
 		if (context.ShowPawnHeader)
 		{
@@ -298,8 +302,14 @@ internal static partial class GenePreviewPanel
 	}
 
 	/// <summary>基因分组正文高度（不含外层折叠分组标题与边框）。</summary>
-	private static float MeasureGenesBody(Pawn? pawn, GenePreviewSnapshot? snapshot, SelectionSummary selection, bool implant, float bodyWidth)
+	private static float MeasureGenesBody(Pawn? pawn, GenePreviewSnapshot? snapshot, GenePreviewContext context, float bodyWidth)
 	{
+		if (context.IsGeneFarmDelta)
+		{
+			return MeasureGeneFarmDeltaBody(pawn, snapshot, context, bodyWidth);
+		}
+		SelectionSummary selection = context.Selection;
+		bool implant = context.IsImplant;
 		CollectTargetGenes(pawn, snapshot, out List<Gene> endogenes, out List<Gene> xenogenes);
 		bool empty = implant ? selection.AllGenes.Count == 0 : selection.Packs.Count == 0;
 		int rejectedByRace = snapshot?.Resolution.RejectedGenes.Count ?? 0;
@@ -357,6 +367,206 @@ internal static partial class GenePreviewPanel
 		}
 		endogenes = snapshot.SortedEndogenes;
 		xenogenes = snapshot.SortedXenogenes;
+	}
+
+	/// <summary>基因农场增量预览：系谱与异种基因都取“模拟后”的基因追踪器结果，不读取目标人物当前异种基因。</summary>
+	private static void CollectFarmTargetGenes(Pawn? pawn, GenePreviewSnapshot? snapshot, out List<Gene> endogenes, out List<Gene> xenogenes)
+	{
+		if (snapshot == null)
+		{
+			endogenes = NoTargetGenes;
+			xenogenes = NoTargetGenes;
+			return;
+		}
+		if (snapshot.SortedEndogenes == null)
+		{
+			List<Gene> endo = new(snapshot.Sim.Genes.Endogenes);
+			PreviewGeneRules.SortGenes(endo, pawn);
+			snapshot.SortedEndogenes = endo;
+		}
+		List<Gene> simXeno = new();
+		List<Gene> trackerXeno = snapshot.Sim.Genes.Xenogenes;
+		if (trackerXeno != null)
+		{
+			simXeno.AddRange(trackerXeno);
+			PreviewGeneRules.SortGenes(simXeno, pawn);
+		}
+		endogenes = snapshot.SortedEndogenes;
+		xenogenes = simXeno;
+	}
+
+	private static float MeasureGeneFarmDeltaBody(Pawn? pawn, GenePreviewSnapshot? snapshot, GenePreviewContext context, float bodyWidth)
+	{
+		CollectFarmTargetGenes(pawn, snapshot, out List<Gene> endogenes, out List<Gene> xenogenes);
+		int rejectedByRace = snapshot?.Resolution.RejectedGenes.Count ?? 0;
+		float height = MiniSummaryHeight + 1f + 2f;
+		if (rejectedByRace > 0)
+		{
+			height += MiniSummaryHeight + 1f;
+		}
+		if (context.FarmRemovedGenes.Count > 0)
+		{
+			height += 20f + MeasureMiniFlowCount(context.FarmRemovedGenes.Count, bodyWidth) + 6f;
+		}
+		if (context.FarmAddedGenes.Count > 0)
+		{
+			height += 20f + MeasureMiniFlowCount(context.FarmAddedGenes.Count, bodyWidth) + 6f;
+		}
+		height += 20f + (endogenes.Count == 0 ? 18f : MeasureMiniFlowCount(endogenes.Count, bodyWidth)) + 6f;
+		height += 20f + (xenogenes.Count == 0 ? 18f : MeasureMiniFlowCount(xenogenes.Count, bodyWidth)) + 2f;
+		return height;
+	}
+
+	/// <summary>基因农场增量：本次移除 / 本次追加的系谱基因 / 模拟后系谱基因 / 模拟后异种基因。</summary>
+	private static void DrawGeneFarmDeltaBody(Rect area, Pawn? pawn, GenePreviewSnapshot? snapshot, GenePreviewContext context, GenePreviewState state)
+	{
+		CollectFarmTargetGenes(pawn, snapshot, out List<Gene> endogenes, out List<Gene> xenogenes);
+		float curY = area.yMin;
+		GameFont oldFont = Text.Font;
+		Color oldColor = GUI.color;
+		Text.Font = GameFont.Tiny;
+		bool emptyDelta = context.FarmRemovedGenes.Count == 0 && context.FarmAddedGenes.Count == 0;
+		string summary = "Asq_GeneFarm_DeltaSummary".Translate(context.FarmRemovedGenes.Count, context.FarmAddedGenes.Count);
+		GUI.color = emptyDelta ? GeneAssemblerDrawUtil.SubtleGray : Color.white;
+		Widgets.Label(new Rect(area.xMin, curY, area.width, MiniSummaryHeight), summary.Truncate(area.width));
+		GUI.color = oldColor;
+		curY += MiniSummaryHeight + 1f;
+
+		int rejectedByRace = snapshot?.Resolution.RejectedGenes.Count ?? 0;
+		if (rejectedByRace > 0)
+		{
+			GUI.color = GeneAssemblerDrawUtil.FailColor;
+			Widgets.Label(new Rect(area.xMin, curY, area.width, MiniSummaryHeight),
+				"Asq_Implant_Footer_RejectedByRace".Translate(rejectedByRace).Truncate(area.width));
+			GUI.color = oldColor;
+			curY += MiniSummaryHeight + 1f;
+		}
+		curY += 2f;
+		Text.Font = oldFont;
+		float singleWidth = GeneAssemblerDrawUtil.MiniPackWidth(1);
+
+		if (context.FarmRemovedGenes.Count > 0)
+		{
+			curY = DrawGeneFarmFlowHeader(area, curY, "Asq_GeneFarm_RemovedGenes".Translate(context.FarmRemovedGenes.Count));
+			float flowX = area.xMin;
+			float flowY = curY;
+			for (int i = 0; i < context.FarmRemovedGenes.Count; i++)
+			{
+				GeneDef geneDef = context.FarmRemovedGenes[i];
+				if (geneDef == null)
+				{
+					continue;
+				}
+				GeneDef captured = geneDef;
+				Rect tile = GeneAssemblerDrawUtil.PlaceMiniTile(singleWidth, area.xMin, area.width, ref flowX, ref flowY);
+				bool conflict = state.HoveredGene != null && state.HoveredGene != captured && PreviewGeneRules.ConflictsWith(captured, state.HoveredGene);
+				DrawMiniGeneTile(tile, captured, GeneType.Endogene, MiniGeneTileFlags.Dimmed, conflict,
+					() => GenePreviewTooltip.BuildFarmGeneTooltip(captured, "Asq_GeneFarm_RemovedTip".Translate()),
+					onHover: () => state.HoveredGeneNext = captured);
+			}
+			curY = flowY + GeneAssemblerDrawUtil.MiniPackActiveHeight + 6f;
+		}
+
+		if (context.FarmAddedGenes.Count > 0)
+		{
+			curY = DrawGeneFarmFlowHeader(area, curY, "Asq_GeneFarm_AddedGenes".Translate(context.FarmAddedGenes.Count));
+			float flowX = area.xMin;
+			float flowY = curY;
+			for (int i = 0; i < context.FarmAddedGenes.Count; i++)
+			{
+				GeneDef geneDef = context.FarmAddedGenes[i];
+				if (geneDef == null)
+				{
+					continue;
+				}
+				GeneDef captured = geneDef;
+				Rect tile = GeneAssemblerDrawUtil.PlaceMiniTile(singleWidth, area.xMin, area.width, ref flowX, ref flowY);
+				bool conflict = state.HoveredGene != null && state.HoveredGene != captured && PreviewGeneRules.ConflictsWith(captured, state.HoveredGene);
+				MiniGeneTileFlags flags = FarmAddedTileFlags(snapshot, captured);
+				DrawMiniGeneTile(tile, captured, GeneType.Endogene, flags, conflict,
+					() => GenePreviewTooltip.BuildFarmGeneTooltip(captured, "Asq_GeneFarm_AddedTip".Translate()),
+					onHover: () => state.HoveredGeneNext = captured);
+			}
+			curY = flowY + GeneAssemblerDrawUtil.MiniPackActiveHeight + 6f;
+		}
+
+		curY = DrawGeneFarmFlowHeader(area, curY, "Asq_GeneFarm_PostGermline".Translate(endogenes.Count));
+		if (endogenes.Count == 0)
+		{
+			string emptyGermline = pawn == null ? "Asq_Preview_NoPawn".Translate() : "Asq_Preview_NoGermlineGenes".Translate();
+			GUI.color = GeneAssemblerDrawUtil.SubtleGray;
+			Widgets.Label(new Rect(area.xMin + 2f, curY, Mathf.Max(20f, area.width - 2f), 18f), emptyGermline.Truncate(area.width - 2f));
+			GUI.color = oldColor;
+			curY += 18f;
+		}
+		else
+		{
+			float flowX = area.xMin;
+			float flowY = curY;
+			for (int i = 0; i < endogenes.Count; i++)
+			{
+				Rect tile = GeneAssemblerDrawUtil.PlaceMiniTile(singleWidth, area.xMin, area.width, ref flowX, ref flowY);
+				DrawTargetGeneMiniTile(tile, endogenes[i], isXenogerm: false, willBeReplaced: false, state, snapshot, implant: false,
+					randomConflictDefs: snapshot?.Sim.RandomConflictSet,
+					wasOverriddenBefore: snapshot?.Sim.PreOverriddenEndogenes.Contains(endogenes[i].def) ?? false,
+					dialog: null);
+			}
+			curY = flowY + GeneAssemblerDrawUtil.MiniPackActiveHeight;
+		}
+		curY += 6f;
+
+		curY = DrawGeneFarmFlowHeader(area, curY, "Asq_GeneFarm_PostXenogerm".Translate(xenogenes.Count));
+		if (xenogenes.Count == 0)
+		{
+			GUI.color = GeneAssemblerDrawUtil.SubtleGray;
+			Widgets.Label(new Rect(area.xMin + 2f, curY, Mathf.Max(20f, area.width - 2f), 18f),
+				"Asq_Preview_NoXenogermGenes".Translate().Truncate(area.width - 2f));
+			GUI.color = oldColor;
+			curY += 18f;
+		}
+		else
+		{
+			float flowX = area.xMin;
+			float flowY = curY;
+			for (int i = 0; i < xenogenes.Count; i++)
+			{
+				Rect tile = GeneAssemblerDrawUtil.PlaceMiniTile(singleWidth, area.xMin, area.width, ref flowX, ref flowY);
+				DrawTargetGeneMiniTile(tile, xenogenes[i], isXenogerm: true, willBeReplaced: false, state, snapshot, implant: false,
+					randomConflictDefs: snapshot?.Sim.RandomConflictSet, dialog: null);
+			}
+			curY = flowY + GeneAssemblerDrawUtil.MiniPackActiveHeight;
+		}
+		curY += 2f;
+	}
+
+	private static float DrawGeneFarmFlowHeader(Rect area, float curY, string title)
+	{
+		Color oldColor = GUI.color;
+		GUI.color = GenesTitle;
+		Widgets.Label(new Rect(area.xMin, curY, area.width, 20f), title);
+		GUI.color = oldColor;
+		return curY + 20f;
+	}
+
+	private static MiniGeneTileFlags FarmAddedTileFlags(GenePreviewSnapshot? snapshot, GeneDef gene)
+	{
+		if (snapshot == null)
+		{
+			return MiniGeneTileFlags.None;
+		}
+		if (snapshot.IsRejected(gene))
+		{
+			return MiniGeneTileFlags.Rejected | MiniGeneTileFlags.Dimmed;
+		}
+		List<SuppressedGene> suppressed = snapshot.Resolution.SuppressedGenes;
+		for (int i = 0; i < suppressed.Count; i++)
+		{
+			if (ReferenceEquals(suppressed[i].Gene, gene))
+			{
+				return MiniGeneTileFlags.Suppressed | MiniGeneTileFlags.Dimmed;
+			}
+		}
+		return MiniGeneTileFlags.None;
 	}
 
 	/// <summary>按模拟结果统计最终仍生效的本次异种基因种类数（去重）；无快照时退回选择摘要的统计。</summary>
@@ -466,6 +676,11 @@ internal static partial class GenePreviewPanel
 
 	private static void DrawGenesBody(Rect area, Pawn? pawn, GenePreviewSnapshot? snapshot, GenePreviewContext context, GenePreviewState state)
 	{
+		if (context.IsGeneFarmDelta)
+		{
+			DrawGeneFarmDeltaBody(area, pawn, snapshot, context, state);
+			return;
+		}
 		SelectionSummary selection = context.Selection;
 		bool implant = context.IsImplant;
 		CollectTargetGenes(pawn, snapshot, out List<Gene> endogenes, out List<Gene> xenogenes);
@@ -1250,7 +1465,8 @@ internal static partial class GenePreviewPanel
 			float bodyWidth = Mathf.Max(80f, contentWidth - GroupPadX * 2f);
 			bool showStatTotals = state.ShowStatTotals && snapshot.EnsureStatTotals();
 			// 外形分组的快捷预览快照：开启时把鼠标指向的基因视为额外加入（不改动主快照与其他分组）。
-			GenePreviewSnapshot appearanceSnapshot = ResolveAppearanceSnapshot(pawn, snapshot, context, state);
+			// 基因农场预览不显示外形分组，也不构造外形影子 Pawn。
+			GenePreviewSnapshot appearanceSnapshot = context.IsGeneFarm ? snapshot : ResolveAppearanceSnapshot(pawn, snapshot, context, state);
 
 			float skillsBody = MeasureSkillsBodyHeight(pawn);
 			float traitsBody = MeasureTraitsBodyHeight(snapshot, bodyWidth);
@@ -1261,10 +1477,10 @@ internal static partial class GenePreviewPanel
 			float thoughtsBody = snapshot.ThoughtChanges.Count == 0
 				? PreviewWidgetConsts.EmptyLineHeight
 				: snapshot.ThoughtChanges.Count * StatRowHeight;
-			float genesBody = MeasureGenesBody(pawn, snapshot, context.Selection, context.IsImplant, bodyWidth);
+			float genesBody = MeasureGenesBody(pawn, snapshot, context, bodyWidth);
 			float buildBody = 0f;
 			float implantBody = 0f;
-			if (!context.IsTemplatePreview && !context.IsGenesTab)
+			if (!context.IsTemplatePreview && !context.IsGenesTab && !context.IsGeneFarm)
 			{
 				if (context.IsImplant)
 				{
@@ -1415,10 +1631,10 @@ internal static partial class GenePreviewPanel
 
 	private static bool IsSectionVisibleForContext(PreviewSection section, GenePreviewContext context, PreviewViewMode mode)
 	{
-		// 外形对比仅在对比模式的对话框宿主显示：汇总模式与 ITab_Genes 对比模式都不显示。
+		// 外形对比仅在对比模式的对话框宿主显示：汇总模式、ITab_Genes 对比模式与基因农场预览都不显示。
 		if (section == PreviewSection.Appearance)
 		{
-			return mode == PreviewViewMode.Compare && !context.IsGenesTab;
+			return mode == PreviewViewMode.Compare && !context.IsGenesTab && !context.IsGeneFarm;
 		}
 		if (mode == PreviewViewMode.Summary)
 		{
@@ -1429,9 +1645,9 @@ internal static partial class GenePreviewPanel
 		switch (section)
 		{
 			case PreviewSection.Build:
-				return !context.IsImplant && !context.IsGenesTab;
+				return !context.IsImplant && !context.IsGenesTab && !context.IsGeneFarm;
 			case PreviewSection.ImplantInfo:
-				return context.IsImplant && !context.IsTemplatePreview && !context.IsGenesTab;
+				return context.IsImplant && !context.IsTemplatePreview && !context.IsGenesTab && !context.IsGeneFarm;
 			case PreviewSection.OtherEffects:
 				// P3-08：对比模式展开“其他效果”分区；外形声明在非基因页签不重复（已有 Appearance 分区），基因页签保留兜底。
 				return true;
@@ -1553,6 +1769,10 @@ internal static partial class GenePreviewPanel
 	private static string GetGenesGroupTitle(GenePreviewContext context)
 	{
 		SelectionSummary selection = context.Selection;
+		if (context.IsGeneFarmDelta)
+		{
+			return "Asq_GeneFarm_GenesSection".Translate();
+		}
 		if (context.IsTemplatePreview)
 		{
 			return "Asq_Preview_TemplateGenes".Translate(selection.AllGenes.Count);

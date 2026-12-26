@@ -16,7 +16,9 @@ internal enum GenePreviewMode
 	/// <summary>原版基因页签（ITab_Genes）内的汇总入口。</summary>
 	GenesTab,
 	/// <summary>沙盒导入窗口的只读汇总入口：不绑定 Pawn，也不按目标种族过滤 HAR。</summary>
-	SandboxImportSummary
+	SandboxImportSummary,
+	/// <summary>DMSSR 基因农场操作预览：可对目标 Pawn 做“移除基因 / 追加系谱基因”的增量模拟，或按植入语义预览产出基因集。</summary>
+	GeneFarm
 }
 
 /// <summary>宿主在预览面板内部、模式页签与正文之间插入的次级控件区（如 ITab 对比对象选择栏的说明行）。</summary>
@@ -103,6 +105,18 @@ internal sealed class GenePreviewContext
 	/// <summary>是否绘制顶部工具栏；沙盒导入汇总设为 false。</summary>
 	public bool ShowPreviewToolbar = true;
 
+	/// <summary>基因农场操作预览：本次将被移除的基因（基因窃取）。</summary>
+	public IReadOnlyList<GeneDef> FarmRemovedGenes = Array.Empty<GeneDef>();
+
+	/// <summary>基因农场操作预览：本次将追加为系谱基因的基因（基因重建）。</summary>
+	public IReadOnlyList<GeneDef> FarmAddedGenes = Array.Empty<GeneDef>();
+
+	/// <summary>
+	/// 基因农场增量预览的自定义快照提供器：按目标 Pawn 返回“移除 / 追加系谱”模拟结果，
+	/// 为 null 时走默认植入语义（<see cref="GenePreviewCache.GetSnapshot(Pawn?, IReadOnlyList{GeneDef}?, bool)"/>）。
+	/// </summary>
+	public Func<Pawn, GenePreviewSnapshot?>? SnapshotProvider;
+
 	public bool AllowPawnChange => Mode == GenePreviewMode.Assembler;
 
 	public bool AllowEdit => Mode == GenePreviewMode.Assembler;
@@ -112,6 +126,11 @@ internal sealed class GenePreviewContext
 
 	public bool IsTemplatePreview => Mode == GenePreviewMode.TemplatePreview;
 
+	public bool IsGeneFarm => Mode == GenePreviewMode.GeneFarm;
+
+	/// <summary>基因农场预览始终是“移除 / 追加系谱”的增量模拟。</summary>
+	public bool IsGeneFarmDelta => IsGeneFarm;
+
 	/// <summary>
 	/// 传给 <see cref="GenePreviewCache.GetSnapshot(Pawn?, IReadOnlyList{GeneDef}?, bool)"/> 的空选择语义：
 	/// 仅真正的植入预览在传入空列表时表示“植入空胚芽”；模板预览的空列表只是初始状态，保持目标当前基因。
@@ -120,6 +139,44 @@ internal sealed class GenePreviewContext
 	public bool EmptySelectionClearsXenogenes => IsImplant && !IsTemplatePreview;
 
 	public bool IsGenesTab => Mode == GenePreviewMode.GenesTab;
+
+	/// <summary>DMSSR 基因农场：基因窃取（移除）与基因重建（追加系谱）的增量预览上下文。</summary>
+	public static GenePreviewContext CreateGeneFarmDelta(Pawn? pawn, IReadOnlyList<GeneDef>? removedGenes, IReadOnlyList<GeneDef>? addedGenes, Func<Pawn, GenePreviewSnapshot?> snapshotProvider)
+	{
+		List<GeneDef> removed = CopyNonNull(removedGenes);
+		List<GeneDef> added = CopyNonNull(addedGenes);
+		return new GenePreviewContext
+		{
+			Pawn = pawn,
+			Mode = GenePreviewMode.GeneFarm,
+			Selection = SelectionSummaryBuilder.FromGenes(added),
+			IncomingGenes = added,
+			FarmRemovedGenes = removed,
+			FarmAddedGenes = added,
+			SummarySources = GeneSourceEntry.FromGenes(added, GeneOrigin.Endogene),
+			SnapshotProvider = snapshotProvider,
+			ShowPawnHeader = false,
+			ShowPreviewToolbar = false
+		};
+	}
+
+	private static List<GeneDef> CopyNonNull(IReadOnlyList<GeneDef>? genes)
+	{
+		List<GeneDef> list = new(genes?.Count ?? 0);
+		if (genes == null)
+		{
+			return list;
+		}
+		for (int i = 0; i < genes.Count; i++)
+		{
+			GeneDef? gene = genes[i];
+			if (gene != null)
+			{
+				list.Add(gene);
+			}
+		}
+		return list;
+	}
 
 	public static GenePreviewContext CreateAssembler(Dialog_CreateXenogerm dialog, Pawn? pawn, SelectionSummary selection, BuildSummary build)
 	{

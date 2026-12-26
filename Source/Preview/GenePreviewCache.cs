@@ -17,6 +17,17 @@ internal sealed class GenePreviewCache
 
 	private readonly List<GeneDef> cachedSelected = new();
 
+	/// <summary>基因农场增量预览：待移除 / 待追加系谱基因的暂存与缓存副本。</summary>
+	private readonly List<GeneDef> scratchFarmRemoved = new();
+
+	private readonly List<GeneDef> scratchFarmAdded = new();
+
+	private readonly List<GeneDef> cachedFarmRemoved = new();
+
+	private readonly List<GeneDef> cachedFarmAdded = new();
+
+	private bool cachedIsFarmDelta;
+
 	private readonly GenePreviewSnapshot empty =
 		new(null, new GeneSimulationResult());
 
@@ -82,10 +93,129 @@ internal sealed class GenePreviewCache
 		return GetSnapshotCore(pawn, emptySelectionClearsXenogenes);
 	}
 
+	/// <summary>
+	/// 基因农场增量预览（基因窃取 = 移除；基因重建 = 追加系谱基因）。
+	/// 目标人物可能被停滞仓等容器持有（已 DeSpawn、不在当前地图），使用专门的容器感知有效性判断。
+	/// </summary>
+	public GenePreviewSnapshot GetFarmDeltaSnapshot(Pawn? pawn, IReadOnlyList<GeneDef>? removedGenes, IReadOnlyList<GeneDef>? addedGenes)
+	{
+		if (!IsValidFarmPawn(pawn) || pawn == null)
+		{
+			Invalidate();
+			return empty;
+		}
+
+		scratchFarmRemoved.Clear();
+		if (removedGenes != null)
+		{
+			for (int i = 0; i < removedGenes.Count; i++)
+			{
+				GeneDef? gene = removedGenes[i];
+				if (gene != null)
+				{
+					scratchFarmRemoved.Add(gene);
+				}
+			}
+		}
+		scratchFarmAdded.Clear();
+		if (addedGenes != null)
+		{
+			for (int i = 0; i < addedGenes.Count; i++)
+			{
+				GeneDef? gene = addedGenes[i];
+				if (gene != null)
+				{
+					scratchFarmAdded.Add(gene);
+				}
+			}
+		}
+		return GetFarmDeltaSnapshotCore(pawn);
+	}
+
+	/// <summary>
+	/// 基因农场预览目标有效性：允许当前地图上已生成的人物，或当前地图上某建筑 / 物品容器中持有的已 DeSpawn 人物（停滞仓占用者）。
+	/// </summary>
+	internal static bool IsValidFarmPawn(Pawn? pawn)
+	{
+		if (pawn == null || pawn.Destroyed || pawn.Dead || pawn.genes == null)
+		{
+			return false;
+		}
+		if (GeneAssemblerUtil.IsValidOnCurrentMap(pawn))
+		{
+			return true;
+		}
+		Map? currentMap = Find.CurrentMap;
+		if (currentMap == null)
+		{
+			return false;
+		}
+		IThingHolder? holder = pawn.ParentHolder;
+		for (int depth = 0; holder != null && depth < 8; depth++)
+		{
+			if (holder is Thing holderThing)
+			{
+				return !holderThing.Destroyed && holderThing.Spawned && holderThing.Map == currentMap;
+			}
+			holder = holder.ParentHolder;
+		}
+		return false;
+	}
+
+	private GenePreviewSnapshot GetFarmDeltaSnapshotCore(Pawn pawn)
+	{
+		int pawnFingerprint = PawnGeneFingerprintCached(pawn);
+		if (cachedSnapshot != null && cachedIsFarmDelta && cachedPawn == pawn && cachedPawnFingerprint == pawnFingerprint
+			&& GeneListEquals(cachedFarmRemoved, scratchFarmRemoved) && GeneListEquals(cachedFarmAdded, scratchFarmAdded))
+		{
+			return cachedSnapshot;
+		}
+
+		cachedSnapshot = null;
+		cachedPawn = pawn;
+		cachedPawnFingerprint = pawnFingerprint;
+		cachedIsFarmDelta = true;
+		cachedEmptySelectionClearsXenogenes = false;
+		cachedSelected.Clear();
+		cachedFarmRemoved.Clear();
+		cachedFarmRemoved.AddRange(scratchFarmRemoved);
+		cachedFarmAdded.Clear();
+		cachedFarmAdded.AddRange(scratchFarmAdded);
+
+		GeneSimulationResult sim = MetabolicCalculator.SimulateGeneFarmDelta(pawn, scratchFarmRemoved, scratchFarmAdded);
+		List<GeneSourceEntry> inputEntries = new(scratchFarmAdded.Count);
+		for (int i = 0; i < scratchFarmAdded.Count; i++)
+		{
+			GeneDef? added = scratchFarmAdded[i];
+			if (added != null)
+			{
+				inputEntries.Add(new GeneSourceEntry(added, GeneOrigin.Endogene));
+			}
+		}
+		cachedSnapshot = new GenePreviewSnapshot(pawn, sim, inputEntries);
+		return cachedSnapshot;
+	}
+
+	private static bool GeneListEquals(List<GeneDef> a, List<GeneDef> b)
+	{
+		if (a.Count != b.Count)
+		{
+			return false;
+		}
+		for (int i = 0; i < a.Count; i++)
+		{
+			if (!ReferenceEquals(a[i], b[i]))
+			{
+				return false;
+			}
+		}
+		return true;
+	}
+
 	private GenePreviewSnapshot GetSnapshotCore(Pawn pawn, bool emptySelectionClearsXenogenes)
 	{
 		int pawnFingerprint = PawnGeneFingerprintCached(pawn);
-		if (cachedSnapshot != null && cachedPawn == pawn && cachedPawnFingerprint == pawnFingerprint
+		if (cachedSnapshot != null && !cachedIsFarmDelta && cachedPawn == pawn && cachedPawnFingerprint == pawnFingerprint
 			&& cachedEmptySelectionClearsXenogenes == emptySelectionClearsXenogenes && SelectedEqualsCached())
 		{
 			return cachedSnapshot;
@@ -95,9 +225,12 @@ internal sealed class GenePreviewCache
 		cachedSnapshot = null;
 		cachedPawn = pawn;
 		cachedPawnFingerprint = pawnFingerprint;
+		cachedIsFarmDelta = false;
 		cachedEmptySelectionClearsXenogenes = emptySelectionClearsXenogenes;
 		cachedSelected.Clear();
 		cachedSelected.AddRange(scratchSelected);
+		cachedFarmRemoved.Clear();
+		cachedFarmAdded.Clear();
 		GeneSimulationResult sim = MetabolicCalculator.Simulate(pawn, scratchSelected, emptySelectionClearsXenogenes);
 		// 本次选中基因作为解析输入条目（异种来源，不带实例）：仅用于 Resolution.Duplicates 与来源信息。
 		List<GeneSourceEntry> inputEntries = new(scratchSelected.Count);
@@ -210,9 +343,14 @@ internal sealed class GenePreviewCache
 		cachedPawn = null;
 		cachedSnapshot = null;
 		cachedPawnFingerprint = 0;
+		cachedIsFarmDelta = false;
 		cachedEmptySelectionClearsXenogenes = false;
 		cachedSelected.Clear();
 		scratchSelected.Clear();
+		cachedFarmRemoved.Clear();
+		cachedFarmAdded.Clear();
+		scratchFarmRemoved.Clear();
+		scratchFarmAdded.Clear();
 		cachedFingerprintPawn = null;
 		cachedFingerprintFrame = -1;
 		cachedFingerprint = 0;
