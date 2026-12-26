@@ -144,7 +144,9 @@ internal static partial class BsCompat
 		Type? pawnExtType = AccessTools.TypeByName(PawnExtensionTypeName);
 		if (pawnExtType != null)
 		{
-			bsAssembly ??= pawnExtType.Assembly;
+			// 以 PawnExtension 实际所在程序集（BigAndSmall.dll）为准：FindBsAssembly 也可能先命中同模组的 BSXeno.dll，
+			// 若沿用会把诊断里的“BS 程序集”与类型清单指到错误程序集。
+			bsAssembly = pawnExtType.Assembly;
 		}
 		else if (bsAssembly == null)
 		{

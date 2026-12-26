@@ -170,6 +170,7 @@ internal static partial class AgCompat
 			if (type != null)
 			{
 				selfReplacingTypes.Add(type);
+				// 这批类型全部位于 AlphaGenes 命名空间，命中即说明 AG 已加载。
 				agAssembly ??= type.Assembly;
 			}
 		}
@@ -179,7 +180,16 @@ internal static partial class AgCompat
 			if (type != null)
 			{
 				conditionUnconfirmedTypes.Add(type);
-				agAssembly ??= type.Assembly;
+				// 按命名空间归属登记程序集：VEF.Genes.Gene_Shambler 属于 VEF，不能把 VEF 程序集登记成 AG 程序集
+				// （否则仅装 VEF、未装 AG 时 agAssembly 非空，会把 4 个 AlphaGenes 自我替换类型误报为缺失）。
+				if (IsAgTypeName(typeName))
+				{
+					agAssembly ??= type.Assembly;
+				}
+				else
+				{
+					vefAssembly ??= type.Assembly;
+				}
 			}
 		}
 
@@ -240,9 +250,16 @@ internal static partial class AgCompat
 			}
 		}
 
-		// 条件门禁基因：机械师 / 潜尸者 Active 覆写类型，逐个探测存在性；潜尸者属 VEF 程序集。
+		// 条件门禁基因：机械师（AG）/ 潜尸者（VEF）Active 覆写类型，逐个探测存在性。
+		// 所属 Mod 未安装（对应程序集未加载）时跳过该类型，不按缺失报错。
 		foreach (string typeName in ConditionUnconfirmedTypeNames)
 		{
+			bool isAgType = IsAgTypeName(typeName);
+			Assembly? ownerAssembly = isAgType ? agAssembly : vefAssembly;
+			if (ownerAssembly == null)
+			{
+				continue;
+			}
 			if (HasProbedType(conditionUnconfirmedTypes, typeName))
 			{
 				report.Pass();
@@ -251,13 +268,13 @@ internal static partial class AgCompat
 			{
 				report.Issue(FeatureConditionUnconfirmed, ImpactConditionUnconfirmed,
 					$"条件门禁基因类型未找到（{typeName}）");
-				if (typeName.StartsWith("AlphaGenes.", StringComparison.Ordinal))
+				if (isAgType)
 				{
-					report.DumpAgAssembly(agAssembly);
+					report.DumpAgAssembly(ownerAssembly);
 				}
 				else
 				{
-					report.DumpVefAssembly(vefAssembly);
+					report.DumpVefAssembly(ownerAssembly);
 				}
 			}
 		}
@@ -276,6 +293,12 @@ internal static partial class AgCompat
 		partHediffField = null;
 		selfReplacingTypes.Clear();
 		conditionUnconfirmedTypes.Clear();
+	}
+
+	/// <summary>类型全名是否属于 AlphaGenes 程序集（区别于同层兼容探测的 VEF 类型）。</summary>
+	private static bool IsAgTypeName(string typeName)
+	{
+		return typeName.StartsWith("AlphaGenes.", StringComparison.Ordinal);
 	}
 
 	/// <summary>已探测类型集合中是否含指定全限定名（按 Ordinal 比较 FullName）。</summary>
