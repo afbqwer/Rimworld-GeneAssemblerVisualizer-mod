@@ -6,10 +6,10 @@
   <Asq_Settings_SelectedPacksOpenDesc>记住装配器页脚“已选基因包”面板的展开状态：已选基因包大于 0 时按该状态自动展开或收起；已选为 0 时按钮与面板仍保持隐藏。</Asq_Settings_SelectedPacksOpenDesc>
   <Asq_Settings_Section_Interface>界面与窗口</Asq_Settings_Section_Interface>
   <Asq_Settings_Section_Library>基因库与搜索</Asq_Settings_Section_Library>
+  <Asq_Settings_Section_Controls>滚动与列表</Asq_Settings_Section_Controls>
   <Asq_Settings_FullGenepackName>基因组使用全名</Asq_Settings_FullGenepackName>
   <Asq_Settings_FullGenepackNameDesc>此选项会改变原版行为：开启后，游戏中所有新生成的基因组（包括原版事件、交易与其他模组产生的）在生成时都会以其中前 3 个基因的全名拼接命名（如“基因A + 基因B + 基因C”），超出的基因以 +N 省略（如“+2”），名字会随存档保存，原版与其他模组界面同样显示该名字；关闭时沿用原版随机名称。已存在的基因组不会追溯改名，沙盒伪包与模板名称不受影响。</Asq_Settings_FullGenepackNameDesc>
   <Asq_Settings_Section_VanillaBehavior>原版行为改动</Asq_Settings_Section_VanillaBehavior>
-  <Asq_Settings_VanillaBehaviorNote>以下选项会改变原版游戏行为，对所有存档生效，请确认后再开启；不受“恢复默认设置”影响。</Asq_Settings_VanillaBehaviorNote>
   <Asq_Settings_Section_MiniIcons>迷你基因图标</Asq_Settings_Section_MiniIcons>
   <Asq_Settings_Section_Templates>模板选择器</Asq_Settings_Section_Templates>
   <Asq_Settings_Section_Debug>开发者选项</Asq_Settings_Section_Debug>

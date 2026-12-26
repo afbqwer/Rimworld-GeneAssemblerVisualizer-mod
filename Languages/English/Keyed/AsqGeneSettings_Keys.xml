@@ -6,10 +6,10 @@
   <Asq_Settings_SelectedPacksOpenDesc>Remember whether the selected genepacks panel above the assembler footer is expanded: while any genepacks are selected it opens or stays collapsed according to this preference; with nothing selected the button and panel stay hidden.</Asq_Settings_SelectedPacksOpenDesc>
   <Asq_Settings_Section_Interface>Interface and window</Asq_Settings_Section_Interface>
   <Asq_Settings_Section_Library>Gene library and search</Asq_Settings_Section_Library>
+  <Asq_Settings_Section_Controls>Scrolling and lists</Asq_Settings_Section_Controls>
   <Asq_Settings_FullGenepackName>Use full genepack names</Asq_Settings_FullGenepackName>
   <Asq_Settings_FullGenepackNameDesc>This option changes vanilla behavior: when enabled, every newly generated genepack in the game (including those from vanilla events, trade, and other mods) is named at generation time after its first 3 genes using full gene names (for example "Gene A + Gene B + Gene C"), with any remaining genes summarized as +N (for example "+2"); that name is saved with the game and shown by vanilla and other mod UIs as well; when disabled, vanilla generated names are used. Existing genepacks are not renamed retroactively, and sandbox pseudo packs and template names are unaffected.</Asq_Settings_FullGenepackNameDesc>
   <Asq_Settings_Section_VanillaBehavior>Vanilla behavior changes</Asq_Settings_Section_VanillaBehavior>
-  <Asq_Settings_VanillaBehaviorNote>The options below change vanilla game behavior and apply to all saves; enable them deliberately. They are not affected by "Restore defaults".</Asq_Settings_VanillaBehaviorNote>
   <Asq_Settings_Section_MiniIcons>Mini gene icons</Asq_Settings_Section_MiniIcons>
   <Asq_Settings_Section_Templates>Template picker</Asq_Settings_Section_Templates>
   <Asq_Settings_Section_Debug>Developer options</Asq_Settings_Section_Debug>

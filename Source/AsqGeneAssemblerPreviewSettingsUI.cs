@@ -101,6 +101,7 @@ public static class AsqGeneAssemblerPreviewSettingsUI
 		right.Begin(rightRect);
 		try
 		{
+			DrawControlsSection(right);
 			DrawMiniIconSection(right);
 			DrawTemplateSection(right);
 			DrawVanillaBehaviorSection(right);
@@ -135,7 +136,6 @@ public static class AsqGeneAssemblerPreviewSettingsUI
 		DrawToggle(listing, "Asq_Appearance_QuickPreview", "Asq_Appearance_QuickPreviewTip", ref AsqGeneAssemblerPreviewSettings.appearanceQuickPreview);
 		DrawToggle(listing, "Asq_Settings_SelectedPacksOpen", "Asq_Settings_SelectedPacksOpenDesc", ref AsqGeneAssemblerPreviewSettings.selectionDrawerOpen);
 		DrawPreviewWidthSlider(listing);
-		DrawScrollSpeedSlider(listing);
 		DrawWindowSizeRow(listing);
 		DrawPreviewSectionOrderRow(listing);
 		DrawCollapsedSectionsRow(listing);
@@ -149,6 +149,12 @@ public static class AsqGeneAssemblerPreviewSettingsUI
 		DrawToggle(listing, "Asq_Toolbar_CompactLibrary", "Asq_Toolbar_CompactLibraryDesc", ref AsqGeneAssemblerPreviewSettings.compactLibrary);
 		DrawToggle(listing, "Asq_Toolbar_UngroupedLibrary", "Asq_Toolbar_UngroupedLibraryDesc", ref AsqGeneAssemblerPreviewSettings.ungroupedLibrary);
 		DrawToggle(listing, "Asq_Toolbar_SearchFilterOnly", "Asq_Toolbar_SearchFilterOnlyDesc", ref AsqGeneAssemblerPreviewSettings.searchFilterOnly);
+	}
+
+	private static void DrawControlsSection(Listing_Standard listing)
+	{
+		DrawSectionHeader(listing, "Asq_Settings_Section_Controls");
+		DrawScrollSpeedSlider(listing);
 	}
 
 	private static void DrawMiniIconSection(Listing_Standard listing)
@@ -172,22 +178,7 @@ public static class AsqGeneAssemblerPreviewSettingsUI
 	private static void DrawVanillaBehaviorSection(Listing_Standard listing)
 	{
 		DrawSectionHeader(listing, "Asq_Settings_Section_VanillaBehavior");
-		DrawWarningNote(listing, "Asq_Settings_VanillaBehaviorNote");
 		DrawToggle(listing, "Asq_Settings_FullGenepackName", "Asq_Settings_FullGenepackNameDesc", ref AsqGeneAssemblerPreviewSettings.fullGenepackName);
-	}
-
-	private static void DrawWarningNote(Listing_Standard listing, string labelKey)
-	{
-		float width = listing.ColumnWidth - RowIndent - RightPadding;
-		string text = labelKey.Translate();
-		Rect rect = listing.GetRect(Text.CalcHeight(text, width));
-		rect.xMin += RowIndent;
-		rect.xMax -= RightPadding;
-		Color oldColor = GUI.color;
-		GUI.color = new Color(1f, 0.86f, 0.55f);
-		Widgets.Label(rect, text);
-		GUI.color = oldColor;
-		listing.Gap(RowSpacing);
 	}
 
 	private static void DrawDebugSection(Listing_Standard listing)
