@@ -85,6 +85,7 @@ internal sealed class GeneAssemblerPreviewGameComponent : GameComponent
 		BsCompat.ClearCaches();
 		WvcCompat.ClearCaches();
 		AgCompat.ClearCaches();
+		FaCompat.ClearCaches();
 	}
 
 	/// <summary>

@@ -173,6 +173,8 @@ internal static partial class FaCompat
 			catch (Exception ex)
 			{
 				available = false;
+				// 探测失败后停止重试，避免每次预览刷新都重新扫描程序集与类型（日志由 ErrorOnce 抑制但开销不会）。
+				resolved = true;
 				Log.ErrorOnce("[AsqGeneAssemblerPreview] FA 兼容初始化失败，按未安装 FacialAnimation 处理：\n" + ex, 0x5A1700F3);
 			}
 		}
@@ -187,12 +189,21 @@ internal static partial class FaCompat
 		{
 			faAssembly ??= controllerInterface.Assembly;
 		}
+		resolvedFaAssembly = faAssembly;
 		if (faAssembly == null)
 		{
 			// 未安装 FacialAnimation：保持静默，所有接口退化为空操作。
 			return;
 		}
 		available = true;
+		try
+		{
+			narrowDirtyVerified = faAssembly.ManifestModule.ModuleVersionId == VerifiedFaModuleVersionId;
+		}
+		catch
+		{
+			narrowDirtyVerified = false;
+		}
 		FaDiagnosticReport report = new();
 
 		Type? faceTypeDef = AccessTools.TypeByName(FaceTypeDefTypeName) ?? faAssembly.GetType(FaceTypeDefTypeName);
@@ -257,7 +268,6 @@ internal static partial class FaCompat
 			PropertyInfo? faceTypeProperty = ProbeFaceTypeProperty(controller, faceTypeDef, report);
 			if (faceTypeProperty != null)
 			{
-				report.Pass();
 				if (ProbeFaceColorProperty(controller, report))
 				{
 					report.Pass();

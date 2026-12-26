@@ -58,7 +58,10 @@ internal static class PreviewAppearanceShadowPawn
 			ReplaceGenes(shadow, source.genes, simGenes.Endogenes, simGenes.Xenogenes);
 			// FA：先复制角色自定义脸型 / 眼色，再按模拟基因重算基因脸型并重建贴图（套用 / 解除 EyeballColorDef 眼色）。
 			FaCompat.CopyFromSource(source, shadow);
-			FaCompat.NotifyGenesChanged(shadow);
+			if (!FaCompat.NotifyGenesChanged(shadow, source))
+			{
+				FaCompat.ResetForeignFaceTypes(shadow);
+			}
 			return shadow;
 		}
 		finally
@@ -76,11 +79,13 @@ internal static class PreviewAppearanceShadowPawn
 			ApplyAppearance(shadow, after);
 			// HAR：复用影子时重新从真实 Pawn 复制 AlienComp 渲染状态，避免上一轮影子渲染写入的变体 / 配色残留，再同步通道。
 			HarCompat.CopyAlienState(source, shadow);
+			// FA 基因快判需要以影子上一轮实际基因为基准（上一轮渲染可能已改变脸型 / 眼色贴图），必须在替换基因前捕获。
+			FaCompat.GeneState? previousFaState = FaCompat.CaptureGeneState(shadow);
 			ReplaceGenes(shadow, source?.genes, simGenes.Endogenes, simGenes.Xenogenes);
 			HarCompat.SyncAlienChannels(shadow, after);
 			// FA：重同步真实角色保存的脸型 / 眼色，消除上一轮渲染或基因脸型留下的残留，再按模拟基因触发重算。
 			FaCompat.CopyFromSource(source, shadow);
-			if (!FaCompat.NotifyGenesChanged(shadow))
+			if (!FaCompat.NotifyGenesChanged(shadow, previousFaState))
 			{
 				FaCompat.ResetForeignFaceTypes(shadow);
 			}
@@ -495,19 +500,29 @@ internal static class PreviewAppearanceShadowPawn
 	/// </summary>
 	public static RenderTexture? GetPortrait(Pawn pawn, Vector2 size, Rot4 rotation)
 	{
-		return PortraitsCache.Get(
-			pawn,
-			size,
-			rotation,
-			PortraitCameraOffset,
-			PortraitCameraZoom,
-			supersample: true,
-			compensateForUIScale: true,
-			renderHeadgear: false,
-			renderClothes: false,
-			overrideApparelColors: null,
-			overrideHairColor: null,
-			stylingStation: true,
-			healthStateOverride: PawnHealthState.Mobile);
+		// 渲染阶段可能触发 FA 的延迟逻辑（首次初始化或基因脸型重选时 SetRandomFaceType / 随机眼色会抽取全局 Rand），
+		// 与影子创建阶段一样用固定种子隔离并还原全局 Rand 流，避免预览操作影响游戏随机序列。
+		Rand.PushState(ShadowSeed);
+		try
+		{
+			return PortraitsCache.Get(
+				pawn,
+				size,
+				rotation,
+				PortraitCameraOffset,
+				PortraitCameraZoom,
+				supersample: true,
+				compensateForUIScale: true,
+				renderHeadgear: false,
+				renderClothes: false,
+				overrideApparelColors: null,
+				overrideHairColor: null,
+				stylingStation: true,
+				healthStateOverride: PawnHealthState.Mobile);
+		}
+		finally
+		{
+			Rand.PopState();
+		}
 	}
 }
