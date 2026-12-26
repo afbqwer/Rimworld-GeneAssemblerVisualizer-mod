@@ -153,9 +153,9 @@ internal sealed class GenePreviewCache
 		IThingHolder? holder = pawn.ParentHolder;
 		for (int depth = 0; holder != null && depth < 8; depth++)
 		{
-			if (holder is Thing holderThing)
+			if (holder is Thing holderThing && !holderThing.Destroyed && holderThing.Spawned && holderThing.Map == currentMap)
 			{
-				return !holderThing.Destroyed && holderThing.Spawned && holderThing.Map == currentMap;
+				return true;
 			}
 			holder = holder.ParentHolder;
 		}

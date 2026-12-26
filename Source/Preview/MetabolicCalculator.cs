@@ -133,6 +133,10 @@ public static class MetabolicCalculator
 				{
 					tracker.RemoveGene(found);
 				}
+				else if (!result.MissingRemovedGenes.Contains(def))
+				{
+					result.MissingRemovedGenes.Add(def);
+				}
 			}
 		}
 
@@ -148,10 +152,10 @@ public static class MetabolicCalculator
 				}
 				if (addedSet.Add(def))
 				{
-					// 页脚复杂度沿用“本次加入基因”的口径，只记录每个基因一次。
+					// 页脚复杂度沿用“本次加入基因”的口径，只记录每个基因一次；重复项不再重复调用 AddGene，避免被误记为“已拥有而跳过”。
 					result.XenogermGenes.Add(def);
+					tracker.AddGene(def, xenogene: false);
 				}
-				tracker.AddGene(def, xenogene: false);
 			}
 		}
 

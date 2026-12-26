@@ -54,6 +54,9 @@ public class MockGeneTracker
 	/// <summary>本次模拟中被种族基因限制（HAR CanHaveGene）拒绝、未能加入的基因（按首次出现去重）。</summary>
 	public readonly List<GeneDef> RejectedGenes = new();
 
+	/// <summary>基因重建时因目标已拥有同名系谱基因而被原版 HasEndogene 去重跳过的基因（按首次出现去重）。</summary>
+	public readonly HashSet<GeneDef> SkippedExistingEndogenes = new();
+
 	private List<Gene> xenogenes = new();
 
 	private List<Gene> endogenes = new();
@@ -142,6 +145,7 @@ public class MockGeneTracker
 		RandomChoices.Clear();
 		Operations.Clear();
 		RejectedGenes.Clear();
+		SkippedExistingEndogenes.Clear();
 		Pawn_GeneTracker? tracker = source?.genes;
 		if (tracker == null)
 		{
@@ -269,6 +273,7 @@ public class MockGeneTracker
 		// 原版 AddGene(GeneDef, bool) 顺序：先查系谱重复（HasEndogene），再 MakeGene → 私有 AddGene（HAR 前缀挂在这里）。
 		if (!xenogene && HasEndogene(geneDef))
 		{
+			SkippedExistingEndogenes.Add(geneDef);
 			return null;
 		}
 		// HAR：镜像 Pawn_GeneTracker.AddGene 前缀 RaceRestrictionSettings.CanHaveGene 的种族基因限制。
@@ -313,12 +318,13 @@ public class MockGeneTracker
 		{
 			return;
 		}
-		bool removedXenogene = xenogenes.Remove(gene);
-		if (!removedXenogene)
+		bool removed = xenogenes.Remove(gene);
+		bool removedFromXenogene = removed;
+		if (!removed)
 		{
-			removedXenogene = endogenes.Remove(gene);
+			removed = endogenes.Remove(gene);
 		}
-		if (!removedXenogene)
+		if (!removed)
 		{
 			return;
 		}
@@ -327,7 +333,7 @@ public class MockGeneTracker
 		{
 			CheckForOverrides();
 		}
-		Operations.Add(new GeneOperation(GeneOperationKind.Remove, gene, removedXenogene));
+		Operations.Add(new GeneOperation(GeneOperationKind.Remove, gene, removedFromXenogene));
 		NotifyGenesChanged(gene.def);
 	}
 

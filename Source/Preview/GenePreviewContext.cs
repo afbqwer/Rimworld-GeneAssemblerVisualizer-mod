@@ -17,7 +17,7 @@ internal enum GenePreviewMode
 	GenesTab,
 	/// <summary>沙盒导入窗口的只读汇总入口：不绑定 Pawn，也不按目标种族过滤 HAR。</summary>
 	SandboxImportSummary,
-	/// <summary>DMSSR 基因农场操作预览：可对目标 Pawn 做“移除基因 / 追加系谱基因”的增量模拟，或按植入语义预览产出基因集。</summary>
+	/// <summary>DMSSR 基因农场操作预览：对目标 Pawn 做“移除基因 / 追加系谱基因”的增量模拟。</summary>
 	GeneFarm
 }
 
@@ -108,6 +108,9 @@ internal sealed class GenePreviewContext
 	/// <summary>基因农场操作预览：本次将被移除的基因（基因窃取）。</summary>
 	public IReadOnlyList<GeneDef> FarmRemovedGenes = Array.Empty<GeneDef>();
 
+	/// <summary>与 <see cref="FarmRemovedGenes"/> 对齐：每枚待移除基因在目标身上的实际归属（系谱 / 异种）。</summary>
+	public IReadOnlyList<GeneOrigin> FarmRemovedOrigins = Array.Empty<GeneOrigin>();
+
 	/// <summary>基因农场操作预览：本次将追加为系谱基因的基因（基因重建）。</summary>
 	public IReadOnlyList<GeneDef> FarmAddedGenes = Array.Empty<GeneDef>();
 
@@ -145,6 +148,7 @@ internal sealed class GenePreviewContext
 	{
 		List<GeneDef> removed = CopyNonNull(removedGenes);
 		List<GeneDef> added = CopyNonNull(addedGenes);
+		List<GeneOrigin> removedOrigins = ResolveRemovedOrigins(pawn, removed);
 		return new GenePreviewContext
 		{
 			Pawn = pawn,
@@ -152,12 +156,38 @@ internal sealed class GenePreviewContext
 			Selection = SelectionSummaryBuilder.FromGenes(added),
 			IncomingGenes = added,
 			FarmRemovedGenes = removed,
+			FarmRemovedOrigins = removedOrigins,
 			FarmAddedGenes = added,
 			SummarySources = GeneSourceEntry.FromGenes(added, GeneOrigin.Endogene),
 			SnapshotProvider = snapshotProvider,
 			ShowPawnHeader = false,
 			ShowPreviewToolbar = false
 		};
+	}
+
+	/// <summary>按原版 GenesListForReading 顺序（异种在前、系谱在后）解析每枚待移除基因第一枚同名基因的实际归属。</summary>
+	private static List<GeneOrigin> ResolveRemovedOrigins(Pawn? pawn, List<GeneDef> removed)
+	{
+		List<GeneOrigin> origins = new(removed.Count);
+		List<Gene>? xenogenes = pawn?.genes?.Xenogenes;
+		for (int i = 0; i < removed.Count; i++)
+		{
+			GeneDef def = removed[i];
+			bool isXenogene = false;
+			if (xenogenes != null)
+			{
+				for (int j = 0; j < xenogenes.Count; j++)
+				{
+					if (xenogenes[j]?.def == def)
+					{
+						isXenogene = true;
+						break;
+					}
+				}
+			}
+			origins.Add(isXenogene ? GeneOrigin.Xenogene : GeneOrigin.Endogene);
+		}
+		return origins;
 	}
 
 	private static List<GeneDef> CopyNonNull(IReadOnlyList<GeneDef>? genes)

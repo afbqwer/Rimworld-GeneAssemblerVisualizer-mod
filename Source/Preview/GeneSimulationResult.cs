@@ -49,6 +49,12 @@ public class GeneSimulationResult
 	/// <summary>本次模拟中被目标种族基因限制（HAR CanHaveGene）拒绝、未能加入的基因（按首次出现去重）。</summary>
 	public List<GeneDef> RejectedGenes => Genes.RejectedGenes;
 
+	/// <summary>基因重建时因目标已有同名系谱基因而被 AddGene 去重跳过的基因。</summary>
+	public HashSet<GeneDef> SkippedExistingEndogenes => Genes.SkippedExistingEndogenes;
+
+	/// <summary>基因窃取时目标人物身上已经不存在、因而无法移除的所选基因（按首次出现去重）。</summary>
+	public readonly List<GeneDef> MissingRemovedGenes = new();
+
 	/// <summary>
 	/// 本次胚芽基因中排除被抑制基因（AG 自我替换 / 条件未确认 / BS 前置未满足）后的清单，
 	/// 供复杂度 / 胶囊聚合使用，口径与汇总面板（<see cref="GeneSetResolution.Complexity"/>）一致。

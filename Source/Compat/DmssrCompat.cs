@@ -66,8 +66,6 @@ internal static partial class DmssrCompat
 
 	private const string RebuildWindowTypeName = "DMSSR.Gene.Window_DMSGeneRebuildSetup";
 
-	private const string CompTypeName = "DMSSR.Gene.Comp_DMSGeneFarmOperations";
-
 	private static readonly object SyncRoot = new();
 
 	private static volatile bool resolved;
@@ -81,8 +79,6 @@ internal static partial class DmssrCompat
 	private static Type? operationWindowType;
 
 	private static Type? rebuildWindowType;
-
-	private static Type? compType;
 
 	private static FieldInfo? opCompField;
 
@@ -203,7 +199,6 @@ internal static partial class DmssrCompat
 		List<string> missing = new();
 		operationWindowType = dmssrAssembly.GetType(OperationWindowTypeName, throwOnError: false);
 		rebuildWindowType = dmssrAssembly.GetType(RebuildWindowTypeName, throwOnError: false);
-		compType = dmssrAssembly.GetType(CompTypeName, throwOnError: false);
 		if (operationWindowType == null)
 		{
 			missing.Add("类型缺失：" + OperationWindowTypeName);
@@ -407,6 +402,11 @@ internal static partial class DmssrCompat
 		{
 			return;
 		}
+		// 必需的报告字段缺失（DMSSR 结构变化）时不显示 0 值指标，避免把“读不到”误报成 0%。
+		if (reportSuccessChanceField == null || reportExpressivityField == null || reportCompatibilityField == null)
+		{
+			return;
+		}
 		try
 		{
 			info.SuccessChance = ReadFloat(reportSuccessChanceField, report);
@@ -482,5 +482,7 @@ internal static partial class DmssrCompat
 				into.Add(pawn);
 			}
 		}
+		// DMSSR 的 selectedTargets 是 HashSet，枚举顺序不稳定；冻结时按 ThingID 排序，保证预览目标列表顺序固定。
+		into.Sort((a, b) => a.thingIDNumber.CompareTo(b.thingIDNumber));
 	}
 }

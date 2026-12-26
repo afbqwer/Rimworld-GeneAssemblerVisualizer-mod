@@ -661,10 +661,12 @@
   <Asq_Gdc_EmptyCollection>No collectable genes.</Asq_Gdc_EmptyCollection>
   <Asq_Gdc_NoMatch>No genes match your search.</Asq_Gdc_NoMatch>
 <Asq_GeneFarm_PreviewButton>Preview</Asq_GeneFarm_PreviewButton>
-  <Asq_GeneFarm_PreviewButtonTip>Read-only preview of how this gene farm operation changes the target's genes, or of the successfully produced gene set. Nothing is executed and no game state is modified.</Asq_GeneFarm_PreviewButtonTip>
+  <Asq_GeneFarm_PreviewButtonTip>Read-only preview of how this gene theft or gene rebuild changes the target's genes. Nothing is executed and no game state is modified.</Asq_GeneFarm_PreviewButtonTip>
   <Asq_GeneFarm_PreviewTitle>Gene Farm Operation Preview</Asq_GeneFarm_PreviewTitle>
   <Asq_GeneFarm_SourceClosedTitle>Source window closed</Asq_GeneFarm_SourceClosedTitle>
   <Asq_GeneFarm_SourceClosedDesc>Close this preview and reopen the DMSSR operation window.</Asq_GeneFarm_SourceClosedDesc>
+  <Asq_GeneFarm_SourceUnreadableTitle>Source window temporarily unreadable</Asq_GeneFarm_SourceUnreadableTitle>
+  <Asq_GeneFarm_SourceUnreadableDesc>The DMSSR window is still open, but its selection cannot be read right now. Please wait, or close this preview and reopen the DMSSR window.</Asq_GeneFarm_SourceUnreadableDesc>
   <Asq_GeneFarm_Op_Theft>Gene Theft</Asq_GeneFarm_Op_Theft>
   <Asq_GeneFarm_Op_Rebuild>Gene Rebuild</Asq_GeneFarm_Op_Rebuild>
   <Asq_GeneFarm_Op_None>Gene Farm Operation</Asq_GeneFarm_Op_None>
@@ -678,7 +680,10 @@
   <Asq_GeneFarm_PostXenogerm>Simulated xenogerm genes ({0})</Asq_GeneFarm_PostXenogerm>
   <Asq_GeneFarm_GenesSection>Gene changes in this operation</Asq_GeneFarm_GenesSection>
   <Asq_GeneFarm_RemovedTip>This operation removes this gene from the target.</Asq_GeneFarm_RemovedTip>
+  <Asq_GeneFarm_NotOnTargetTip>The target no longer has this gene, so this theft cannot remove it.</Asq_GeneFarm_NotOnTargetTip>
   <Asq_GeneFarm_AddedTip>This operation adds this gene as a germline gene.</Asq_GeneFarm_AddedTip>
+  <Asq_GeneFarm_AlreadyOwnedTip>The target already has this germline gene, so this rebuild skips it.</Asq_GeneFarm_AlreadyOwnedTip>
+  <Asq_GeneFarm_RejectedTip>The target's race cannot accept this gene, so this rebuild rejects it.</Asq_GeneFarm_RejectedTip>
   <Asq_GeneFarm_Section_Target>Target</Asq_GeneFarm_Section_Target>
   <Asq_GeneFarm_Section_Input>Operation input</Asq_GeneFarm_Section_Input>
   <Asq_GeneFarm_Section_Indicators>Operation metrics</Asq_GeneFarm_Section_Indicators>

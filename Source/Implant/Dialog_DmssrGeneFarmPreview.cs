@@ -10,7 +10,7 @@ namespace AsqGeneAssemblerPreview;
 /// DMSSR 基因窃取 / 基因重建的只读预览窗口：
 /// - 基因窃取（Theft）：对目标人物按 DMSSR 顺序移除所选基因后的增量预览；
 /// - 基因重建（Rebuild）：对所选目标人物追加输入系谱基因后的增量预览（可切换预览某个已选目标）。
-/// 不掷骰、不调用任何 DMSSR 操作或写入游戏状态；每帧读取来源窗口的最新选择。
+/// 不掷骰、不调用任何 DMSSR 操作或写入游戏状态；打开后首次成功读取即冻结来源窗口选择。
 /// </summary>
 internal sealed class Dialog_DmssrGeneFarmPreview : Window
 {
@@ -53,6 +53,10 @@ internal sealed class Dialog_DmssrGeneFarmPreview : Window
 
 	private bool sourceValid;
 
+	private bool sourceWindowClosed;
+
+	private Vector2 leftScroll;
+
 	private bool loggedDrawError;
 
 	public override Vector2 InitialSize
@@ -92,7 +96,7 @@ internal sealed class Dialog_DmssrGeneFarmPreview : Window
 			return;
 		}
 		WindowStack? stack = Find.WindowStack;
-		if (stack == null || stack.WindowOfType<Dialog_DmssrGeneFarmPreview>() != null)
+		if (stack == null || !stack.IsOpen(sourceWindow) || !stack.GetsInput(sourceWindow) || stack.WindowOfType<Dialog_DmssrGeneFarmPreview>() != null)
 		{
 			return;
 		}
@@ -153,7 +157,9 @@ internal sealed class Dialog_DmssrGeneFarmPreview : Window
 		{
 			Rect msgRect = new(inRect.xMin, top, inRect.width, inRect.yMax - top);
 			Widgets.DrawMenuSection(msgRect);
-			GeneAssemblerDrawUtil.DrawCenteredMessage(msgRect, "Asq_GeneFarm_SourceClosedTitle".Translate(), "Asq_GeneFarm_SourceClosedDesc".Translate());
+			GeneAssemblerDrawUtil.DrawCenteredMessage(msgRect,
+				(sourceWindowClosed ? "Asq_GeneFarm_SourceClosedTitle" : "Asq_GeneFarm_SourceUnreadableTitle").Translate(),
+				(sourceWindowClosed ? "Asq_GeneFarm_SourceClosedDesc" : "Asq_GeneFarm_SourceUnreadableDesc").Translate());
 			return;
 		}
 
@@ -180,12 +186,18 @@ internal sealed class Dialog_DmssrGeneFarmPreview : Window
 		WindowStack? stack = Find.WindowStack;
 		if (stack == null || !stack.IsOpen(sourceWindow))
 		{
+			sourceWindowClosed = true;
 			sourceValid = false;
 			return;
 		}
+		sourceWindowClosed = false;
 		if (sourceFrozen)
 		{
-			// 打开时已冻结来源选择：不再每帧反射读取，只在窗口被外部关闭时兜底提示。
+			// 打开时已冻结来源选择：不再每帧反射读取，只做轻量目标有效性维护（不触碰来源窗口）。
+			if (sourceIsRebuild)
+			{
+				ValidateRebuildTarget();
+			}
 			return;
 		}
 		bool ok = sourceIsRebuild
@@ -235,7 +247,8 @@ internal sealed class Dialog_DmssrGeneFarmPreview : Window
 			return key;
 		}
 		key = Gen.HashCombine(key, (int)opInfo.Operation);
-		key = Gen.HashCombine(key, opInfo.TheftTarget?.thingIDNumber ?? -1);
+		Pawn? theftTarget = opInfo.TheftTarget;
+		key = Gen.HashCombine(key, theftTarget != null && GenePreviewCache.IsValidFarmPawn(theftTarget) ? theftTarget.thingIDNumber : -1);
 		key = Gen.HashCombine(key, HashGenes(opInfo.SelectedTargetGenes));
 		return key;
 	}
@@ -315,96 +328,204 @@ internal sealed class Dialog_DmssrGeneFarmPreview : Window
 	{
 		Widgets.DrawMenuSection(rect);
 		Rect inner = rect.ContractedBy(8f);
-		float width = inner.width;
-		float y = inner.yMin;
-		DmssrGeneOperation op = sourceIsRebuild ? DmssrGeneOperation.Rebuild : opInfo.Operation;
-
-		Text.Font = GameFont.Medium;
-		Widgets.Label(new Rect(inner.xMin, y, width, 26f), OperationLabel(op).Truncate(width));
-		Text.Font = GameFont.Small;
-		y += 28f;
-		y = DrawWrappedNote(inner.xMin, y, width, OperationDesc(op), GeneAssemblerDrawUtil.SubtleGray, 6f);
-
-		if (sourceIsRebuild)
+		float width = Mathf.Max(60f, inner.width - 18f);
+		float contentHeight = Mathf.Max(inner.height, MeasureLeftPanelHeight(width) + 4f);
+		Rect viewRect = new(inner.xMin, inner.yMin, inner.width, inner.height);
+		Rect contentRect = new(0f, 0f, width, contentHeight);
+		Widgets.BeginScrollView(viewRect, ref leftScroll, contentRect);
+		try
 		{
-			y = DrawSectionTitle(inner.xMin, y, width, "Asq_GeneFarm_TargetListTitle".Translate());
-			if (rbInfo.SelectedTargets.Count == 0)
+			float x = 0f;
+			float y = 0f;
+			DmssrGeneOperation op = sourceIsRebuild ? DmssrGeneOperation.Rebuild : opInfo.Operation;
+
+			Text.Font = GameFont.Medium;
+			Widgets.Label(new Rect(x, y, width, 26f), OperationLabel(op).Truncate(width));
+			Text.Font = GameFont.Small;
+			y += 28f;
+			y = DrawWrappedNote(x, y, width, OperationDesc(op), GeneAssemblerDrawUtil.SubtleGray, 6f);
+
+			if (sourceIsRebuild)
 			{
-				Text.Font = GameFont.Tiny;
-				y = DrawWrappedNote(inner.xMin, y, width, "Asq_GeneFarm_NoTarget".Translate(), GeneAssemblerDrawUtil.SubtleGray, 6f);
-				Text.Font = GameFont.Small;
-			}
-			else
-			{
-				int shown = 0;
-				for (int i = 0; i < rbInfo.SelectedTargets.Count; i++)
+				y = DrawSectionTitle(x, y, width, "Asq_GeneFarm_TargetListTitle".Translate());
+				int validTargets = CountValidRebuildTargets();
+				if (rbInfo.SelectedTargets.Count == 0)
 				{
-					Pawn pawn = rbInfo.SelectedTargets[i];
-					if (!GenePreviewCache.IsValidFarmPawn(pawn))
+					Text.Font = GameFont.Tiny;
+					y = DrawWrappedNote(x, y, width, "Asq_GeneFarm_NoTarget".Translate(), GeneAssemblerDrawUtil.SubtleGray, 6f);
+					Text.Font = GameFont.Small;
+				}
+				else
+				{
+					int shown = 0;
+					for (int i = 0; i < rbInfo.SelectedTargets.Count; i++)
 					{
-						continue;
+						Pawn pawn = rbInfo.SelectedTargets[i];
+						if (!GenePreviewCache.IsValidFarmPawn(pawn))
+						{
+							continue;
+						}
+						if (shown >= MaxRebuildTargetButtons)
+						{
+							Text.Font = GameFont.Tiny;
+							y = DrawWrappedNote(x, y, width,
+								"Asq_GeneFarm_MoreTargets".Translate(validTargets - shown),
+								GeneAssemblerDrawUtil.SubtleGray, 4f);
+							Text.Font = GameFont.Small;
+							break;
+						}
+						bool selected = ReferenceEquals(pawn, rebuildPreviewTarget);
+						string label = (selected ? "▶ " : string.Empty) + pawn.LabelShortCap.ToString();
+						if (Widgets.ButtonText(new Rect(x, y, width, 26f), label.Truncate(width - 12f)))
+						{
+							rebuildPreviewTarget = pawn;
+						}
+						y += 29f;
+						shown++;
 					}
-					if (shown >= MaxRebuildTargetButtons)
-					{
-						Text.Font = GameFont.Tiny;
-						y = DrawWrappedNote(inner.xMin, y, width,
-							"Asq_GeneFarm_MoreTargets".Translate(rbInfo.SelectedTargets.Count - shown),
-							GeneAssemblerDrawUtil.SubtleGray, 4f);
-						Text.Font = GameFont.Small;
-						break;
-					}
-					bool selected = ReferenceEquals(pawn, rebuildPreviewTarget);
-					string label = (selected ? "▶ " : string.Empty) + pawn.LabelShortCap.ToString();
-					if (Widgets.ButtonText(new Rect(inner.xMin, y, width, 26f), label.Truncate(width - 12f)))
-					{
-						rebuildPreviewTarget = pawn;
-					}
-					y += 29f;
-					shown++;
+				}
+				y += 2f;
+				y = DrawSectionTitle(x, y, width, "Asq_GeneFarm_Section_Input".Translate());
+				y = DrawWrappedNote(x, y, width,
+					"Asq_GeneFarm_Summary_Rebuild".Translate(rbInfo.InputGenes.Count, rbInfo.SelectedTargets.Count),
+					Color.white, 6f);
+			}
+			else if (opInfo.Operation == DmssrGeneOperation.Theft)
+			{
+				Pawn? target = opInfo.TheftTarget;
+				y = DrawSectionTitle(x, y, width, "Asq_GeneFarm_Section_Target".Translate());
+				if (target != null)
+				{
+					string xenotype = target.genes?.XenotypeLabelCap ?? Translator.Translate("Unknown").CapitalizeFirst();
+					y = DrawWrappedNote(x, y, width,
+						"Asq_GeneFarm_TargetLine".Translate(target.LabelShortCap, xenotype),
+						Color.white, 4f);
+				}
+				else
+				{
+					Text.Font = GameFont.Tiny;
+					y = DrawWrappedNote(x, y, width, "Asq_GeneFarm_NoTarget".Translate(), GeneAssemblerDrawUtil.SubtleGray, 4f);
+					Text.Font = GameFont.Small;
+				}
+				y = DrawWrappedNote(x, y, width,
+					"Asq_GeneFarm_Summary_Theft".Translate(opInfo.SelectedTargetGenes.Count),
+					Color.white, 6f);
+				if (opInfo.HasReport)
+				{
+					y = DrawIndicators(x, y, width);
 				}
 			}
-			y += 2f;
-			y = DrawSectionTitle(inner.xMin, y, width, "Asq_GeneFarm_Section_Input".Translate());
-			y = DrawWrappedNote(inner.xMin, y, width,
-				"Asq_GeneFarm_Summary_Rebuild".Translate(rbInfo.InputGenes.Count, rbInfo.SelectedTargets.Count),
-				Color.white, 6f);
-		}
-		else if (opInfo.Operation == DmssrGeneOperation.Theft)
-		{
-			Pawn? target = opInfo.TheftTarget;
-			y = DrawSectionTitle(inner.xMin, y, width, "Asq_GeneFarm_Section_Target".Translate());
-			if (target != null)
-			{
-				string xenotype = target.genes?.XenotypeLabelCap ?? Translator.Translate("Unknown").CapitalizeFirst();
-				y = DrawWrappedNote(inner.xMin, y, width,
-					"Asq_GeneFarm_TargetLine".Translate(target.LabelShortCap, xenotype),
-					Color.white, 4f);
-			}
-			else
-			{
-				y = DrawWrappedNote(inner.xMin, y, width, "Asq_GeneFarm_NoTarget".Translate(), GeneAssemblerDrawUtil.SubtleGray, 4f);
-			}
-			y = DrawWrappedNote(inner.xMin, y, width,
-				"Asq_GeneFarm_Summary_Theft".Translate(opInfo.SelectedTargetGenes.Count),
-				Color.white, 6f);
-			if (opInfo.HasReport)
-			{
-				y = DrawIndicators(inner.xMin, y, width);
-			}
-		}
 
-		// 底部运行时说明：放在剩余区域顶部，不遮挡上方控件；空间不足时按现有区域截断。
-		float noteTop = y + 4f;
-		if (noteTop < inner.yMax - 24f)
-		{
-			Rect noteRect = new(inner.xMin, noteTop, width, inner.yMax - noteTop);
+			y += 4f;
 			Text.Font = GameFont.Tiny;
-			Color oldColor = GUI.color;
-			GUI.color = GeneAssemblerDrawUtil.SubtleGray;
-			Widgets.Label(noteRect, "Asq_GeneFarm_RuntimeNote".Translate());
-			GUI.color = oldColor;
+			y = DrawWrappedNote(x, y, width, "Asq_GeneFarm_RuntimeNote".Translate(), GeneAssemblerDrawUtil.SubtleGray, 4f);
 			Text.Font = GameFont.Small;
 		}
+		finally
+		{
+			Widgets.EndScrollView();
+		}
+	}
+
+	private int CountValidRebuildTargets()
+	{
+		int count = 0;
+		List<Pawn> targets = rbInfo.SelectedTargets;
+		for (int i = 0; i < targets.Count; i++)
+		{
+			if (GenePreviewCache.IsValidFarmPawn(targets[i]))
+			{
+				count++;
+			}
+		}
+		return count;
+	}
+
+	private float MeasureLeftPanelHeight(float width)
+	{
+		GameFont oldFont = Text.Font;
+		try
+		{
+			float y = 0f;
+			DmssrGeneOperation op = sourceIsRebuild ? DmssrGeneOperation.Rebuild : opInfo.Operation;
+			y += 28f;
+			Text.Font = GameFont.Small;
+			y = MeasureWrappedNote(width, OperationDesc(op), y, 6f);
+			if (sourceIsRebuild)
+			{
+				y += 22f;
+				if (rbInfo.SelectedTargets.Count == 0)
+				{
+					Text.Font = GameFont.Tiny;
+					y = MeasureWrappedNote(width, "Asq_GeneFarm_NoTarget".Translate(), y, 6f);
+					Text.Font = GameFont.Small;
+				}
+				else
+				{
+					int validTargets = CountValidRebuildTargets();
+					int shown = Mathf.Min(validTargets, MaxRebuildTargetButtons);
+					y += shown * 29f;
+					if (validTargets > shown)
+					{
+						Text.Font = GameFont.Tiny;
+						y = MeasureWrappedNote(width, "Asq_GeneFarm_MoreTargets".Translate(validTargets - shown), y, 4f);
+						Text.Font = GameFont.Small;
+					}
+				}
+				y += 2f + 22f;
+				y = MeasureWrappedNote(width,
+					"Asq_GeneFarm_Summary_Rebuild".Translate(rbInfo.InputGenes.Count, rbInfo.SelectedTargets.Count), y, 6f);
+			}
+			else if (opInfo.Operation == DmssrGeneOperation.Theft)
+			{
+				y += 22f;
+				Pawn? target = opInfo.TheftTarget;
+				if (target != null)
+				{
+					string xenotype = target.genes?.XenotypeLabelCap ?? Translator.Translate("Unknown").CapitalizeFirst();
+					y = MeasureWrappedNote(width,
+						"Asq_GeneFarm_TargetLine".Translate(target.LabelShortCap, xenotype), y, 4f);
+				}
+				else
+				{
+					Text.Font = GameFont.Tiny;
+					y = MeasureWrappedNote(width, "Asq_GeneFarm_NoTarget".Translate(), y, 4f);
+					Text.Font = GameFont.Small;
+				}
+				y = MeasureWrappedNote(width,
+					"Asq_GeneFarm_Summary_Theft".Translate(opInfo.SelectedTargetGenes.Count), y, 6f);
+				if (opInfo.HasReport)
+				{
+					y += 22f;
+					string line = "Asq_GeneFarm_IndicatorLine".Translate(
+						Mathf.Clamp01(opInfo.SuccessChance).ToStringPercent("F0"),
+						Mathf.Clamp01(opInfo.Expressivity).ToStringPercent("F0"),
+						Mathf.Clamp01(opInfo.Compatibility).ToStringPercent("F0"));
+					y = MeasureWrappedNote(width, line, y, 4f);
+					if (opInfo.TargetEffectCount > 0)
+					{
+						y = MeasureWrappedNote(width,
+							"Asq_GeneFarm_IndicatorEffects".Translate(opInfo.CompatibleEffectCount, opInfo.TargetEffectCount), y, 4f);
+					}
+				}
+			}
+			Text.Font = GameFont.Tiny;
+			y = MeasureWrappedNote(width, "Asq_GeneFarm_RuntimeNote".Translate(), y + 4f, 4f);
+			return y;
+		}
+		finally
+		{
+			Text.Font = oldFont;
+		}
+	}
+
+	private static float MeasureWrappedNote(float width, string text, float y, float gapAfter)
+	{
+		if (text.NullOrEmpty())
+		{
+			return y + gapAfter;
+		}
+		return y + Mathf.Max(18f, Text.CalcHeight(text, width)) + gapAfter;
 	}
 
 	private float DrawIndicators(float x, float y, float width)

@@ -661,10 +661,12 @@
   <Asq_Gdc_EmptyCollection>没有可收集的基因。</Asq_Gdc_EmptyCollection>
   <Asq_Gdc_NoMatch>没有符合搜索条件的基因。</Asq_Gdc_NoMatch>
 <Asq_GeneFarm_PreviewButton>预览</Asq_GeneFarm_PreviewButton>
-  <Asq_GeneFarm_PreviewButtonTip>只读预览本次基因农场操作对目标人物的基因变化，或查看成功产出的基因集效果；不会执行操作或修改任何游戏状态。</Asq_GeneFarm_PreviewButtonTip>
+  <Asq_GeneFarm_PreviewButtonTip>只读预览本次基因窃取或基因重建对目标人物的基因变化；不会执行操作或修改任何游戏状态。</Asq_GeneFarm_PreviewButtonTip>
   <Asq_GeneFarm_PreviewTitle>基因农场操作预览</Asq_GeneFarm_PreviewTitle>
   <Asq_GeneFarm_SourceClosedTitle>来源窗口已关闭</Asq_GeneFarm_SourceClosedTitle>
   <Asq_GeneFarm_SourceClosedDesc>请关闭本预览，然后重新打开 DMSSR 操作窗口。</Asq_GeneFarm_SourceClosedDesc>
+  <Asq_GeneFarm_SourceUnreadableTitle>暂时无法读取来源窗口</Asq_GeneFarm_SourceUnreadableTitle>
+  <Asq_GeneFarm_SourceUnreadableDesc>DMSSR 窗口仍处于打开状态，但当前无法读取选择数据；请稍候，或关闭本预览后重新打开 DMSSR 窗口。</Asq_GeneFarm_SourceUnreadableDesc>
   <Asq_GeneFarm_Op_Theft>基因窃取</Asq_GeneFarm_Op_Theft>
   <Asq_GeneFarm_Op_Rebuild>基因重建</Asq_GeneFarm_Op_Rebuild>
   <Asq_GeneFarm_Op_None>基因农场操作</Asq_GeneFarm_Op_None>
@@ -678,7 +680,10 @@
   <Asq_GeneFarm_PostXenogerm>模拟后异种基因（{0}）</Asq_GeneFarm_PostXenogerm>
   <Asq_GeneFarm_GenesSection>本次基因变化</Asq_GeneFarm_GenesSection>
   <Asq_GeneFarm_RemovedTip>本次操作将从目标人物移除该基因。</Asq_GeneFarm_RemovedTip>
+  <Asq_GeneFarm_NotOnTargetTip>目标人物当前已不拥有该基因，本次窃取无法移除它。</Asq_GeneFarm_NotOnTargetTip>
   <Asq_GeneFarm_AddedTip>本次操作将把该基因追加为系谱基因。</Asq_GeneFarm_AddedTip>
+  <Asq_GeneFarm_AlreadyOwnedTip>目标人物已拥有该系谱基因，本次重建会跳过它。</Asq_GeneFarm_AlreadyOwnedTip>
+  <Asq_GeneFarm_RejectedTip>目标种族无法接受该基因，本次重建会拒绝它。</Asq_GeneFarm_RejectedTip>
   <Asq_GeneFarm_Section_Target>目标</Asq_GeneFarm_Section_Target>
   <Asq_GeneFarm_Section_Input>操作输入</Asq_GeneFarm_Section_Input>
   <Asq_GeneFarm_Section_Indicators>操作指标</Asq_GeneFarm_Section_Indicators>

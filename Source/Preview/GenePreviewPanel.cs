@@ -458,10 +458,18 @@ internal static partial class GenePreviewPanel
 					continue;
 				}
 				GeneDef captured = geneDef;
+				GeneType removedType = i < context.FarmRemovedOrigins.Count && context.FarmRemovedOrigins[i] == GeneOrigin.Xenogene
+					? GeneType.Xenogene
+					: GeneType.Endogene;
+				bool missing = snapshot != null && snapshot.Sim.MissingRemovedGenes.Contains(captured);
+				MiniGeneTileFlags removedFlags = missing
+					? MiniGeneTileFlags.Inactive | MiniGeneTileFlags.Dimmed
+					: MiniGeneTileFlags.Dimmed;
 				Rect tile = GeneAssemblerDrawUtil.PlaceMiniTile(singleWidth, area.xMin, area.width, ref flowX, ref flowY);
 				bool conflict = state.HoveredGene != null && state.HoveredGene != captured && PreviewGeneRules.ConflictsWith(captured, state.HoveredGene);
-				DrawMiniGeneTile(tile, captured, GeneType.Endogene, MiniGeneTileFlags.Dimmed, conflict,
-					() => GenePreviewTooltip.BuildFarmGeneTooltip(captured, "Asq_GeneFarm_RemovedTip".Translate()),
+				DrawMiniGeneTile(tile, captured, removedType, removedFlags, conflict,
+					() => GenePreviewTooltip.BuildFarmGeneTooltip(captured,
+						(missing ? "Asq_GeneFarm_NotOnTargetTip" : "Asq_GeneFarm_RemovedTip").Translate()),
 					onHover: () => state.HoveredGeneNext = captured);
 			}
 			curY = flowY + GeneAssemblerDrawUtil.MiniPackActiveHeight + 6f;
@@ -483,8 +491,21 @@ internal static partial class GenePreviewPanel
 				Rect tile = GeneAssemblerDrawUtil.PlaceMiniTile(singleWidth, area.xMin, area.width, ref flowX, ref flowY);
 				bool conflict = state.HoveredGene != null && state.HoveredGene != captured && PreviewGeneRules.ConflictsWith(captured, state.HoveredGene);
 				MiniGeneTileFlags flags = FarmAddedTileFlags(snapshot, captured);
+				string noteKey;
+				if (snapshot != null && snapshot.Sim.SkippedExistingEndogenes.Contains(captured))
+				{
+					noteKey = "Asq_GeneFarm_AlreadyOwnedTip";
+				}
+				else if (snapshot != null && snapshot.IsRejected(captured))
+				{
+					noteKey = "Asq_GeneFarm_RejectedTip";
+				}
+				else
+				{
+					noteKey = "Asq_GeneFarm_AddedTip";
+				}
 				DrawMiniGeneTile(tile, captured, GeneType.Endogene, flags, conflict,
-					() => GenePreviewTooltip.BuildFarmGeneTooltip(captured, "Asq_GeneFarm_AddedTip".Translate()),
+					() => GenePreviewTooltip.BuildFarmGeneTooltip(captured, noteKey.Translate()),
 					onHover: () => state.HoveredGeneNext = captured);
 			}
 			curY = flowY + GeneAssemblerDrawUtil.MiniPackActiveHeight + 6f;
@@ -553,6 +574,10 @@ internal static partial class GenePreviewPanel
 		if (snapshot == null)
 		{
 			return MiniGeneTileFlags.None;
+		}
+		if (snapshot.Sim.SkippedExistingEndogenes.Contains(gene))
+		{
+			return MiniGeneTileFlags.Inactive | MiniGeneTileFlags.Dimmed;
 		}
 		if (snapshot.IsRejected(gene))
 		{
