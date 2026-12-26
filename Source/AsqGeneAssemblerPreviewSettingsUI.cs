@@ -36,6 +36,9 @@ public static class AsqGeneAssemblerPreviewSettingsUI
 
 	private const float PreviewRatioStep = 0.01f;
 
+	/// <summary>滚动速度倍率滑块的步进。</summary>
+	private const float ScrollSpeedMultiplierStep = 0.05f;
+
 	/// <summary>Mod 设置页绘制入口（由 <see cref="AsqGeneAssemblerPreviewMod.DoSettingsWindowContents"/> 调用）。</summary>
 	public static void Draw(Rect inRect)
 	{
@@ -132,6 +135,7 @@ public static class AsqGeneAssemblerPreviewSettingsUI
 		DrawToggle(listing, "Asq_Appearance_QuickPreview", "Asq_Appearance_QuickPreviewTip", ref AsqGeneAssemblerPreviewSettings.appearanceQuickPreview);
 		DrawToggle(listing, "Asq_Settings_SelectedPacksOpen", "Asq_Settings_SelectedPacksOpenDesc", ref AsqGeneAssemblerPreviewSettings.selectionDrawerOpen);
 		DrawPreviewWidthSlider(listing);
+		DrawScrollSpeedSlider(listing);
 		DrawWindowSizeRow(listing);
 		DrawPreviewSectionOrderRow(listing);
 		DrawCollapsedSectionsRow(listing);
@@ -249,6 +253,41 @@ public static class AsqGeneAssemblerPreviewSettingsUI
 		float newRatio = Widgets.HorizontalSlider(sliderRect, displayedRatio,
 			PreviewRatioMin, PreviewRatioMax, roundTo: PreviewRatioStep);
 		AsqGeneAssemblerPreviewSettings.Set(ref AsqGeneAssemblerPreviewSettings.assemblerPreviewRatio, newRatio);
+
+		listing.Gap(RowSpacing);
+	}
+
+	private static void DrawScrollSpeedSlider(Listing_Standard listing)
+	{
+		float multiplier = AsqGeneAssemblerPreviewSettings.scrollSpeedMultiplier;
+		if (float.IsNaN(multiplier) || float.IsInfinity(multiplier))
+		{
+			multiplier = AsqGeneAssemblerPreviewSettings.DefaultScrollSpeedMultiplier;
+		}
+		float min = AsqGeneAssemblerPreviewSettings.ScrollSpeedMultiplierMin;
+		float max = AsqGeneAssemblerPreviewSettings.ScrollSpeedMultiplierMax;
+		float displayed = Mathf.Clamp(multiplier, min, max);
+		string format = "0.00";
+
+		Rect row = listing.GetRect(SliderRowHeight);
+		row.xMin += RowIndent;
+		row.xMax -= RightPadding;
+
+		Rect labelRect = new(row.x, row.y, row.width, RowHeight);
+		GameFont oldFont = Text.Font;
+		TextAnchor oldAnchor = Text.Anchor;
+		Text.Font = GameFont.Small;
+		Text.Anchor = TextAnchor.MiddleLeft;
+		Widgets.Label(labelRect, "Asq_Settings_ScrollSpeed".Translate(displayed.ToString(format) + "×"));
+		Text.Anchor = oldAnchor;
+		Text.Font = oldFont;
+		Widgets.DrawHighlightIfMouseover(labelRect);
+		TooltipHandler.TipRegion(labelRect, "Asq_Settings_ScrollSpeedDesc".Translate(
+			min.ToString(format), max.ToString(format), AsqGeneAssemblerPreviewSettings.DefaultScrollSpeedMultiplier.ToString(format)));
+
+		Rect sliderRect = new(row.x, row.y + RowHeight, row.width, row.height - RowHeight);
+		float newMultiplier = Widgets.HorizontalSlider(sliderRect, displayed, min, max, roundTo: ScrollSpeedMultiplierStep);
+		AsqGeneAssemblerPreviewSettings.Set(ref AsqGeneAssemblerPreviewSettings.scrollSpeedMultiplier, newMultiplier);
 
 		listing.Gap(RowSpacing);
 	}

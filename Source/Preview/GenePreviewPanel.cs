@@ -1557,7 +1557,7 @@ internal static partial class GenePreviewPanel
 				: 2f;
 
 			Rect viewRect = new(0f, 0f, contentWidth, Mathf.Max(totalHeight, outRect.height));
-			Widgets.BeginScrollView(outRect, ref state.PreviewScroll, viewRect);
+			ModScrollView.Begin(outRect, ref state.PreviewScroll, viewRect);
 
 			if (state.DraggingSection.HasValue && Event.current.type == EventType.MouseDrag)
 			{
@@ -1649,7 +1649,7 @@ internal static partial class GenePreviewPanel
 		}
 		finally
 		{
-			Widgets.EndScrollView();
+			ModScrollView.End();
 			GUI.EndGroup();
 		}
 	}

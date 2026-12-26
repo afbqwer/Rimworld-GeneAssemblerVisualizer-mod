@@ -320,7 +320,7 @@ internal static partial class Dialog_CreateXenogermUI
 		{
 			Rect outRect = scrollRect.AtZero();
 			Rect viewRect = new(0f, 0f, contentWidth, Mathf.Max(totalHeight, outRect.height));
-			Widgets.BeginScrollView(outRect, ref state.LibraryScroll, viewRect);
+			ModScrollView.Begin(outRect, ref state.LibraryScroll, viewRect);
 			Rect containingRect = new(0f, state.LibraryScroll.y, contentWidth, outRect.height);
 			try
 			{
@@ -356,7 +356,7 @@ internal static partial class Dialog_CreateXenogermUI
 			}
 			finally
 			{
-				Widgets.EndScrollView();
+				ModScrollView.End();
 			}
 		}
 		finally

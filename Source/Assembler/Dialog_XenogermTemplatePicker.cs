@@ -1951,7 +1951,7 @@ internal sealed class Dialog_XenogermTemplatePicker : PickerWindowBase
 		{
 			Rect outRect = scrollRect.AtZero();
 			Rect viewRect = new Rect(0f, 0f, contentWidth, totalHeight);
-			Widgets.BeginScrollView(outRect, ref previewScroll, viewRect);
+			ModScrollView.Begin(outRect, ref previewScroll, viewRect);
 			Rect containingRect = new Rect(0f, previewScroll.y, contentWidth, outRect.height);
 
 			float usableWidth = Mathf.Max(20f, contentWidth - PackFlowPadding * 2f);
@@ -1977,7 +1977,7 @@ internal sealed class Dialog_XenogermTemplatePicker : PickerWindowBase
 		}
 		finally
 		{
-			Widgets.EndScrollView();
+			ModScrollView.End();
 			GUI.EndGroup();
 		}
 	}
@@ -2033,7 +2033,7 @@ internal sealed class Dialog_XenogermTemplatePicker : PickerWindowBase
 		{
 			Rect outRect = scrollRect.AtZero();
 			Rect viewRect = new Rect(0f, 0f, contentWidth, totalHeight);
-			Widgets.BeginScrollView(outRect, ref previewScroll, viewRect);
+			ModScrollView.Begin(outRect, ref previewScroll, viewRect);
 			Rect containingRect = new Rect(0f, previewScroll.y, contentWidth, outRect.height);
 
 			float usableWidth = Mathf.Max(20f, contentWidth - PackFlowPadding * 2f);
@@ -2086,7 +2086,7 @@ internal sealed class Dialog_XenogermTemplatePicker : PickerWindowBase
 		}
 		finally
 		{
-			Widgets.EndScrollView();
+			ModScrollView.End();
 			GUI.EndGroup();
 		}
 	}

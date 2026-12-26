@@ -332,7 +332,7 @@ internal sealed class Dialog_DmssrGeneFarmPreview : Window
 		float contentHeight = Mathf.Max(inner.height, MeasureLeftPanelHeight(width) + 4f);
 		Rect viewRect = new(inner.xMin, inner.yMin, inner.width, inner.height);
 		Rect contentRect = new(0f, 0f, width, contentHeight);
-		Widgets.BeginScrollView(viewRect, ref leftScroll, contentRect);
+		ModScrollView.Begin(viewRect, ref leftScroll, contentRect);
 		try
 		{
 			float x = 0f;
@@ -423,7 +423,7 @@ internal sealed class Dialog_DmssrGeneFarmPreview : Window
 		}
 		finally
 		{
-			Widgets.EndScrollView();
+			ModScrollView.End();
 		}
 	}
 

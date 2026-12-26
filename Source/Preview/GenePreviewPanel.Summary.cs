@@ -245,7 +245,7 @@ internal static partial class GenePreviewPanel
 				: 2f;
 
 			Rect viewRect = new(0f, 0f, contentWidth, Mathf.Max(totalHeight, outRect.height));
-			Widgets.BeginScrollView(outRect, ref state.PreviewScroll, viewRect);
+			ModScrollView.Begin(outRect, ref state.PreviewScroll, viewRect);
 
 			// 拖拽排序：与对比模式共用 state 中的拖拽字段与越过阈值判断。
 			if (state.DraggingSection.HasValue && Event.current.type == EventType.MouseDrag)
@@ -278,7 +278,7 @@ internal static partial class GenePreviewPanel
 		}
 		finally
 		{
-			Widgets.EndScrollView();
+			ModScrollView.End();
 			GUI.EndGroup();
 		}
 	}

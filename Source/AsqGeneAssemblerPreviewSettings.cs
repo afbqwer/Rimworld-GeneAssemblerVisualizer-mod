@@ -62,6 +62,16 @@ public sealed class AsqGeneAssemblerPreviewSettings : ModSettings
 	/// <summary>新版基因装配器右栏预览面板占主区域宽度的比例；可拖动左右分隔条调整。</summary>
 	public static float assemblerPreviewRatio = DefaultAssemblerPreviewRatio;
 
+	/// <summary>本模组滚动视图（基因库、预览面板、各类选择器等）的鼠标滚轮速度倍率默认值：1 为原版速度（每格 120 UI 单位）。</summary>
+	public const float DefaultScrollSpeedMultiplier = 1f;
+
+	public const float ScrollSpeedMultiplierMin = 0.25f;
+
+	public const float ScrollSpeedMultiplierMax = 3f;
+
+	/// <summary>本模组滚动视图的鼠标滚轮速度倍率；只作用于本模组的界面，不改变原版与其他模组的滚动速度。</summary>
+	public static float scrollSpeedMultiplier = DefaultScrollSpeedMultiplier;
+
 	/// <summary>新版基因装配器窗口上次关闭时的尺寸（外层窗口尺寸）；零值表示使用默认尺寸。</summary>
 	public static Vector2 assemblerWindowSize = Vector2.zero;
 
@@ -126,6 +136,7 @@ public sealed class AsqGeneAssemblerPreviewSettings : ModSettings
 		Scribe_Values.Look(ref ungroupedLibrary, "ungroupedLibrary", false);
 		Scribe_Values.Look(ref searchFilterOnly, "searchFilterOnly", false);
 		Scribe_Values.Look(ref assemblerPreviewRatio, "assemblerPreviewRatio", DefaultAssemblerPreviewRatio);
+		Scribe_Values.Look(ref scrollSpeedMultiplier, "scrollSpeedMultiplier", DefaultScrollSpeedMultiplier);
 		Scribe_Values.Look(ref assemblerWindowSize, "assemblerWindowSize", Vector2.zero);
 		Scribe_Values.Look(ref appearancePreviewDebugAcknowledged, "appearancePreviewDebugAcknowledged", false);
 		Scribe_Values.Look(ref appearancePreviewDebugDirectEdit, "appearancePreviewDebugDirectEdit", false);
@@ -417,6 +428,7 @@ public sealed class AsqGeneAssemblerPreviewSettings : ModSettings
 		Set(ref ungroupedLibrary, false);
 		Set(ref searchFilterOnly, false);
 		Set(ref assemblerPreviewRatio, DefaultAssemblerPreviewRatio);
+		Set(ref scrollSpeedMultiplier, DefaultScrollSpeedMultiplier);
 		Set(ref assemblerWindowSize, Vector2.zero);
 		Set(ref favoritesOnly, false);
 		Set(ref appearanceQuickPreview, false);
@@ -436,6 +448,13 @@ public sealed class AsqGeneAssemblerPreviewSettings : ModSettings
 			|| assemblerPreviewRatio < 0.05f || assemblerPreviewRatio > 0.95f)
 		{
 			assemblerPreviewRatio = DefaultAssemblerPreviewRatio;
+		}
+
+		// 滚动速度倍率手改/旧数据可能为 NaN、无穷或越界，回退默认值 1。
+		if (float.IsNaN(scrollSpeedMultiplier) || float.IsInfinity(scrollSpeedMultiplier)
+			|| scrollSpeedMultiplier < ScrollSpeedMultiplierMin || scrollSpeedMultiplier > ScrollSpeedMultiplierMax)
+		{
+			scrollSpeedMultiplier = DefaultScrollSpeedMultiplier;
 		}
 
 		// 窗口尺寸只做基本合法性清理；屏幕分辨率变化时在 InitialSize 计算时再夹到当前屏幕内。

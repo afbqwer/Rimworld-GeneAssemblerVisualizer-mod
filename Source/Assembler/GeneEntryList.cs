@@ -305,7 +305,7 @@ internal sealed class GeneEntryListView<T> where T : class
 		Rect viewRect = new(0f, 0f, viewWidth, contentHeight);
 		try
 		{
-			Widgets.BeginScrollView(outRect, ref Scroll, viewRect);
+			ModScrollView.Begin(outRect, ref Scroll, viewRect);
 			Rect containingRect = new(0f, Scroll.y, viewWidth, outRect.height);
 			float viewYMin = Scroll.y - 4f;
 			float viewYMax = Scroll.y + outRect.height + 4f;
@@ -340,7 +340,7 @@ internal sealed class GeneEntryListView<T> where T : class
 		}
 		finally
 		{
-			Widgets.EndScrollView();
+			ModScrollView.End();
 		}
 		return stop;
 	}

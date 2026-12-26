@@ -15,6 +15,8 @@
   <Asq_Settings_Section_Debug>Developer options</Asq_Settings_Section_Debug>
   <Asq_Settings_PreviewWidth>Preview panel width: {0}</Asq_Settings_PreviewWidth>
   <Asq_Settings_PreviewWidthDesc>Share of the main area taken by the right-side preview panel in the new gene assembler ({0}–{1}). You can also drag the splitter inside the assembler; double-click it to restore the default {2}.</Asq_Settings_PreviewWidthDesc>
+  <Asq_Settings_ScrollSpeed>Scroll speed multiplier: {0}</Asq_Settings_ScrollSpeed>
+  <Asq_Settings_ScrollSpeedDesc>Mouse wheel scrolling speed multiplier for this mod's lists and preview panels ({0}–{1}×, default {2}×). Only affects this mod's UI; vanilla and other mods keep their normal scroll speed.</Asq_Settings_ScrollSpeedDesc>
   <Asq_Settings_WindowSize>Assembler window size: {0}</Asq_Settings_WindowSize>
   <Asq_Settings_WindowSizeValue>{0} × {1}</Asq_Settings_WindowSizeValue>
   <Asq_Settings_WindowSizeDefault>Default</Asq_Settings_WindowSizeDefault>

@@ -133,7 +133,7 @@ internal static partial class Dialog_CreateXenogermUI
 			GUI.BeginGroup(outRect);
 			try
 			{
-				Widgets.BeginScrollView(outRect.AtZero(), ref state.SelectionDrawerScroll, viewRect);
+				ModScrollView.Begin(outRect.AtZero(), ref state.SelectionDrawerScroll, viewRect);
 				// 滚轮事件可能把滚动值推出有效范围，这里收敛后再用于本帧可见性判断。
 				state.SelectionDrawerScroll.x = 0f;
 				state.SelectionDrawerScroll.y = Mathf.Clamp(state.SelectionDrawerScroll.y, 0f, maxScroll);
@@ -160,7 +160,7 @@ internal static partial class Dialog_CreateXenogermUI
 			}
 			finally
 			{
-				Widgets.EndScrollView();
+				ModScrollView.End();
 				GUI.EndGroup();
 			}
 		}
