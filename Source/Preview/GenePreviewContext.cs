@@ -37,6 +37,9 @@ internal sealed class GenePreviewContext
 {
 	public Pawn? Pawn;
 
+	/// <summary>Xenotype Descriptions 兼容：仅用于顶部异种简介展示的小人（对比模式尚未选择对比对象时为目标 Pawn，不参与任何模拟）。</summary>
+	public Pawn? DescriptionPawn;
+
 	public GenePreviewMode Mode = GenePreviewMode.Assembler;
 
 	private SelectionSummary? selection;
@@ -407,15 +410,19 @@ internal sealed class GenePreviewContext
 		};
 	}
 
-	/// <summary>基因页签对比模式缺少对比对象：保留工具栏（可切回汇总），主体显示居中的选择提示。</summary>
-	public static GenePreviewContext CreateGenesTabCompareMissing(string? title, string? desc)
+	/// <summary>
+	/// 基因页签对比模式缺少对比对象：保留工具栏（可切回汇总），主体显示居中的选择提示。
+	/// descriptionPawn 仅用于顶部异种简介展示（目标为 Pawn 时传入目标小人；不参与模拟与对比对象解析）。
+	/// </summary>
+	public static GenePreviewContext CreateGenesTabCompareMissing(string? title, string? desc, Pawn? descriptionPawn = null)
 	{
 		return new GenePreviewContext
 		{
 			Mode = GenePreviewMode.GenesTab,
 			ShowPawnHeader = false,
 			CompareMissingTitle = title,
-			CompareMissingDesc = desc
+			CompareMissingDesc = desc,
+			DescriptionPawn = descriptionPawn
 		};
 	}
 }

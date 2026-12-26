@@ -700,4 +700,8 @@
   <Asq_GeneFarm_NoTheftTargetDesc>Select the theft target and the genes to steal in the DMSSR gene theft window first, then open the preview.</Asq_GeneFarm_NoTheftTargetDesc>
   <Asq_GeneFarm_UnknownOpTitle>Unknown operation</Asq_GeneFarm_UnknownOpTitle>
   <Asq_GeneFarm_UnknownOpDesc>The DMSSR window currently has no gene operation to preview.</Asq_GeneFarm_UnknownOpDesc>
+  <Asq_Xd_EditButtonDesc>Edit the xenotype description saved with templates and xenogerms (provided by Xenotype Descriptions; leave empty to generate one from the genes).</Asq_Xd_EditButtonDesc>
+  <Asq_Xd_DescriptionLabel>Xenotype description</Asq_Xd_DescriptionLabel>
+  <Asq_Xd_DefaultName>Unnamed xenotype</Asq_Xd_DefaultName>
+  <Asq_PickerSave_DiffDescriptionOnly>Only the xenotype description changed</Asq_PickerSave_DiffDescriptionOnly>
 </LanguageData>

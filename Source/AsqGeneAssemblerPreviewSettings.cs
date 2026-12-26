@@ -498,6 +498,7 @@ public sealed class AsqGeneAssemblerPreviewSettings : ModSettings
 			ExportedTemplate template = globalTemplates[i];
 			template.name ??= string.Empty;
 			template.iconDefName ??= string.Empty;
+			template.description ??= string.Empty;
 			if (template.geneSets == null)
 			{
 				template.geneSets = new List<ExportedGeneSet>();
@@ -613,6 +614,12 @@ public sealed class ExportedTemplate : IExposable
 
 	public string iconDefName = string.Empty;
 
+	/// <summary>Xenotype Descriptions 兼容：随全局模板保存的自定义异种简介；未安装 / 未填写时为空串。</summary>
+	public string description = string.Empty;
+
+	/// <summary>仅本次会话内有效（不持久化）：导出时读取来源简介失败，覆盖已有全局模板时应保留旧简介。</summary>
+	internal bool descriptionReadFailed;
+
 	public List<ExportedGeneSet> geneSets = new List<ExportedGeneSet>();
 
 	public void ExposeData()
@@ -628,6 +635,10 @@ public sealed class ExportedTemplate : IExposable
 		string? loadedIcon = iconDefName;
 		Scribe_Values.Look(ref loadedIcon, "iconDef");
 		iconDefName = loadedIcon ?? string.Empty;
+
+		string? loadedDescription = description;
+		Scribe_Values.Look(ref loadedDescription, "description");
+		description = loadedDescription ?? string.Empty;
 
 		List<ExportedGeneSet>? loadedSets = geneSets;
 		Scribe_Collections.Look(ref loadedSets, "geneSets", LookMode.Deep);

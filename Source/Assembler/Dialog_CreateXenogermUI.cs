@@ -899,6 +899,53 @@ internal static partial class Dialog_CreateXenogermUI
 		{
 			return;
 		}
+
+		// Xenotype Descriptions 兼容：新版整窗接管后原版底栏不绘制，它的“编辑描述”按钮也一并被绕过。
+		// 在底栏右侧（开始组合按钮左侧）补回同款入口，直接调用它的简介编辑窗口写回 dialog 的简介。
+		if (!isSandbox && XdCompat.IsAvailable)
+		{
+			GameFont oldDescFont = Text.Font;
+			TextAnchor oldDescAnchor = Text.Anchor;
+			bool oldDescWordWrap = Text.WordWrap;
+			try
+			{
+				Text.Font = GameFont.Small;
+				Text.Anchor = TextAnchor.MiddleCenter;
+				Text.WordWrap = false;
+				string editDescriptionLabel = "XGD_Edit".Translate();
+				float editDescriptionWidth = Mathf.Max(88f, Text.CalcSize(editDescriptionLabel).x + 24f);
+				// 至少给原有的已选基因包 / 清空 / 去重 / 状态文字留出一段空间，空间不足时不显示本按钮，避免挤掉既有控件。
+				const float MinOtherControlsWidth = 80f;
+				if (infoRect.width >= editDescriptionWidth + MinOtherControlsWidth)
+				{
+					Rect editDescriptionRect = new(infoRect.xMax - editDescriptionWidth, infoRect.yMin, editDescriptionWidth, FooterHeight);
+					if (Widgets.ButtonText(editDescriptionRect, editDescriptionLabel))
+					{
+						string dialogName = GeneAssemblerDialogAccess.GetName(dialog);
+						if (dialogName.NullOrEmpty())
+						{
+							dialogName = "Asq_Xd_DefaultName".Translate();
+						}
+						if (XdCompat.OpenDescriptionEditor(dialog, dialogName))
+						{
+							SoundDefOf.Tick_High.PlayOneShotOnCamera();
+						}
+					}
+					if (Mouse.IsOver(editDescriptionRect))
+					{
+						TooltipHandler.TipRegion(editDescriptionRect, "Asq_Xd_EditButtonDesc".Translate());
+					}
+					infoRect = new(infoRect.xMin, infoRect.yMin, editDescriptionRect.xMin - 6f - infoRect.xMin, FooterHeight);
+				}
+			}
+			finally
+			{
+				Text.Font = oldDescFont;
+				Text.Anchor = oldDescAnchor;
+				Text.WordWrap = oldDescWordWrap;
+			}
+		}
+
 		SelectionSummary selection = view.Selection;
 		// 常驻的“已选基因包”入口：即使预览面板关闭、或被筛选/搜索隐藏，也能展开下侧面板查看并逐个取消已选包。
 		if (selection.Packs.Count > 0)

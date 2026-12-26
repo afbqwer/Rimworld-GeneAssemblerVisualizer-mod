@@ -276,7 +276,7 @@ public static class Patch_GenesTabSummary
 				GenePreviewContext compareContext = GetOrBuildContext(state, comparePawn, sources, selectionKey,
 					() => genes != null && comparePawn != null
 						? GenePreviewContext.CreateGenesTabCompare(comparePawn, genes, xenogerm)
-						: GenePreviewContext.CreateGenesTabCompareMissing(missingTitle, missingDesc));
+						: GenePreviewContext.CreateGenesTabCompareMissing(missingTitle, missingDesc, pawn));
 				Pawn? selectorTargetPawn = pawn;
 				Thing selectorTarget = target;
 				compareContext.DrawToolbarTrailing = (Rect inner, Rect row, float trailingLeft, ref float totalHeight) =>

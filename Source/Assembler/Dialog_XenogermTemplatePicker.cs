@@ -64,6 +64,9 @@ internal sealed class Dialog_XenogermTemplatePicker : PickerWindowBase
 	// 搜索匹配文本缓存（名称 + 来源标签 + 全部基因名/defName），条目重建时清空。
 	private readonly Dictionary<XenogermTemplateEntry, string> searchTextCache = new();
 
+	// Xenotype Descriptions 兼容：条目展示用简介缓存（自定义简介或按基因回退的自动简介），条目重建时清空。
+	private readonly Dictionary<XenogermTemplateEntry, string> entryDescriptionCache = new();
+
 	private bool looseMode;
 
 	private bool quickSelectMode;
@@ -169,6 +172,12 @@ internal sealed class Dialog_XenogermTemplatePicker : PickerWindowBase
 	private sealed class SaveDiffInfo
 	{
 		public bool Identical;
+
+		/// <summary>基因组 / 基因结构相同（不比较 Xenotype Descriptions 简介）。</summary>
+		public bool StructureSame;
+
+		/// <summary>Xenotype Descriptions 兼容：自定义简介不同（仅兼容可用且确有简介差异时为 true）。</summary>
+		public bool DescriptionChanged;
 
 		public bool SameGeneSet;
 
@@ -306,6 +315,9 @@ internal sealed class Dialog_XenogermTemplatePicker : PickerWindowBase
 			copy.SetNameDirect(label);
 			template.genesets.Add(copy);
 		}
+		// Xenotype Descriptions 兼容：保存模板时把装配器对话框当前的自定义简介一并写到新模板对象上；
+		// 加载模板时已把模板简介同步到对话框，因此“更新模板”也不会丢失原简介或写回旧简介。
+		XdCompat.SetDescription(template, XdCompat.GetDescription(owner));
 		return template;
 	}
 
@@ -381,6 +393,7 @@ internal sealed class Dialog_XenogermTemplatePicker : PickerWindowBase
 			entries.Add(all[i]);
 		}
 		searchTextCache.Clear();
+		entryDescriptionCache.Clear();
 		InvalidateCaches();
 		RebuildRows(keepKey);
 	}
@@ -1118,7 +1131,7 @@ internal sealed class Dialog_XenogermTemplatePicker : PickerWindowBase
 		if (selected.Kind == GeneSourceKind.SaveCustomXenotype && selected.CustomXenotype != null)
 		{
 			CustomXenotype custom = selected.CustomXenotype;
-			plan = XenogermXenotypeConversion.BuildFlatXenotypePlan(custom.genes, custom.name, custom.IconDef);
+			plan = XenogermXenotypeConversion.BuildFlatXenotypePlan(custom.genes, custom.name, custom.IconDef, description: XdCompat.GetStoredDescription(selected.Source));
 			initialInheritable = custom.inheritable;
 		}
 		else if (selected.Kind == GeneSourceKind.XenotypeDef && selected.XenotypeDef != null)
@@ -1871,6 +1884,8 @@ internal sealed class Dialog_XenogermTemplatePicker : PickerWindowBase
 
 		// 存在当前环境解析不到的基因定义时，在右侧面板顶部直接提示，避免只看图标/悬停提示才能发现丢失。
 		y += DrawMissingDefsNotice(inner.xMin, y, inner.width, entry);
+		// Xenotype Descriptions 兼容：预览显示模板的自定义简介（没有时回退自动简介），过长时悬停看全文。
+		y += DescriptionBox.Draw(inner.xMin, y, inner.width, GetEntryDisplayDescription(entry));
 
 		if (pawnPreviewMode)
 		{
@@ -2407,11 +2422,28 @@ internal sealed class Dialog_XenogermTemplatePicker : PickerWindowBase
 		return match;
 	}
 
+	/// <summary>Xenotype Descriptions 兼容：条目展示用简介（按条目缓存，条目重建 / 缓存失效时清空）。</summary>
+	private string GetEntryDisplayDescription(XenogermTemplateEntry? entry)
+	{
+		if (entry == null || !XdCompat.IsAvailable)
+		{
+			return string.Empty;
+		}
+		if (entryDescriptionCache.TryGetValue(entry, out string? cached))
+		{
+			return cached ?? string.Empty;
+		}
+		string description = XdCompat.GetEntryDisplayDescription(entry);
+		entryDescriptionCache[entry] = description;
+		return description;
+	}
+
 	/// <summary>条目/匹配变化后清缓存；基因库刷新时传入 libraryChanged 同时丢弃基因包集合快照；resetPreview=false 时保留角色预览上下文。</summary>
 	public void InvalidateCaches(bool libraryChanged = false, bool resetPreview = true)
 	{
 		matchCache.Clear();
 		totalsCache.Clear();
+		entryDescriptionCache.Clear();
 		simulatedTotalsCache.Clear();
 		simulatedTotalsPawn = null;
 		simulatedTotalsPawnFingerprint = 0;
@@ -2525,6 +2557,9 @@ internal sealed class Dialog_XenogermTemplatePicker : PickerWindowBase
 			return;
 		}
 
+		// Xenotype Descriptions 兼容：保存预览显示将要随模板保存的简介（当前对话框上的自定义简介或自动简介）。
+		y += DescriptionBox.Draw(inner.xMin, y, inner.width, GetEntryDisplayDescription(pendingEntry));
+
 		if (target != null)
 		{
 			float diffHeight = DrawSaveDiffPanel(new Rect(inner.xMin, y, inner.width, inner.yMax - y), target);
@@ -2553,7 +2588,9 @@ internal sealed class Dialog_XenogermTemplatePicker : PickerWindowBase
 		diff.NewPacks = pendingEntry.Packs.Count;
 		diff.OldGenes = target.RequiredGenes.Count;
 		diff.NewGenes = pendingEntry.RequiredGenes.Count;
-		diff.Identical = TemplateLibrary.SameStructure(pendingEntry, target);
+		diff.StructureSame = TemplateLibrary.SameStructure(pendingEntry, target);
+		diff.DescriptionChanged = !TemplateLibrary.SameStoredDescription(pendingEntry, target);
+		diff.Identical = diff.StructureSame && !diff.DescriptionChanged;
 		diff.SameGeneSet = new HashSet<string>(target.RequiredGenes, StringComparer.Ordinal).SetEquals(pendingEntry.RequiredGenes);
 
 		// 新增：按当前选择中的基因组 / 基因顺序列出。
@@ -2641,6 +2678,12 @@ internal sealed class Dialog_XenogermTemplatePicker : PickerWindowBase
 		{
 			GUI.color = GeneAssemblerDrawUtil.OkColor;
 			Widgets.Label(new Rect(x, y, width, LineHeight), "Asq_PickerSave_DiffSame".Translate().Truncate(width));
+			GUI.color = oldColor;
+		}
+		else if (diff.StructureSame && diff.DescriptionChanged)
+		{
+			GUI.color = GeneAssemblerDrawUtil.WarnColor;
+			Widgets.Label(new Rect(x, y, width, LineHeight), "Asq_PickerSave_DiffDescriptionOnly".Translate().Truncate(width));
 			GUI.color = oldColor;
 		}
 		else if (diff.SameGeneSet)
@@ -2769,6 +2812,11 @@ internal sealed class Dialog_XenogermTemplatePicker : PickerWindowBase
 			{
 				message = "Asq_PickerSave_DiffSame".Translate();
 				messageColor = GeneAssemblerDrawUtil.OkColor;
+			}
+			else if (diff.StructureSame && diff.DescriptionChanged)
+			{
+				message = "Asq_PickerSave_DiffDescriptionOnly".Translate();
+				messageColor = GeneAssemblerDrawUtil.WarnColor;
 			}
 			else if (diff.SameGeneSet)
 			{
@@ -3418,6 +3466,8 @@ internal sealed class Dialog_XenogermTemplatePicker : PickerWindowBase
 		{
 			return false;
 		}
+		// Xenotype Descriptions 兼容：把来源的自定义简介同步到装配器对话框（来源没有自定义简介时清掉旧值，避免残留）。
+		XdCompat.ApplySourceDescriptionToDialog(owner, entry.Source);
 		ReportMissingAfterApply(entry, match);
 		return true;
 	}

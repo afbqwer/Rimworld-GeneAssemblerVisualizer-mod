@@ -277,6 +277,11 @@ internal static partial class GenePreviewPanel
 
 		if (!context.CompareMissingTitle.NullOrEmpty())
 		{
+			// 基因页签对比模式尚未选择对比对象时仍显示目标 Pawn 的异种简介（上下文可携带仅用于展示的目标 Pawn）。
+			if (context.IsGenesTab)
+			{
+				y += DrawPawnDescriptionBox(inner, context.Pawn ?? context.DescriptionPawn);
+			}
 			Rect promptRect = new(inner.xMin, y, inner.width, Mathf.Max(20f, inner.yMax - y));
 			GeneAssemblerDrawUtil.DrawCenteredMessage(promptRect, context.CompareMissingTitle!,
 				context.CompareMissingDesc ?? string.Empty);
@@ -296,6 +301,12 @@ internal static partial class GenePreviewPanel
 		{
 			DrawPawnHeader(inner, ref y, context, state);
 			y += 2f;
+		}
+		// Xenotype Descriptions 兼容：基因页签改为本面板接管后原版基因信息条不再显示异种简介，
+		// 对比模式在人物信息行之后补回异种简介框（只读、固定不随下方分组滚动）。
+		if (context.IsGenesTab)
+		{
+			y += DrawPawnDescriptionBox(inner, context.Pawn);
 		}
 		Rect compareRect = new(inner.xMin, y, inner.width, Mathf.Max(20f, inner.yMax - y));
 		DrawPreviewContent(pawn, snapshot, context, compareRect, state);

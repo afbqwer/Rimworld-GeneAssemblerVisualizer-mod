@@ -18,6 +18,9 @@ internal sealed class FrozenGeneState
 
 	public bool Hybrid;
 
+	/// <summary>Xenotype Descriptions 兼容：进入调试前该小人的自定义异种简介；它的 SetXenotypeDirect / ClearXenogenes 后置补丁会清掉简介，恢复时写回。</summary>
+	public string? Description;
+
 	/// <summary>异种基因定义（按原顺序）。</summary>
 	public readonly List<GeneDef> XenogeneDefs = new();
 
@@ -44,7 +47,8 @@ internal sealed class FrozenGeneState
 			Xenotype = PreviewAppearanceReflection.GetXenotype(tracker),
 			XenotypeName = tracker.xenotypeName,
 			IconDef = tracker.iconDef,
-			Hybrid = tracker.hybrid
+			Hybrid = tracker.hybrid,
+			Description = XdCompat.GetDescription(tracker)
 		};
 		List<Gene> xeno = tracker.Xenogenes;
 		List<Gene> endo = tracker.Endogenes;
@@ -187,6 +191,8 @@ internal sealed class FrozenGeneState
 		tracker.iconDef = IconDef;
 		tracker.hybrid = Hybrid;
 		tracker.ClearXenogenes();
+		// Xenotype Descriptions 的 SetXenotypeDirect / ClearXenogenes 后置补丁会清掉 DescriptionStore 里的简介，按冻结值写回。
+		XdCompat.SetDescription(tracker, Description);
 		for (int i = 0; i < XenogeneDefs.Count; i++)
 		{
 			if (XenogeneDefs[i] != null)
@@ -458,6 +464,11 @@ internal sealed class PreviewAppearanceDebugSession
 		tracker.xenotypeName = FrozenGenes.XenotypeName;
 		tracker.iconDef = FrozenGenes.IconDef;
 		tracker.hybrid = FrozenGenes.Hybrid;
+		// 直写期间预览不同的基因集合：保留进入调试前的自定义简介，避免被 XD 的 SetXenotypeDirect 后置补丁清空。
+		if (FrozenGenes.Description != null)
+		{
+			XdCompat.SetDescription(tracker, FrozenGenes.Description);
+		}
 		ApplyXenoDiff(tracker, desired);
 	}
 

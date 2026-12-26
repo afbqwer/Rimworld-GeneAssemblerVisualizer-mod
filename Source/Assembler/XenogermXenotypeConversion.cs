@@ -17,6 +17,9 @@ internal sealed class TemplateToXenotypePlan
 
 	public string DefaultName = string.Empty;
 
+	/// <summary>Xenotype Descriptions 兼容：随转换带入自定义异种型文件的自定义简介（空串表示未设置）。</summary>
+	public string Description = string.Empty;
+
 	public XenotypeIconDef? IconDef;
 
 	/// <summary>构建计划时发生异常；此时计划可能只包含部分基因，不允许继续转换。</summary>
@@ -59,6 +62,7 @@ internal static class XenogermXenotypeConversion
 		TemplateToXenotypePlan plan = new TemplateToXenotypePlan
 		{
 			DefaultName = entry.Name,
+			Description = XdCompat.GetStoredDescription(entry.Source),
 			IconDef = entry.IconDef ?? XenotypeIconDefOf.Basic
 		};
 
@@ -108,11 +112,12 @@ internal static class XenogermXenotypeConversion
 	}
 
 	/// <summary>直接用一组基因构建“保存到文件”计划（用于本存档自定义异种型 / 异种型定义）：去重并按原版顺序排序。</summary>
-	public static TemplateToXenotypePlan BuildFlatXenotypePlan(IEnumerable<GeneDef>? genes, string? defaultName, XenotypeIconDef? iconDef, IReadOnlyList<string>? missingDefNames = null)
+	public static TemplateToXenotypePlan BuildFlatXenotypePlan(IEnumerable<GeneDef>? genes, string? defaultName, XenotypeIconDef? iconDef, IReadOnlyList<string>? missingDefNames = null, string? description = null)
 	{
 		TemplateToXenotypePlan plan = new TemplateToXenotypePlan
 		{
 			DefaultName = defaultName ?? string.Empty,
+			Description = XdCompat.Normalize(description),
 			IconDef = iconDef ?? XenotypeIconDefOf.Basic
 		};
 		try
@@ -161,6 +166,12 @@ internal static class XenogermXenotypeConversion
 		for (int i = 0; i < plan.Genes.Count; i++)
 		{
 			custom.genes.Add(plan.Genes[i]);
+		}
+		// Xenotype Descriptions 兼容：自定义异种型文件由原版 SaveXenotype → ExposeData 落盘，
+		// 它的 ExposeData 后置补丁会把这里写入 DescriptionStore 的简介存成 xgdDescription。
+		if (!string.IsNullOrEmpty(plan.Description))
+		{
+			XdCompat.SetDescription(custom, plan.Description);
 		}
 		return custom;
 	}
@@ -338,6 +349,8 @@ internal static class XenogermXenotypeConversion
 			geneset.SetNameDirect(genes[i].LabelCap.ToString());
 			template.genesets.Add(geneset);
 		}
+		// Xenotype Descriptions 兼容：自定义异种型 → 本存档模板时把简介一并带到新模板对象。
+		XdCompat.CopyDescription(custom, template);
 		return template;
 	}
 

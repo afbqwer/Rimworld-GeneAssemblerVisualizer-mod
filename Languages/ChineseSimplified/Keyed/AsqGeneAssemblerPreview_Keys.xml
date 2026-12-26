@@ -700,4 +700,8 @@
   <Asq_GeneFarm_NoTheftTargetDesc>请先在 DMSSR 基因窃取窗口中选择目标人物与要窃取的基因，再打开预览。</Asq_GeneFarm_NoTheftTargetDesc>
   <Asq_GeneFarm_UnknownOpTitle>无法识别当前操作</Asq_GeneFarm_UnknownOpTitle>
   <Asq_GeneFarm_UnknownOpDesc>DMSSR 窗口当前没有可预览的基因操作。</Asq_GeneFarm_UnknownOpDesc>
+  <Asq_Xd_EditButtonDesc>编辑随模板与异种胚芽保存的异种简介（由 Xenotype Descriptions 提供；留空则按基因自动生成）。</Asq_Xd_EditButtonDesc>
+  <Asq_Xd_DescriptionLabel>异种简介</Asq_Xd_DescriptionLabel>
+  <Asq_Xd_DefaultName>未命名异种型</Asq_Xd_DefaultName>
+  <Asq_PickerSave_DiffDescriptionOnly>仅异种简介有变化</Asq_PickerSave_DiffDescriptionOnly>
 </LanguageData>

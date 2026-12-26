@@ -553,3 +553,95 @@ internal static class EmptyHint
 		Text.Font = oldFont;
 	}
 }
+
+/// <summary>
+/// 只读简介框：Xenotype Descriptions 兼容用，在模板选择器预览、保存预览与基因页签汇总中显示异种简介。
+/// 文本超出上限高度时裁剪显示，整个框悬停可查看完整文本。
+/// </summary>
+internal static class DescriptionBox
+{
+	private const float PadX = 6f;
+
+	private const float PadTop = 5f;
+
+	private const float PadBottom = 6f;
+
+	private const float LabelHeight = 14f;
+
+	private const float DefaultMaxTextHeight = 72f;
+
+	private const float BottomGap = 6f;
+
+	/// <summary>绘制简介框并返回占用总高度（含底部间距）；简介为空时返回 0 且不绘制。</summary>
+	public static float Draw(float x, float y, float width, string? description, float maxTextHeight = DefaultMaxTextHeight)
+	{
+		string text = (description ?? string.Empty).Trim();
+		if (text.Length == 0 || width < 60f)
+		{
+			return 0f;
+		}
+		float textWidth = Mathf.Max(40f, width - PadX * 2f);
+		GameFont oldFont = Text.Font;
+		bool oldWordWrap = Text.WordWrap;
+		TextAnchor oldAnchor = Text.Anchor;
+		Color oldColor = GUI.color;
+		float fullTextHeight;
+		try
+		{
+			Text.Font = GameFont.Small;
+			Text.WordWrap = true;
+			Text.Anchor = TextAnchor.UpperLeft;
+			fullTextHeight = Mathf.Max(16f, Text.CalcHeight(text, textWidth));
+		}
+		finally
+		{
+			Text.Font = oldFont;
+			Text.WordWrap = oldWordWrap;
+			Text.Anchor = oldAnchor;
+			GUI.color = oldColor;
+		}
+		float textHeight = Mathf.Min(fullTextHeight, Mathf.Max(16f, maxTextHeight));
+		float boxHeight = PadTop + LabelHeight + textHeight + PadBottom;
+		Rect box = new(x, y, width, boxHeight);
+		Widgets.DrawBoxSolid(box, new Color(1f, 1f, 1f, 0.035f));
+		Widgets.DrawBox(box, 1);
+
+		try
+		{
+			Text.Font = GameFont.Tiny;
+			Text.Anchor = TextAnchor.UpperLeft;
+			Text.WordWrap = false;
+			GUI.color = ColoredText.SubtleGrayColor;
+			Widgets.Label(new Rect(x + PadX, y + PadTop - 1f, textWidth, LabelHeight), "Asq_Xd_DescriptionLabel".Translate().Truncate(textWidth));
+			GUI.color = oldColor;
+
+			Rect textRect = new(x + PadX, y + PadTop + LabelHeight, textWidth, textHeight);
+			GUI.BeginGroup(textRect);
+			try
+			{
+				Text.Font = GameFont.Small;
+				Text.Anchor = TextAnchor.UpperLeft;
+				Text.WordWrap = true;
+				GUI.color = oldColor;
+				Widgets.Label(new Rect(0f, 0f, textWidth, fullTextHeight), text);
+			}
+			finally
+			{
+				GUI.EndGroup();
+			}
+		}
+		finally
+		{
+			GUI.color = oldColor;
+			Text.Font = oldFont;
+			Text.WordWrap = oldWordWrap;
+			Text.Anchor = oldAnchor;
+		}
+
+		if (Mouse.IsOver(box))
+		{
+			TooltipHandler.TipRegion(box, text);
+		}
+		return boxHeight + BottomGap;
+	}
+}

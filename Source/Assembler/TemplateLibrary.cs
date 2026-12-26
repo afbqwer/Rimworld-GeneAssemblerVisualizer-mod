@@ -91,10 +91,26 @@ internal static class TemplateLibrary
 	/// <summary>把游戏内的模板转成纯字符串 DTO；顺序/分组保留，基因内去重。</summary>
 	public static ExportedTemplate FromGame(CustomXenogerm template)
 	{
+		string description = string.Empty;
+		bool descriptionReadFailed = false;
+		if (XdCompat.IsAvailable)
+		{
+			if (XdCompat.TryGetDescription(template, out string? rawDescription))
+			{
+				description = XdCompat.Normalize(rawDescription);
+			}
+			else
+			{
+				// 运行期反射读取失败：不清空目标全局模板已有简介，交由 SaveGlobal 保留旧值。
+				descriptionReadFailed = true;
+			}
+		}
 		ExportedTemplate dto = new ExportedTemplate
 		{
 			name = template.name ?? string.Empty,
-			iconDefName = (template.iconDef ?? XenotypeIconDefOf.Basic).defName
+			iconDefName = (template.iconDef ?? XenotypeIconDefOf.Basic).defName,
+			description = description,
+			descriptionReadFailed = descriptionReadFailed
 		};
 
 		List<GeneSet>? genesets = template.genesets;
@@ -212,7 +228,19 @@ internal static class TemplateLibrary
 		return true;
 	}
 
-	/// <summary>结构与图标都相同（导出/导入同名时用于判定“无需写入”）。</summary>
+	/// <summary>条目上保存的自定义简介（Xenotype Descriptions 兼容）；未安装或没有自定义简介时返回空串。</summary>
+	public static string GetStoredDescription(XenogermTemplateEntry? entry)
+	{
+		return entry == null ? string.Empty : XdCompat.GetStoredDescription(entry.Source);
+	}
+
+	/// <summary>两个条目的自定义简介是否一致（未安装 Xenotype Descriptions 时恒为 true）。</summary>
+	public static bool SameStoredDescription(XenogermTemplateEntry? a, XenogermTemplateEntry? b)
+	{
+		return string.Equals(GetStoredDescription(a), GetStoredDescription(b), StringComparison.Ordinal);
+	}
+
+	/// <summary>结构、图标与自定义简介都相同（导出/导入/保存同名时用于判定“无需写入”）。</summary>
 	public static bool SameStructureAndIcon(XenogermTemplateEntry? a, XenogermTemplateEntry? b)
 	{
 		if (!SameStructure(a, b))
@@ -221,7 +249,11 @@ internal static class TemplateLibrary
 		}
 		string iconA = (a!.IconDef ?? XenotypeIconDefOf.Basic).defName;
 		string iconB = (b!.IconDef ?? XenotypeIconDefOf.Basic).defName;
-		return string.Equals(iconA, iconB, StringComparison.Ordinal);
+		if (!string.Equals(iconA, iconB, StringComparison.Ordinal))
+		{
+			return false;
+		}
+		return SameStoredDescription(a, b);
 	}
 
 	public static XenogermTemplateEntry CreateLocalEntry(CustomXenogerm template)
@@ -499,6 +531,13 @@ internal static class TemplateLibrary
 			{
 				report.DroppedPackCount++;
 			}
+		}
+
+		// Xenotype Descriptions 兼容：全局模板里的自定义简介随导入一并带到新的本存档模板对象上。
+		string storedDescription = XdCompat.GetStoredDescription(entry.Source);
+		if (storedDescription.Length > 0)
+		{
+			XdCompat.SetDescription(template, storedDescription);
 		}
 
 		return template;

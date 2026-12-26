@@ -203,6 +203,35 @@ internal static partial class GenePreviewPanel
 
 	// ------------------------------------------------------------ 汇总内容布局
 
+	/// <summary>Xenotype Descriptions 兼容：在基因页签汇总内容顶部绘制小人当前的异种简介框；无简介或兼容不可用时返回 0。</summary>
+	private static float DrawSummaryPawnDescription(Rect contentRect, GenePreviewContext context)
+	{
+		if (!context.IsGenesTab)
+		{
+			return 0f;
+		}
+		return DrawPawnDescriptionBox(contentRect, context.Pawn ?? context.DescriptionPawn);
+	}
+
+	/// <summary>
+	/// Xenotype Descriptions 兼容：在给定区域顶部绘制小人当前的异种简介框并返回占用高度（含底部间距）。
+	/// 汇总模式与对比模式共用；无简介、无人物或兼容不可用时返回 0。
+	/// </summary>
+	private static float DrawPawnDescriptionBox(Rect area, Pawn? pawn)
+	{
+		if (pawn == null || !XdCompat.IsAvailable)
+		{
+			return 0f;
+		}
+		string? description = XdCompat.GetPawnDescription(pawn);
+		if (description.NullOrEmpty())
+		{
+			return 0f;
+		}
+		float width = Mathf.Max(120f, area.width - 16f);
+		return DescriptionBox.Draw(area.xMin, area.yMin, width, description, 64f);
+	}
+
 	/// <summary>汇总模式主入口：空 / 失败快照走统一空态，其余复用对比模式的分组、折叠、拖拽与滚动框架。</summary>
 	private static void DrawSummaryContent(GeneSummarySnapshot snap, GenePreviewContext context, Rect contentRect, GenePreviewState state)
 	{
@@ -211,6 +240,13 @@ internal static partial class GenePreviewPanel
 			GeneAssemblerDrawUtil.DrawCenteredMessage(contentRect,
 				"Asq_SummaryUI_Failed".Translate(), "Asq_Summary_Failed".Translate());
 			return;
+		}
+		// Xenotype Descriptions 兼容：基因页签改为本面板接管后原版基因信息条不再显示异种简介，
+		// 在汇总 / 对比内容顶部补回小人当前的异种简介（固定不随下方分组滚动）。
+		float pawnDescriptionHeight = DrawSummaryPawnDescription(contentRect, context);
+		if (pawnDescriptionHeight > 0f)
+		{
+			contentRect = new Rect(contentRect.xMin, contentRect.yMin + pawnDescriptionHeight, contentRect.width, Mathf.Max(20f, contentRect.height - pawnDescriptionHeight));
 		}
 		if (snap.IsEmpty)
 		{

@@ -237,6 +237,7 @@ internal static class TemplateStore
 		}
 		incoming.name = (incoming.name ?? string.Empty).Trim();
 		incoming.iconDefName ??= string.Empty;
+		incoming.description = XdCompat.Normalize(incoming.description);
 		incoming.geneSets ??= new List<ExportedGeneSet>();
 		if (incoming.geneSets.Count == 0)
 		{
@@ -245,6 +246,7 @@ internal static class TemplateStore
 		}
 		string incomingName = incoming.name;
 		string incomingIcon = incoming.iconDefName;
+		string incomingDescription = incoming.description;
 		List<ExportedGeneSet> incomingSets = incoming.geneSets;
 
 		List<ExportedTemplate> list = GlobalTemplates;
@@ -276,11 +278,20 @@ internal static class TemplateStore
 		string oldId = overwrite.id ?? string.Empty;
 		string oldName = overwrite.name ?? string.Empty;
 		string oldIcon = overwrite.iconDefName ?? string.Empty;
+		string oldDescription = overwrite.description ?? string.Empty;
 		List<ExportedGeneSet> oldSets = overwrite.geneSets ?? new List<ExportedGeneSet>();
+
+		// Xenotype Descriptions 未安装 / 不可用时本地模板读不到简介（新导出为空），不要借此抹掉全局模板里已有的简介；
+		// 兼容可用但本次导出读取来源简介失败时同样保留旧值；仅“读取成功且确实为空”才视为用户清空简介。
+		if (incomingDescription.Length == 0 && (!XdCompat.IsAvailable || incoming.descriptionReadFailed))
+		{
+			incomingDescription = oldDescription;
+		}
 
 		overwrite.id = EnsureUniqueId(list, overwrite, oldId.Length > 0 ? oldId : incoming.id);
 		overwrite.name = incomingName;
 		overwrite.iconDefName = incomingIcon;
+		overwrite.description = incomingDescription;
 		overwrite.geneSets = incomingSets;
 
 		if (!SaveSettingsChecked(out error))
@@ -288,6 +299,7 @@ internal static class TemplateStore
 			overwrite.id = oldId;
 			overwrite.name = oldName;
 			overwrite.iconDefName = oldIcon;
+			overwrite.description = oldDescription;
 			overwrite.geneSets = oldSets;
 			return false;
 		}
