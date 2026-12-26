@@ -3,12 +3,14 @@ using System.Collections.Generic;
 using System.Reflection;
 using System.Text;
 using HarmonyLib;
+using UnityEngine;
 using Verse;
 
 namespace AsqGeneAssemblerPreview;
 
 /// <summary>
-/// FacialAnimation 兼容层的结构化反射探测诊断：校验控制器组件、FaceType 属性、raceName 字段与 SetDirty()。
+/// FacialAnimation 兼容层的结构化反射探测诊断：校验控制器组件的 FaceType / FaceColor / FaceSecondColor 属性、
+/// raceName 字段、SetDirty() 与 SetGeneChanged()。
 /// 未安装 FA 时保持静默；成员缺失或签名不匹配时一次性输出详细清单并降级；全部通过时只记录一行探测通过信息。
 /// 结构与 <see cref="HarCompat"/> / <see cref="BsCompat"/> 的 Diagnostics 保持一致。
 /// </summary>
@@ -20,9 +22,19 @@ internal static partial class FaCompat
 
 	private const string FaceTypeDefTypeName = "FacialAnimation.FaceTypeDef";
 
+	private const string EyeballCompTypeName = "EyeballControllerComp";
+
 	private const string FeatureFaceReset = "FacialAnimation 脸型状态清理";
 
 	private const string ImpactFaceReset = "复用影子 Pawn 时无法重置被改写的外种族 FA 脸型（后续外观预览可能持续显示外种族脸）";
+
+	private const string FeatureStateCopy = "FacialAnimation 外观状态复制";
+
+	private const string ImpactStateCopy = "影子 Pawn 无法复制角色在 FacialAnimation 中自定义的眼色 / 脸型，外观预览可能不显示角色实际外观";
+
+	private const string FeatureGeneRefresh = "FacialAnimation 基因刷新通知";
+
+	private const string ImpactGeneRefresh = "影子 Pawn 切换模拟基因后无法通知 FacialAnimation 重算基因眼色 / 基因脸型，外观预览可能不随基因更新";
 
 	private const int MaxDumpMembers = 300;
 
@@ -238,6 +250,7 @@ internal static partial class FaCompat
 		}
 		report.Pass();
 
+		bool hasEyeballController = false;
 		for (int i = 0; i < controllers.Count; i++)
 		{
 			Type controller = controllers[i];
@@ -245,11 +258,38 @@ internal static partial class FaCompat
 			if (faceTypeProperty != null)
 			{
 				report.Pass();
+				if (ProbeFaceColorProperty(controller, report))
+				{
+					report.Pass();
+				}
+			}
+			else
+			{
+				report.Issue(FeatureStateCopy, ImpactStateCopy,
+					$"{controller.FullName}.{FaceTypePropertyName} 探测失败，无法复制该控制器的脸型状态");
 			}
 			if (ProbeSetDirty(controller, report))
 			{
 				report.Pass();
 			}
+			if (ProbeSetGeneChanged(controller, report))
+			{
+				report.Pass();
+			}
+			if (controller.Name == EyeballCompTypeName)
+			{
+				hasEyeballController = true;
+				if (ProbeFaceSecondColorProperty(controller, report))
+				{
+					report.Pass();
+				}
+			}
+		}
+		if (!hasEyeballController)
+		{
+			report.Issue(FeatureStateCopy, ImpactStateCopy,
+				$"未找到 {EyeballCompTypeName}（无法复制第二眼色 {FaceSecondColorPropertyName}，异色瞳预览会缺失）");
+			report.DumpFaAssembly(faAssembly);
 		}
 
 		PublishDiagnosticReport(report, faAssembly);
@@ -307,6 +347,46 @@ internal static partial class FaCompat
 			string actual = method != null ? DescribeMethod(method) : "未找到 public 无参实例方法";
 			report.Issue(FeatureFaceReset, ImpactFaceReset,
 				$"{controller.FullName}.{SetDirtyMethodName}() 期望 public void 无参实例方法，实际：{actual}");
+			report.DumpType(controller);
+			return false;
+		}
+		return true;
+	}
+
+	private static bool ProbeFaceColorProperty(Type controller, FaDiagnosticReport report)
+	{
+		return ProbeColorProperty(controller, FaceColorPropertyName, FeatureStateCopy, ImpactStateCopy, report);
+	}
+
+	private static bool ProbeFaceSecondColorProperty(Type controller, FaDiagnosticReport report)
+	{
+		return ProbeColorProperty(controller, FaceSecondColorPropertyName, FeatureStateCopy, ImpactStateCopy, report);
+	}
+
+	private static bool ProbeColorProperty(Type controller, string propertyName, string feature, string impact, FaDiagnosticReport report)
+	{
+		PropertyInfo? property = controller.GetProperty(propertyName, PublicInstance);
+		if (property == null || !property.CanRead || !property.CanWrite
+			|| property.GetMethod?.IsPublic != true || property.SetMethod?.IsPublic != true
+			|| property.PropertyType != typeof(Color) || property.GetIndexParameters().Length != 0)
+		{
+			string actual = property != null ? DescribeProperty(property) : "未找到属性";
+			report.Issue(feature, impact,
+				$"{controller.FullName}.{propertyName} 期望 public 可读写 Color 实例属性，实际：{actual}");
+			report.DumpType(controller);
+			return false;
+		}
+		return true;
+	}
+
+	private static bool ProbeSetGeneChanged(Type controller, FaDiagnosticReport report)
+	{
+		MethodInfo? method = controller.GetMethod(SetGeneChangedMethodName, PublicInstance, null, Type.EmptyTypes, null);
+		if (method == null || method.ReturnType != typeof(void))
+		{
+			string actual = method != null ? DescribeMethod(method) : "未找到 public 无参实例方法";
+			report.Issue(FeatureGeneRefresh, ImpactGeneRefresh,
+				$"{controller.FullName}.{SetGeneChangedMethodName}() 期望 public void 无参实例方法，实际：{actual}");
 			report.DumpType(controller);
 			return false;
 		}

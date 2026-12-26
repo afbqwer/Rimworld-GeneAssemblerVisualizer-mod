@@ -34,6 +34,8 @@ internal static class PreviewAppearanceShadowPawn
 			{
 				ReplaceGenes(shadow, tracker, tracker.Endogenes, tracker.Xenogenes);
 			}
+			// FA：复制角色在捏脸窗口保存的脸型 / 眼色 / 第二眼色，基线影子才能显示角色实际眉眼。
+			FaCompat.CopyFromSource(source, shadow);
 			return shadow;
 		}
 		finally
@@ -54,6 +56,9 @@ internal static class PreviewAppearanceShadowPawn
 			HarCompat.CopyAlienState(source, shadow);
 			HarCompat.SyncAlienChannels(shadow, after);
 			ReplaceGenes(shadow, source.genes, simGenes.Endogenes, simGenes.Xenogenes);
+			// FA：先复制角色自定义脸型 / 眼色，再按模拟基因重算基因脸型并重建贴图（套用 / 解除 EyeballColorDef 眼色）。
+			FaCompat.CopyFromSource(source, shadow);
+			FaCompat.NotifyGenesChanged(shadow);
 			return shadow;
 		}
 		finally
@@ -71,9 +76,14 @@ internal static class PreviewAppearanceShadowPawn
 			ApplyAppearance(shadow, after);
 			// HAR：复用影子时重新从真实 Pawn 复制 AlienComp 渲染状态，避免上一轮影子渲染写入的变体 / 配色残留，再同步通道。
 			HarCompat.CopyAlienState(source, shadow);
-			ReplaceGenes(shadow, sourceTracker: null, endoSource: simGenes.Endogenes, xenoSource: simGenes.Xenogenes);
+			ReplaceGenes(shadow, source?.genes, simGenes.Endogenes, simGenes.Xenogenes);
 			HarCompat.SyncAlienChannels(shadow, after);
-			FaCompat.ResetForeignFaceTypes(shadow);
+			// FA：重同步真实角色保存的脸型 / 眼色，消除上一轮渲染或基因脸型留下的残留，再按模拟基因触发重算。
+			FaCompat.CopyFromSource(source, shadow);
+			if (!FaCompat.NotifyGenesChanged(shadow))
+			{
+				FaCompat.ResetForeignFaceTypes(shadow);
+			}
 			MarkDirty(shadow);
 		}
 		finally
